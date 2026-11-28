@@ -148,11 +148,11 @@ export class Application {
 		});
 
 		panelSwapHome.addEventListener('click', () => {
-			this.consoleView.padViews[0].swapPanel();
+			this.consoleView.swapPanel(0);
 		});
 
 		panelSwapGuest.addEventListener('click', () => {
-			this.consoleView.padViews[1].swapPanel();
+			this.consoleView.swapPanel(1);
 		});
 
 		debugToggle.addEventListener('click', () => {

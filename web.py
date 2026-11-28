@@ -13,6 +13,10 @@ GAME_SEARCH_DIRS = ['apps/{game}', 'drafts/{game}']
 def index():
 	return render_template('index.html')
 
+@app.route('/node')
+def node():
+	return render_template('node.html')
+
 @app.route('/games/<game>')
 def game_page(game):
 	for d in GAME_SEARCH_DIRS:

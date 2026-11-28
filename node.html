@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<button id="menuToggle">☰</button>
+<button id="panelSwapHome">+</button>
+<button id="panelSwapGuest">-</button>
+<button id="debugToggle">LOG</button>
+<button id="hideToggle">👁</button>
+<nav id="nav"></nav>
+
+<div id="strip"></div>
+<div id="pads">
+	<div class="padColumn">
+		<div class="systemRow" data-pad="0">
+			<button data-sys="0">PWR</button>
+			<button data-sys="1">M</button>
+			<button data-sys="2">P</button>
+			<button data-sys="3">BT</button>
+		</div>
+		<div id="pad"></div>
+	</div>
+	<div class="padColumn">
+		<div class="systemRow" data-pad="1">
+			<button data-sys="0">PWR</button>
+			<button data-sys="1">M</button>
+			<button data-sys="2">P</button>
+			<button data-sys="3">BT</button>
+		</div>
+		<div id="pad2"></div>
+	</div>
+</div>
+<div id="debug">
+	<div id="debugInfo"></div>
+	<div id="debugLog"></div>
+</div>
+
+<script type="module">
+	import { Application } from '/node/Application.js';
+	import { GameId } from '/core/Game.js';
+
+	window.GameId = GameId;
+
+	const app = new Application();
+	window.app = app;
+
+	await app.setup(120);
+</script>
+{% endblock %}

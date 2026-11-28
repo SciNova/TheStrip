@@ -207,10 +207,22 @@ export class Audio extends CoreAudio {
 		});
 	}
 
+	loop() {
+		const trackers = this.system.game ? this.system.game.trackers : this.system.trackers;
+		for (const tracker of trackers) {
+			if (tracker.playing) {
+				tracker.render();
+			}
+		}
+	}
+
 	handleMessage(event) {
 	}
 
 	postMessage(message, transfer) {
+		if (!this.node) {
+			return;
+		}
 		this.node.port.postMessage(message, transfer);
 	}
 

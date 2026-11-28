@@ -62,6 +62,7 @@ export class System {
 			return;
 		}
 		this.uptime += this.clock.delta;
+		this.audio.loop();
 		if (this.state === SystemState.GAME) {
 			if (this.game && this.game.state === GameState.PLAY) {
 				this.game.loop();

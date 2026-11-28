@@ -59,6 +59,9 @@ export class Audio {
 		(this.system.game ?? this.system).sounds[this.freeChannel()] = sound;
 	}
 
+	loop() {
+	}
+
 	render() {
 		const sounds = (this.system.game ?? this.system).sounds;
 		for (let i = 0; i < sounds.length; i++) {

@@ -37,7 +37,7 @@ export class ColorLight extends Game {
 	}
 
 	_levelPressed() {
-		const now = this.system.clock.time;
+		const now = this.system.clock.rtc;
 		if (this.fading) {
 			this.fadeStartLevel = this.level;
 			this.fadeTargetLevel = this.fadeTargetLevel === 1.0 ? 0.0 : 1.0;
@@ -58,7 +58,7 @@ export class ColorLight extends Game {
 		if (!this.fading) {
 			return;
 		}
-		const now = this.system.clock.time;
+		const now = this.system.clock.rtc;
 		const elapsed = now - this.fadeStartTime;
 		if (elapsed >= FADE_DURATION) {
 			this.level = this.fadeTargetLevel;

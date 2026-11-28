@@ -35,6 +35,7 @@ export class Tracker {
 		this.loop = loop;
 		this.playing = true;
 		this.position = 0.0;
+		this.timestamp = this.audio.timestamp;
 		this.segment = segment;
 		this.bar = 0;
 		this.beat = 0;
