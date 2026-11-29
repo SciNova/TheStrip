@@ -2,6 +2,7 @@ import { Application as CoreApplication } from '../core/Application.js';
 import { WiredConsoleView, StripView3D } from './WiredConsoleView.js';
 import { SystemState } from '../core/System.js';
 import { Sample } from '../core/audio/Sample.js';
+import { Recorder } from '../core/Recorder.js';
 
 export class Application extends CoreApplication {
 	constructor() {
@@ -40,6 +41,7 @@ export class Application extends CoreApplication {
 		const panelSwapHome = document.getElementById('panelSwapHome');
 		const panelSwapGuest = document.getElementById('panelSwapGuest');
 		const debugToggle = document.getElementById('debugToggle');
+		const recordToggle = document.getElementById('recordToggle');
 		const hideToggle = document.getElementById('hideToggle');
 		const nav = document.getElementById('nav');
 
@@ -61,6 +63,23 @@ export class Application extends CoreApplication {
 
 		hideToggle.addEventListener('click', () => {
 			document.body.classList.toggle('hiddenUI');
+		});
+
+		recordToggle.addEventListener('click', () => {
+			const system = this.consoleView.console.system;
+			if (!system.recorder) {
+				system.recorder = new Recorder(system);
+				recordToggle.classList.add('recording');
+			} else {
+				const recording = system.recorder.recording;
+				system.recorder = null;
+				recordToggle.classList.remove('recording');
+				fetch('/record', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ game: system.game.name.toLowerCase(), seed: system.seed, recording }),
+				});
+			}
 		});
 	}
 
@@ -116,7 +135,7 @@ export class Application extends CoreApplication {
 		}
 		const game = this.consoleView.console.system.game;
 		let info =
-			`clock.timestamp: ${this.consoleView.console.system.clock.timestamp.toFixed(3)}\n` +
+			`clock.time: ${this.consoleView.console.system.clock.time.toFixed(3)}\n` +
 			`system.uptime: ${this.consoleView.console.system.uptime.toFixed(3)}\n` +
 			`system.state: ${this.consoleView.console.system.state}\n` +
 			`game.state: ${game ? game.state : '-'}\n` +

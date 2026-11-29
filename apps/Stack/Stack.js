@@ -3,6 +3,7 @@ import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { GameState } from '../../core/Game.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
+import { Note, Scale } from '../../core/audio/Note.js';
 import { Shape } from '../../core/graphics/Shape.js';
 import { Alignment } from '../../core/graphics/Alignment.js';
 import { EdgeMode } from '../../core/graphics/EdgeMode.js';
@@ -145,6 +146,8 @@ export class Stack extends Game {
 		this.snake = new Snake(this);
 		this.bullets = [];
 		this.snakePositionRemainder = 0.0;
+		const note = Scale.MAJOR[Math.floor(this.system.random() * Scale.MAJOR.length)];
+		this.audio.playSynthCustom(undefined, Note.frequency(note), 1.0);
 		this.playLevel();
 	}
 

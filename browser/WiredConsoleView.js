@@ -54,7 +54,7 @@ class WiredConsoleView {
 	setButton(padId, button, down) {
 		this.console.inputs[padId][button] = down;
 		if (this.recording) {
-			this.recording.push({ padId, button, down, timestamp: this.console.system.clock.timestamp });
+			this.recording.push({ padId, button, down, timestamp: this.console.system.clock.time });
 		}
 	}
 
@@ -149,7 +149,7 @@ class WiredConsoleView {
 	}
 
 	updateView() {
-		const now = this.console.system.clock.timestamp;
+		const now = this.console.system.clock.time;
 		if (now - this.timestamp < WiredConsoleView.VIEW_UPDATE_INTERVAL) {
 			return;
 		}

@@ -1,5 +1,7 @@
+import json
 import os
-from flask import Flask, render_template, send_from_directory, abort
+from datetime import datetime
+from flask import Flask, render_template, send_from_directory, abort, request
 
 app = Flask(__name__, template_folder='.', static_folder='.', static_url_path='')
 
@@ -24,6 +26,16 @@ def game_page(game):
 		if os.path.isfile(os.path.join(d, f'{game}.js')):
 			return render_template('game.html', game_js=game, game_class=game, game_dir=d)
 	abort(404)
+
+@app.route('/record', methods=['POST'])
+def record():
+	body = request.get_json()
+	game = body['game']
+	filename = f"{game}-{datetime.now().strftime('%Y%m%d%H%M%S')}.json"
+	path = os.path.join('recordings', filename)
+	with open(path, 'w') as f:
+		json.dump({'seed': body['seed'], 'recording': body['recording']}, f)
+	return filename
 
 @app.route('/<path:path>')
 def serve_file(path):

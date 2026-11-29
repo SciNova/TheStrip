@@ -1,2 +1,4 @@
 __pycache__/
 cpp/build/
+build/
+node_modules/

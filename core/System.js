@@ -14,7 +14,7 @@ export const SystemState = Object.freeze({
 
 export class System {
 	constructor(resolution = 120, seed = null) {
-		this.seed = seed;
+		this.seed = seed ?? Math.floor(Math.random() * 0x7FFFFFFF);
 		this.clock = new Clock();
 		this.audio = null;
 		this.strip = new Strip(resolution);
@@ -25,6 +25,7 @@ export class System {
 		this.state = SystemState.OFF;
 		this.logLines = [];
 		this.load = null;
+		this.recorder = null;
 	}
 
 	random() {
@@ -133,6 +134,7 @@ export class System {
 				if (this.state === SystemState.MENU) {
 					this.loadGame(this.menu.selected + 1);
 				} else if (this.game !== null && this.state === SystemState.GAME) {
+					if (this.recorder && this.game.state === GameState.PLAY) this.recorder.record(padId, event.command);
 					this.game.handleInput(padId, event);
 				}
 				break;
@@ -141,6 +143,7 @@ export class System {
 				if (this.state === SystemState.MENU) {
 					this.menu.handleInput(padId, event);
 				} else if (this.game !== null && this.state === SystemState.GAME) {
+					if (this.recorder && this.game.state === GameState.PLAY) this.recorder.record(padId, event.command);
 					this.game.handleInput(padId, event);
 				}
 		}

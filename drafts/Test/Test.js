@@ -51,7 +51,7 @@ export class Test extends Game {
 	_renderCircle() {
 		const center = this.resolution / 2;
 		const r = this.radius;
-		const turn = this.system.clock.timestamp * ROTATION_SPEED * 2 * Math.PI;
+		const turn = this.system.clock.time * ROTATION_SPEED * 2 * Math.PI;
 
 		const litSegment = (angle) => {
 			let phase = (angle - turn) % SLICE;

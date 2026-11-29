@@ -172,6 +172,32 @@ html, body {
 	opacity: 1;
 }
 
+#recordToggle {
+	position: fixed;
+	bottom: 50px;
+	right: 10px;
+	z-index: 10;
+	box-sizing: border-box;
+	width: 30px;
+	height: 30px;
+	border-radius: 6px;
+	border: none;
+	background: #444;
+	color: #f44;
+	font-size: 12px;
+	line-height: 30px;
+	padding: 2px;
+	appearance: none;
+	cursor: pointer;
+	transition: opacity 1s;
+	opacity: 1;
+}
+
+#recordToggle.recording {
+	color: white;
+	background: #f44;
+}
+
 #hideToggle {
 	position: fixed;
 	bottom: 10px;
@@ -201,6 +227,7 @@ body.hiddenUI #res30,
 body.hiddenUI #panelSwapHome,
 body.hiddenUI #panelSwapGuest,
 body.hiddenUI #debugToggle,
+body.hiddenUI #recordToggle,
 body.hiddenUI #nav {
 	opacity: 0;
 	pointer-events: none;

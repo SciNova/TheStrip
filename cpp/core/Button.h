@@ -47,7 +47,7 @@ public:
 	}
 
 	bool process(bool value, ButtonEvent* outEvent) {
-		float now = system->clock.timestamp;
+		float now = system->clock.time;
 		if (value && state == ButtonState::IDLE) {
 			state = ButtonState::PRESS;
 			pressTimestamp = now;

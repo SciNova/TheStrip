@@ -40,7 +40,7 @@ class Button:
 		self.held = False
 
 	def process(self, value):
-		now = self.system.clock.timestamp
+		now = self.system.clock.time
 		if value and self.state == ButtonState.IDLE:
 			self.state = ButtonState.PRESS
 			self.pressTimestamp = now

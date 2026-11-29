@@ -40,7 +40,7 @@ export class Button {
 	}
 
 	process(value) {
-		const now = this.system.clock.timestamp;
+		const now = this.system.clock.time;
 		if (value && this.state === ButtonState.IDLE) {
 			this.state = ButtonState.PRESS;
 			this.pressTimestamp = now;
