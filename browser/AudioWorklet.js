@@ -82,7 +82,8 @@ export class AudioWorklet extends AudioWorkletProcessor {
 			}
 
 			if (message.type === 'track') {
-				const tracker = new Tracker(this.engine, reconstructTrack(message.data), message.channel);
+				const tracker = new Tracker(this.engine);
+				tracker.load(reconstructTrack(message.data));
 				tracker.id = message.id;
 				return;
 			}

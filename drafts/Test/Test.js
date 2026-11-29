@@ -2,7 +2,7 @@ import { Game } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 import { System } from '../../core/System.js';
-import { Audio, Tracker } from '../../browser/Audio.js';
+import { Tracker } from '../../browser/Audio.js';
 import { MODFormat } from '../../core/audio/ModFormat.js';
 
 const SEGMENT_COUNT = 4;
@@ -14,11 +14,9 @@ const MIN_BRIGHTNESS = 0.2;
 export class Test extends Game {
 	constructor(system) {
 		super('Test', system);
-		this.faggotsTracker = new Tracker(this.audio, Audio.CHANNELS - this.freeChannels);
-		this.freeChannels -= 4;
+		this.faggotsTracker = new Tracker(this.audio);
 		this.faggotsPlaying = false;
-		this.thumbknackTracker = new Tracker(this.audio, Audio.CHANNELS - this.freeChannels);
-		this.freeChannels -= 4;
+		this.thumbknackTracker = new Tracker(this.audio);
 		this.thumbknackPlaying = false;
 
 		this.system.load('/modplayer/mods/faggots_universe.mod').then((buffer) => {

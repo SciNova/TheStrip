@@ -1,13 +1,11 @@
 import { Audio } from './Audio.js';
 
 export class Tracker {
-	constructor(audio, track, channel) {
+	constructor(audio) {
 		this.audio = audio;
-		this.track = track;
-		this.channel = channel;
-		this.channelCount = track.segments[0]?.[0]?.length ?? 0;
-		(audio.system.game ?? audio.system).trackers.push(this);
-		(audio.system.game ?? audio.system).freeChannels -= this.channelCount;
+		this.channel = null;
+		this.track = null;
+		this.channelCount = 0;
 		this.playing = false;
 		this.startSegment = 0;
 		this.segmentCount = 1;
@@ -16,7 +14,17 @@ export class Tracker {
 		this.segment = 0;
 		this.bar = 0;
 		this.beat = 0;
+		this.active = [];
+	}
+
+	load(track) {
+		if (this.track) {
+			this.unload();
+		}
+		this.track = track;
+		this.channelCount = track.segments[0]?.[0]?.length ?? 0;
 		this.active = new Array(this.channelCount).fill(null);
+		this.add();
 
 		for (const bars of track.segments) {
 			for (const bar of bars) {
@@ -27,6 +35,22 @@ export class Tracker {
 				}
 			}
 		}
+	}
+
+	unload() {
+		this.remove();
+		this.track = null;
+		this.channelCount = 0;
+		this.active = [];
+		this.playing = false;
+	}
+
+	add() {
+		return this.audio.addTracker(this);
+	}
+
+	remove() {
+		this.audio.removeTracker(this);
 	}
 
 	play(segment = 0, segments = 1, loop = false) {

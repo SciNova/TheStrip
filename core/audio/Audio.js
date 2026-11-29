@@ -15,6 +15,11 @@ export class Audio {
 		this.system.sounds = new Array(Audio.CHANNELS).fill(null);
 		this.system.trackers = [];
 		this.system.freeChannels = Audio.CHANNELS;
+		this._nextCustomId = 0;
+	}
+
+	allocateSampleId() {
+		return this._nextCustomId++;
 	}
 
 	playSynth(patch, frequency = null) {
@@ -28,6 +33,26 @@ export class Audio {
 		const sound = new Sound(this);
 		sound.playSynth(waveform, frequency, duration, attack, decay, sustain, release, lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, patch, offset);
 		(this.system.game ?? this.system).sounds[this.freeChannel()] = sound;
+	}
+
+	addTracker(tracker) {
+		const owner = this.system.game ?? this.system;
+		if (owner.trackers.includes(tracker)) {
+			return tracker.channel;
+		}
+		tracker.channel = Audio.CHANNELS - owner.freeChannels;
+		owner.freeChannels -= tracker.channelCount;
+		owner.trackers.push(tracker);
+		return tracker.channel;
+	}
+
+	removeTracker(tracker) {
+		const owner = this.system.game ?? this.system;
+		const index = owner.trackers.indexOf(tracker);
+		if (index !== -1) {
+			owner.trackers.splice(index, 1);
+		}
+		owner.freeChannels += tracker.channelCount;
 	}
 
 	freeChannel() {

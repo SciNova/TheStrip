@@ -1,10 +1,19 @@
-import { WiredConsole } from '../core/WiredConsole.js';
+import { WiredConsole as CoreWiredConsole } from '../core/WiredConsole.js';
 import { Button } from '../core/Button.js';
 import { Command } from '../core/Command.js';
 import { Audio } from './Audio.js';
 import { StripView } from './StripView.js';
 import { StripView3D } from './StripView3D.js';
 import { WiredPadView } from './WiredPadView.js';
+
+class WiredConsole extends CoreWiredConsole {
+	constructor(resolution) {
+		super(resolution);
+		this.system.load = (path) => fetch(path).then((response) => response.arrayBuffer());
+		this.system.clock.now = () => performance.now() / 1000;
+		this.system.audio = new Audio(this.system);
+	}
+}
 
 class WiredConsoleView {
 	// Only the view repaint is capped below the display's refresh rate -
@@ -15,9 +24,6 @@ class WiredConsoleView {
 
 	constructor(resolution) {
 		this.console = new WiredConsole(resolution);
-		this.console.system.load = (path) => fetch(path).then((response) => response.arrayBuffer());
-		this.console.system.clock.now = () => performance.now() / 1000;
-		this.console.system.audio = new Audio(this.console.system);
 
 		const padColumns = document.querySelectorAll('.padColumn');
 		this.padViews = [

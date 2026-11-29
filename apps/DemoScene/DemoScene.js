@@ -2,7 +2,7 @@ import { Game } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { System } from '../../core/System.js';
 import { Command } from '../../core/Command.js';
-import { Audio, Tracker } from '../../browser/Audio.js';
+import { Tracker } from '../../browser/Audio.js';
 import { MODFormat } from '../../core/audio/ModFormat.js';
 
 const Stage = Object.freeze({
@@ -331,8 +331,7 @@ export class DemoScene extends Game {
 		this.stageStart = 0.0;
 		this.activeSlot = 0;
 
-		this.tracker = new Tracker(this.audio, Audio.CHANNELS - this.freeChannels);
-		this.freeChannels -= 4;
+		this.tracker = new Tracker(this.audio);
 		this.system.load('/modplayer/mods/faggots_universe.mod').then((buffer) => {
 			const track = new MODFormat(buffer);
 			this.tracker.load(track);

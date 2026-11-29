@@ -1,87 +1,21 @@
 import { Audio as CoreAudio } from '../core/audio/Audio.js';
+import { Tracker as BaseTracker } from '../core/audio/Tracker.js';
 import { LFODestination } from '../core/audio/LFODestination.js';
 import { Sample } from '../core/audio/Sample.js';
 
 const SYSTEM_SAMPLE_FILES = ['CROWD_BOOING.wav', 'CROWD_CHEERING.wav'];
 
-export class Tracker {
+export class Tracker extends BaseTracker {
 	static _nextId = 0;
 
-	constructor(audio, channel) {
-		this.audio = audio;
-		this.channel = channel;
+	constructor(audio) {
+		super(audio);
 		this.id = Tracker._nextId++;
-		this.track = null;
-		this.playing = false;
-		this.position = 0.0;
-		this.startSegment = 0;
-		this.segmentCount = 1;
-		this.loop = false;
-	}
-
-	_locate() {
-		if (!this.track) {
-			return { segment: this.startSegment, bar: 0, beat: 0 };
-		}
-
-		const secondsPerBeat = 60 / this.track.tempo;
-		const barDuration = this.track.beatsPerMeasure * secondsPerBeat;
-
-		let barIndex = Math.floor(this.position / barDuration);
-		const beat = Math.floor((this.position - barIndex * barDuration) / secondsPerBeat);
-
-		let segment = this.startSegment;
-		for (let s = this.startSegment; s < this.startSegment + this.segmentCount; s++) {
-			const bars = this.track.segments[s] ?? [];
-			if (barIndex < bars.length) {
-				segment = s;
-				break;
-			}
-			barIndex -= bars.length;
-		}
-
-		return { segment, bar: Math.max(0, barIndex), beat };
-	}
-
-	get segment() {
-		return this._locate().segment;
-	}
-
-	get bar() {
-		return this._locate().bar;
-	}
-
-	get beat() {
-		return this._locate().beat;
-	}
-
-	render() {
-		if (!this.track) {
-			return;
-		}
-
-		const secondsPerBeat = 60 / this.track.tempo;
-		const barDuration = this.track.beatsPerMeasure * secondsPerBeat;
-		let totalBars = 0;
-		for (let s = this.startSegment; s < this.startSegment + this.segmentCount; s++) {
-			totalBars += this.track.segments[s]?.length ?? 0;
-		}
-		const totalDuration = totalBars * barDuration;
-		if (totalDuration <= 0) {
-			return;
-		}
-
-		this.position += this.audio.system.clock.delta;
-		if (this.loop) {
-			this.position = this.position % totalDuration;
-		} else if (this.position >= totalDuration) {
-			this.position = totalDuration;
-			this.playing = false;
-		}
 	}
 
 	load(track) {
-		this.track = track;
+		super.load(track);
+
 		const remap = {};
 		for (const sample of track.customSamples ?? []) {
 			if (sample.data && sample.data.length > 0) {
@@ -117,37 +51,69 @@ export class Tracker {
 			),
 		};
 
-		this.audio.postMessage({ type: 'track', id: this.id, channel: this.channel, data });
+		this.audio.postMessage({ type: 'track', id: this.id, data });
 	}
 
 	play(segment, segments = 1, loop = false) {
-		const trackers = (this.audio.system.game ?? this.audio.system).trackers;
-		if (!trackers.includes(this)) {
-			trackers.push(this);
-		}
-
 		if (segment === undefined && !this.playing && this.track) {
 			this.playing = true;
 			this.audio.postMessage({ action: 'resumeTrack', id: this.id });
 			return;
 		}
 
-		this.position = 0.0;
-		this.startSegment = segment ?? 0;
-		this.segmentCount = segments;
-		this.loop = loop;
-		this.playing = true;
-		this.audio.postMessage({ action: 'playTrack', id: this.id, channel: this.channel, segment: this.startSegment, segments, loop });
+		super.play(segment ?? 0, segments, loop);
+		this.audio.postMessage({ action: 'playTrack', id: this.id, segment: this.startSegment, segments, loop });
 	}
 
 	pause() {
-		this.playing = false;
+		super.pause();
 		this.audio.postMessage({ action: 'pauseTrack', id: this.id });
 	}
 
 	stop() {
-		this.playing = false;
+		super.stop();
 		this.audio.postMessage({ action: 'stopTrack', id: this.id });
+	}
+
+	render() {
+		if (!this.track) {
+			return;
+		}
+
+		const secondsPerBeat = 60 / this.track.tempo;
+		const barDuration = this.track.beatsPerMeasure * secondsPerBeat;
+
+		let totalBars = 0;
+		for (let s = this.startSegment; s < this.startSegment + this.segmentCount; s++) {
+			totalBars += this.track.segments[s]?.length ?? 0;
+		}
+		const totalDuration = totalBars * barDuration;
+		if (totalDuration <= 0) {
+			return;
+		}
+
+		this.position += this.audio.system.clock.delta;
+		if (this.loop) {
+			this.position = this.position % totalDuration;
+		} else if (this.position >= totalDuration) {
+			this.position = totalDuration;
+			this.playing = false;
+			return;
+		}
+
+		let barIndex = Math.floor(this.position / barDuration);
+		const beatPosition = (this.position - barIndex * barDuration) / secondsPerBeat;
+		this.beat = Math.floor(beatPosition);
+
+		for (let s = this.startSegment; s < this.startSegment + this.segmentCount; s++) {
+			const bars = this.track.segments[s] ?? [];
+			if (barIndex < bars.length) {
+				this.segment = s;
+				this.bar = barIndex;
+				return;
+			}
+			barIndex -= bars.length;
+		}
 	}
 }
 
@@ -158,10 +124,6 @@ export class Audio extends CoreAudio {
 		this.node = null;
 		this.samples = [];
 		this._nextCustomId = SYSTEM_SAMPLE_FILES.length;
-	}
-
-	allocateSampleId() {
-		return this._nextCustomId++;
 	}
 
 	loadSamples() {

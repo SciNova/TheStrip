@@ -152,7 +152,7 @@ export class StripView3D {
 
 		this.lookAtPoint = new THREE.Vector3(0, 0, -stripCenter);
 
-		this.renderer = new THREE.WebGLRenderer({ antialias: true });
+		this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 		this.renderer.setSize(container.clientWidth, container.clientHeight);
 		container.appendChild(this.renderer.domElement);
 
