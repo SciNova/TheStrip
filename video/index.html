@@ -1,6 +1,12 @@
-{% extends "base.html" %}
-
-{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>The Strip</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="/styles.css">
+	<script src="/browser/three.js"></script>
+</head>
+<body>
 <div id="strip"></div>
 
 <script type="module">
@@ -12,7 +18,8 @@
 	const app = new Application();
 	window.app = app;
 
-	app.setup(120);
+	await app.setup(120);
 	app.setStripContainer(document.getElementById('strip'));
 </script>
-{% endblock %}
+</body>
+</html>

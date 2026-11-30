@@ -57,6 +57,11 @@ export class System {
 		this.game = null;
 	}
 
+	setResolution(resolution) {
+		this.strip = new Strip(resolution);
+		this.unload();
+	}
+
 	loop() {
 		this.clock.update();
 		if (this.state === SystemState.OFF) {

@@ -1,9 +1,38 @@
 import { chromium } from 'playwright';
-import { writeFileSync, readFileSync, existsSync } from 'fs';
+import { writeFileSync, readFileSync, existsSync, readFile } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import http from 'http';
 
 const ROOT_DIR = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+
+const CONTENT_TYPES = {
+	'.html': 'text/html',
+	'.js': 'text/javascript',
+	'.mjs': 'text/javascript',
+	'.css': 'text/css',
+	'.json': 'application/json',
+	'.wav': 'audio/wav',
+	'.otf': 'font/otf',
+	'.ttf': 'font/ttf',
+	'.svg': 'image/svg+xml',
+	'.png': 'image/png',
+};
+
+const server = http.createServer((req, res) => {
+	const filePath = path.join(ROOT_DIR, decodeURIComponent(req.url.split('?')[0]));
+	readFile(filePath, (err, data) => {
+		if (err) {
+			res.writeHead(404);
+			res.end();
+			return;
+		}
+		res.writeHead(200, { 'Content-Type': CONTENT_TYPES[path.extname(filePath)] || 'application/octet-stream' });
+		res.end(data);
+	});
+});
+await new Promise((resolve) => server.listen(0, resolve));
+const PORT = server.address().port;
 const BUILD_DIR = path.join(ROOT_DIR, 'build');
 const TITLE = process.argv[2];
 const MODE = process.argv[3];
@@ -11,12 +40,13 @@ const DURATION_SECONDS = Number(process.argv[4]);
 const GAME_NAME = TITLE.split('-')[0].toLowerCase();
 
 const jsonPath = path.join(ROOT_DIR, 'recordings', `${TITLE}.json`);
-const { seed: SEED = null, recording: commands = [] } = existsSync(jsonPath)
+const { seed: SEED = null, resolution: RESOLUTION = 120, recording: commands = [] } = existsSync(jsonPath)
 	? JSON.parse(readFileSync(jsonPath, 'utf8'))
 	: {};
 console.log('commands loaded:', commands.length);
 
 const FPS = 30;
+const PHYSICS_FPS = 120;
 const SAMPLE_RATE = 48000;
 const USE_3D = false;
 
@@ -24,8 +54,13 @@ const browser = await chromium.launch({ args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
 page.on('console', (msg) => console.log('PAGE:', msg.text()));
 page.on('pageerror', (err) => console.log('PAGEERROR:', err.message));
-await page.goto('http://localhost:5000/node');
+await page.goto(`http://localhost:${PORT}/video/index.html`);
 await page.waitForFunction('window.app && window.app.console');
+
+await page.evaluate(async (RESOLUTION) => {
+	await window.app.setup(RESOLUTION);
+	window.app.setStripContainer(document.getElementById('strip'));
+}, RESOLUTION);
 
 await page.evaluate(() => {
 	window.__t = 0;
@@ -58,6 +93,7 @@ if (USE_3D) {
 }
 
 const frameDt = 1 / FPS;
+const physicsDt = 1 / PHYSICS_FPS;
 
 const renderFrames = async () => {
 	const strip = await page.$('#strip');
@@ -65,10 +101,11 @@ const renderFrames = async () => {
 	let commandIndex = 0;
 	let frameIndex = 0;
 	let nextFrameTime = frameDt;
+	let nextPhysicsTick = physicsDt;
 
 	while (simTime < DURATION_SECONDS) {
 		const nextCommandTime = commandIndex < commands.length ? commands[commandIndex][2] : Infinity;
-		const nextTime = Math.min(nextFrameTime, nextCommandTime, DURATION_SECONDS);
+		const nextTime = Math.min(nextPhysicsTick, nextFrameTime, nextCommandTime, DURATION_SECONDS);
 		const dt = nextTime - simTime;
 		if (dt > 0) {
 			await page.evaluate((dt) => {
@@ -76,6 +113,10 @@ const renderFrames = async () => {
 				window.consoleRef.loop();
 			}, dt);
 			simTime = nextTime;
+		}
+
+		if (simTime === nextPhysicsTick) {
+			nextPhysicsTick += physicsDt;
 		}
 
 		while (commandIndex < commands.length && commands[commandIndex][2] === simTime) {
@@ -102,7 +143,7 @@ const renderFrames = async () => {
 const renderAudio = async () => {
 	let simTime = 0;
 	let commandIndex = 0;
-	let nextTick = frameDt;
+	let nextTick = physicsDt;
 
 	while (simTime < DURATION_SECONDS) {
 		const nextCommandTime = commandIndex < commands.length ? commands[commandIndex][2] : Infinity;
@@ -121,7 +162,7 @@ const renderAudio = async () => {
 		}
 
 		if (simTime === nextTick) {
-			nextTick += frameDt;
+			nextTick += physicsDt;
 		}
 
 		while (commandIndex < commands.length && commands[commandIndex][2] === simTime) {
@@ -170,3 +211,4 @@ if (MODE === 'frames') {
 }
 
 await browser.close();
+server.close();

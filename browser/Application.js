@@ -12,12 +12,13 @@ export class Application extends CoreApplication {
 	}
 
 	async setup(resolution) {
-		if (this.consoleView && this.consoleView.console.system.state !== SystemState.OFF) {
-			return;
-		}
-
 		if (this.consoleView) {
-			this.consoleView.deregisterHandlers();
+			if (this.consoleView.console.system.state !== SystemState.OFF) {
+				return;
+			}
+			this.consoleView.console.system.setResolution(resolution);
+			this.consoleView.setStripContainer(document.getElementById('strip'));
+			return;
 		}
 
 		this.consoleView = new WiredConsoleView(resolution);
@@ -77,7 +78,7 @@ export class Application extends CoreApplication {
 				fetch('/record', {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ game: system.game.name.toLowerCase(), seed: system.seed, recording }),
+					body: JSON.stringify({ game: system.game.name.toLowerCase(), seed: system.seed, resolution: system.strip.length, recording }),
 				});
 			}
 		});

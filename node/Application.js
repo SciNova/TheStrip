@@ -2,12 +2,23 @@ import { Application as CoreApplication } from '../core/Application.js';
 import { WiredConsole as CoreWiredConsole } from '../core/WiredConsole.js';
 import { StripView } from '../browser/StripView.js';
 import { StripView3D } from '../browser/StripView3D.js';
+import { Sample } from '../core/audio/Sample.js';
+
+const SYSTEM_SAMPLE_FILES = ['CROWD_BOOING.wav', 'CROWD_CHEERING.wav'];
 
 class WiredConsole extends CoreWiredConsole {
 	constructor(resolution) {
 		super(resolution);
 		this.system.load = (path) => fetch(path).then((response) => response.arrayBuffer());
 		this.system.clock.now = () => performance.now() / 1000;
+		this.system.audio.play = (patch) => this.system.audio.playSample(patch.sample);
+	}
+
+	async loadSamples() {
+		for (let id = 0; id < SYSTEM_SAMPLE_FILES.length; id++) {
+			const buffer = await this.system.load('/sounds/' + SYSTEM_SAMPLE_FILES[id]);
+			this.system.audio.data[id] = Sample.decodeWav(buffer);
+		}
 	}
 }
 
@@ -27,9 +38,10 @@ export class Application extends CoreApplication {
 		this.composeMode = false;
 	}
 
-	setup(resolution) {
+	async setup(resolution) {
 		this.console = new WiredConsole(resolution);
 		this.console.system.GAMES = this.GAMES;
+		await this.console.loadSamples();
 	}
 
 	setStripContainer(container) {

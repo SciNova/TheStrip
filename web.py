@@ -15,10 +15,6 @@ GAME_SEARCH_DIRS = ['apps/{game}', 'drafts/{game}']
 def index():
 	return render_template('index.html')
 
-@app.route('/node')
-def node():
-	return render_template('node.html')
-
 @app.route('/games/<game>')
 def game_page(game):
 	for d in GAME_SEARCH_DIRS:
@@ -33,8 +29,18 @@ def record():
 	game = body['game']
 	filename = f"{game}-{datetime.now().strftime('%Y%m%d%H%M%S')}.json"
 	path = os.path.join('recordings', filename)
+	entries = ',\n'.join(f'  {json.dumps(entry)}' for entry in body['recording'])
+	text = (
+		'{\n'
+		f' "seed": {json.dumps(body["seed"])},\n'
+		f' "resolution": {json.dumps(body["resolution"])},\n'
+		' "recording": [\n'
+		f'{entries}\n'
+		' ]\n'
+		'}'
+	)
 	with open(path, 'w') as f:
-		json.dump({'seed': body['seed'], 'recording': body['recording']}, f)
+		f.write(text)
 	return filename
 
 @app.route('/<path:path>')
