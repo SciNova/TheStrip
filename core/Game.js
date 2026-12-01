@@ -8,7 +8,7 @@ export const GameId = Object.freeze({
 	DICES: 5,
 	SLOTS: 6,
 	DARTS: 7,
-	SIMON_SAYS: 8,
+	SIMON: 8,
 	STACK: 9,
 	FLAPPY_BIRD: 10,
 	DINO: 11,
@@ -48,6 +48,8 @@ export const GameId = Object.freeze({
 	DRAFT_SHOOTER_2D: 44,
 	DRAFT_SNAKE_2D: 45,
 	DRAFT_SPACE_INVADERS_2D: 46,
+
+	CLOCK: 47,
 });
 
 export const GameState = Object.freeze({

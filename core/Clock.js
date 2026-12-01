@@ -10,6 +10,6 @@ export class Clock {
 		const now = this.now();
 		this.delta = this.time === 0.0 ? 0.0 : now - this.time;
 		this.time = now;
-		this.rtc = now;
+		this.rtc += this.delta;
 	}
 }

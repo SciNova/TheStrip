@@ -19,9 +19,9 @@ class SimonStage:
 	LEVEL_COMPLETE = 4
 	COMPLETE = 5
 
-class SimonSays(Game):
+class Simon(Game):
 	def __init__(self, system):
-		super().__init__("SimonSays", system)
+		super().__init__("Simon", system)
 		self.sequence = [0] * TOTAL_LEVELS
 		self.stage = SimonStage.PLAYBACK
 		self.step = 1

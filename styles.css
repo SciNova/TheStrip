@@ -27,8 +27,9 @@ html, body {
 }
 
 #strip .pixel {
-	width: 5px;
-	height: 5px;
+	flex: 1 1 0;
+	aspect-ratio: 1 / 1;
+	width: auto;
 	margin: 0 auto 1px;
 	}
 

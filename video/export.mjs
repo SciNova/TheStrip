@@ -121,6 +121,7 @@ const renderFrames = async () => {
 
 		while (commandIndex < commands.length && commands[commandIndex][2] === simTime) {
 			const [padId, command] = commands[commandIndex];
+			console.log('command dispatched:', padId, command, 'at', simTime.toFixed(3));
 			await page.evaluate(({ padId, command }) => {
 				window.sysRef.handleCommand(padId, { command });
 			}, { padId, command });
@@ -130,6 +131,7 @@ const renderFrames = async () => {
 		if (simTime === nextFrameTime) {
 			await page.evaluate(() => window.app.view.update());
 			await strip.screenshot({ path: path.join(BUILD_DIR, `frame-${String(frameIndex).padStart(4, '0')}.png`) });
+			console.log('frame saved:', frameIndex);
 			frameIndex++;
 			nextFrameTime = (frameIndex + 1) * frameDt;
 		}
@@ -167,6 +169,7 @@ const renderAudio = async () => {
 
 		while (commandIndex < commands.length && commands[commandIndex][2] === simTime) {
 			const [padId, command] = commands[commandIndex];
+			console.log('command dispatched:', padId, command, 'at', simTime.toFixed(3));
 			await page.evaluate(({ padId, command }) => {
 				window.sysRef.handleCommand(padId, { command });
 			}, { padId, command });

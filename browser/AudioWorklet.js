@@ -127,13 +127,13 @@ export class AudioWorklet extends AudioWorkletProcessor {
 			} else if (message.action === 'playSynthCustom') {
 				this.engine.playSynthCustom(message.waveform, message.frequency, message.duration, message.attack, message.decay, message.sustain, message.release,
 					message.lfoWaveform, message.lfoFrequency, message.lfoDestination, message.lfoAmount, message.lfoSync,
-					message.cutoff, message.resonance, message.instrument, message.offset);
+					message.cutoff, message.resonance, message.instrument, message.offset, message.channel);
 			} else if (message.action === 'playSample') {
 				this.engine.playSample(message.id, message.note, message.rate, message.loop, message.duration, message.volume,
 					message.lfoWaveform, message.lfoFrequency, message.lfoDestination, message.lfoAmount, message.lfoSync,
 					message.cutoff, message.resonance, message.offset);
 			} else if (message.action === 'noteOff') {
-				this.engine.noteOff();
+				this.engine.noteOff(message.channel);
 			} else if (message.action === 'stop') {
 				this.engine.stop();
 			}

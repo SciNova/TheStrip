@@ -18,7 +18,7 @@ enum SimonStage {
 	STAGE_COMPLETE
 };
 
-class SimonSays : public Game {
+class Simon : public Game {
 private:
 	uint32_t sequence[TOTAL_LEVELS];
 	SimonStage stage;
@@ -68,14 +68,14 @@ private:
 	}
 
 public:
-	SimonSays() {}
+	Simon() {}
 
-	SimonSays(System* sys) {
+	Simon(System* sys) {
 		system = sys;
 		resolution = sys->strip.length;
 		pixels = sys->strip.pixels;
 		audio = &sys->audio;
-		name = "SimonSays";
+		name = "Simon";
 		time = 0.0f;
 		levelTime = 0.0f;
 		level = 0;

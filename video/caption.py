@@ -7,7 +7,7 @@ import ffmpeg
 TITLE = sys.argv[1]
 ROOT_DIR = os.path.dirname(os.path.dirname(__file__))
 VIDEO_PATH = os.path.join(ROOT_DIR, "build", f"{TITLE}.mp4")
-CSV_PATH = os.path.join(ROOT_DIR, "recordings", f"{TITLE}-captions.csv")
+CSV_PATH = os.path.join(ROOT_DIR, "video", "captions", f"{TITLE}.csv")
 OUT_PATH = os.path.join(ROOT_DIR, "build", f"{TITLE}.mp4")
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -99,11 +99,13 @@ def read_captions(csv_path):
 def main():
     video_path, csv_path, out_path = VIDEO_PATH, CSV_PATH, OUT_PATH
     if not os.path.exists(csv_path):
+        print("no captions file, skipping:", csv_path)
         return
     captions = read_captions(csv_path)
 
     video_duration = float(ffmpeg.probe(video_path)["format"]["duration"])
     captions = [c for c in captions if c[1] < video_duration]
+    print("captions loaded:", len(captions))
 
     out_dir = os.path.dirname(csv_path) or "."
     png_paths = []
@@ -113,6 +115,7 @@ def main():
         png_path = os.path.join(out_dir, f".caption_{i}.png")
         render_caption(text, WIDTH, HEIGHT).save(png_path)
         png_paths.append(png_path)
+        print("caption rendered:", i, repr(text))
 
         end = timestamp + duration
         window_start = timestamp - FADE
@@ -134,6 +137,7 @@ def main():
         .run()
     )
     os.replace(tmp_path, out_path)
+    print("wrote", out_path)
 
     for p in png_paths:
         os.remove(p)

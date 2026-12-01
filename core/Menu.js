@@ -14,13 +14,14 @@ export class Menu {
 			{ name: 'Dices', color: 0x82C2BC },
 			{ name: 'Slots', color: 0xBBA570 },
 			{ name: 'Darts', color: 0x942E2E },
-			{ name: 'SimonSays', color: 0x2D602D },
+			{ name: 'Simon', color: 0x2D602D },
 			{ name: 'Stack', color: 0x111177 },
 			{ name: 'FlappyBird', color: 0xE5CCD0 },
 			{ name: 'Dino', color: 0xB48AB3 },
 			{ name: 'Race', color: 0xC89DC8 },
 			{ name: 'Pacman', color: 0xEEEE88 },
 			{ name: 'DemoScene', color: 0x532053 },
+			{ name: 'Clock', color: 0x6BD1D1 },
 		];
 		this.selected = 0;
 	}

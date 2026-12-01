@@ -1,4 +1,5 @@
 import { execFileSync } from 'child_process';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -19,3 +20,5 @@ execFileSync('ssh', [HOST,
 ], { stdio: 'inherit' });
 
 execFileSync('scp', [`${HOST}:${REMOTE_DIR}/build/${TITLE}.mp4`, path.join(ROOT_DIR, 'build', `${TITLE}.mp4`)], { stdio: 'inherit' });
+
+execFileSync('cp', [path.join(ROOT_DIR, 'build', `${TITLE}.mp4`), path.join(os.homedir(), 'sdcard')], { stdio: 'inherit' });

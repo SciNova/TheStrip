@@ -10,7 +10,7 @@ from hardware import StripView
 from Moodlight import Moodlight
 from WhiteLight import WhiteLight
 from ColorLight import ColorLight
-from SimonSays import SimonSays
+from Simon import Simon
 from FlappyBird import FlappyBird
 from Race import Race
 from Slots import Slots
@@ -27,7 +27,7 @@ system = System()
 games = (Moodlight(system),
 		WhiteLight(system),
 		ColorLight(system),
-		SimonSays(system),
+		Simon(system),
 		FlappyBird(system),
 		Race(system),
 		Slots(system),
@@ -42,7 +42,7 @@ games = (Moodlight(system),
 #game = Moodlight(system)
 #game = WhiteLight(system)
 #game = ColorLight(system)
-#game = SimonSays(system)
+#game = Simon(system)
 #game = FlappyBird(system)
 #game = Race(system)
 #game = Slots(system)

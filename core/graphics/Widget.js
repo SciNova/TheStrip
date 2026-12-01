@@ -1,12 +1,13 @@
 import { WidgetState } from './WidgetState.js';
 
 export class Widget {
-	constructor(game, location, size, inverted = false, fade = 0.5) {
+	constructor(game, location, size, inverted = false, fadeIn = 0.5, fadeOut = 0.5) {
 		this.game = game;
 		this.location = location;
 		this.size = size;
 		this.inverted = inverted;
-		this.fade = fade;
+		this.fadeInDuration = fadeIn;
+		this.fadeOutDuration = fadeOut;
 		this.state = WidgetState.OFF;
 		this.timestamp = 0.0;
 		this.startTime = 0.0;
@@ -45,15 +46,16 @@ export class Widget {
 		}
 
 		const elapsed = this.game.time - this.timestamp;
-		const t = Math.min(elapsed / this.fade, 1.0);
 
 		if (this.state === WidgetState.FADE_IN) {
+			const t = Math.min(elapsed / this.fadeInDuration, 1.0);
 			this.alpha = t;
 			if (t >= 1.0) {
 				this.state = WidgetState.ON;
 				this.start();
 			}
 		} else {
+			const t = Math.min(elapsed / this.fadeOutDuration, 1.0);
 			this.alpha = 1.0 - t;
 			if (t >= 1.0) {
 				this.state = WidgetState.OFF;

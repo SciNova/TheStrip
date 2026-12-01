@@ -149,15 +149,15 @@ export class Audio extends CoreAudio {
 
 	playSynthCustom(waveform = null, frequency, duration = null, attack = null, decay = null, sustain = null, release = null,
 		lfoWaveform = null, lfoFrequency = null, lfoDestination = null, lfoAmount = null, lfoSync = null,
-		cutoff = null, resonance = null, instrument = null, offset = null) {
+		cutoff = null, resonance = null, instrument = null, offset = null, channel = null) {
 		this.postMessage({
 			action: 'playSynthCustom', waveform, frequency, duration, attack, decay, sustain, release,
-			lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, instrument, offset,
+			lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, instrument, offset, channel,
 		});
 	}
 
-	noteOff() {
-		this.postMessage({ action: 'noteOff' });
+	noteOff(channel = null) {
+		this.postMessage({ action: 'noteOff', channel });
 	}
 
 	playSampleCustom(id, note = null, rate = null, loop = false, duration = null, volume = 1.0,

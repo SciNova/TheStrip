@@ -47,6 +47,7 @@ export class System {
 	}
 
 	loadGame(gameId) {
+		this.strip.clear();
 		const GameClass = this.GAMES[gameId];
 		this.game = new GameClass(this);
 		this.game.playLevel();

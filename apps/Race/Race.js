@@ -91,7 +91,7 @@ class Result extends Widget {
 	static FLASH_PERIOD = 0.15;
 
 	constructor(game, hostTravel, guestTravel) {
-		super(game, 0, game.resolution, false, 1.0);
+		super(game, 0, game.resolution, false, 1.0, 1.0);
 		this.hostTravel = hostTravel;
 		this.guestTravel = guestTravel;
 		this.blend = true;
@@ -257,8 +257,8 @@ export class Race extends Game {
 		this.semaphore = new Semaphore(this, semaphoreLocation, this.resolution / 4, !this.inverted);
 
 		const half = Math.floor(this.resolution / 2);
-		this.progressBarA = new ProgressBar(this, 0, half, Race.BAR_COLOR, false);
-		this.progressBarB = new ProgressBar(this, this.resolution - 1, half, Race.BAR_COLOR, true);
+		this.progressBarA = new ProgressBar(this, 0, half, 1.0, false, 0x000000, Race.BAR_COLOR, 0x000000);
+		this.progressBarB = new ProgressBar(this, this.resolution - 1, half, 1.0, true, 0x000000, Race.BAR_COLOR, 0x000000);
 	}
 
 	loop() {

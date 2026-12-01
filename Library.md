@@ -81,11 +81,6 @@ Symbols: Apple, Banana, Grape, Orange, Cherry, Lemon, Watermelon, Blackberry, St
 
 Two players race side by side, going back and forth across the full length, each full pass counting as a lap. Whoever completes the required number of laps first wins.
 
-### SimonSays
-
-The classic memory game. A sequence of coloured signals grows by one each level, and must be repeated back correctly; a mistake, or taking too long, replays the level, and completing the full sequence finishes it.
-
-
 ## Drafts
 
 ### Pong

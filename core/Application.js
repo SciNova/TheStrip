@@ -10,13 +10,14 @@ import { StopWatch } from '../apps/StopWatch/StopWatch.js';
 import { Dices } from '../apps/Dices/Dices.js';
 import { Slots } from '../apps/Slots/Slots.js';
 import { Darts } from '../apps/Darts/Darts.js';
-import { SimonSays } from '../apps/SimonSays/SimonSays.js';
+import { Simon } from '../apps/Simon/Simon.js';
 import { Stack } from '../apps/Stack/Stack.js';
 import { FlappyBird } from '../apps/FlappyBird/FlappyBird.js';
 import { Dino } from '../apps/Dino/Dino.js';
 import { Race } from '../apps/Race/Race.js';
 import { Pacman } from '../apps/Pacman/Pacman.js';
 import { DemoScene } from '../apps/DemoScene/DemoScene.js';
+import { Clock } from '../apps/Clock/Clock.js';
 
 import { Bomberman } from '../drafts/Bomberman/Bomberman.js';
 import { Breakout } from '../drafts/Breakout/Breakout.js';
@@ -59,7 +60,7 @@ const GAMES = {
 	[GameId.DICES]: Dices,
 	[GameId.SLOTS]: Slots,
 	[GameId.DARTS]: Darts,
-	[GameId.SIMON_SAYS]: SimonSays,
+	[GameId.SIMON]: Simon,
 	[GameId.STACK]: Stack,
 	[GameId.FLAPPY_BIRD]: FlappyBird,
 	[GameId.DINO]: Dino,
@@ -98,6 +99,8 @@ const GAMES = {
 	[GameId.DRAFT_SHOOTER_2D]: Shooter2D,
 	[GameId.DRAFT_SNAKE_2D]: Snake2D,
 	[GameId.DRAFT_SPACE_INVADERS_2D]: SpaceInvaders2D,
+
+	[GameId.CLOCK]: Clock,
 };
 
 export class Application {
