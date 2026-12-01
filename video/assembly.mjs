@@ -2,9 +2,10 @@ import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import path from 'path';
 
-const BUILD_DIR = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'build');
+const ROOT_DIR = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const TITLE = process.argv[2];
-const OUTPUT = `${TITLE}.mp4`;
+const BUILD_DIR = path.join(ROOT_DIR, 'build', TITLE); // per-title frame-*.png / audio.wav
+const OUTPUT = path.join(ROOT_DIR, 'build', `${TITLE}.mp4`); // final output stays flat, already unique per title
 
 execFileSync('ffmpeg', [
 	'-y',

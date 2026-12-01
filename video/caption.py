@@ -107,7 +107,8 @@ def main():
     captions = [c for c in captions if c[1] < video_duration]
     print("captions loaded:", len(captions))
 
-    out_dir = os.path.dirname(csv_path) or "."
+    out_dir = os.path.join(ROOT_DIR, "build", TITLE)  # per-title, same as export.mjs/assembly.mjs
+    os.makedirs(out_dir, exist_ok=True)
     png_paths = []
     input_video = ffmpeg.input(video_path)
     stream = input_video.video

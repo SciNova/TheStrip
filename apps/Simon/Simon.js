@@ -9,9 +9,10 @@ import { WidgetState } from '../../core/graphics/WidgetState.js';
 
 const TOTAL_LEVELS = 21;
 const TOTAL_RANKS = 3;
+const MAX_REPEAT = 3;
 const TONE_RELEASE = 0.05;
 const START_DURATION = 0.4;
-const END_DURATION = 0.2;
+const END_DURATION = 0.15;
 const INPUT_TIMEOUT = 5.0;
 const PROGRESS_DURATION = 3.0;
 const TONE_CHANNEL = Audio.CHANNELS - 1;
@@ -33,6 +34,7 @@ const Scales = [
 	Scale.ARABIC,
 	Scale.CHINESE,
 	Scale.SCARY,
+	Scale.CHROMATIC,
 ];
 
 function noteIndexForColor(color) {
@@ -90,17 +92,29 @@ export class Simon extends Game {
 		if (this.time > 0) {
 			return;
 		}
+		let runColor = null;
+		let runLength = 0;
 		for (let i = 0; i < TOTAL_LEVELS; i++) {
-			const r = Math.floor(this.system.random() * 4);
-			if (r === 0) {
-				this.sequence[i] = Color.RED;
-			} else if (r === 1) {
-				this.sequence[i] = Color.GREEN;
-			} else if (r === 2) {
-				this.sequence[i] = Color.BLUE;
+			let color;
+			do {
+				const r = Math.floor(this.system.random() * 4);
+				if (r === 0) {
+					color = Color.RED;
+				} else if (r === 1) {
+					color = Color.GREEN;
+				} else if (r === 2) {
+					color = Color.BLUE;
+				} else {
+					color = Color.YELLOW;
+				}
+			} while (color === runColor && runLength >= MAX_REPEAT);
+			if (color === runColor) {
+				runLength += 1;
 			} else {
-				this.sequence[i] = Color.YELLOW;
+				runColor = color;
+				runLength = 1;
 			}
+			this.sequence[i] = color;
 		}
 	}
 

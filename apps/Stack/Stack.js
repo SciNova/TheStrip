@@ -148,7 +148,6 @@ export class Stack extends Game {
 		this.snakePositionRemainder = 0.0;
 		const note = Scale.MAJOR[Math.floor(this.system.random() * Scale.MAJOR.length)];
 		this.audio.playSynthCustom(undefined, Note.frequency(note), 1.0);
-		this.playLevel();
 	}
 
 	buildStage() {

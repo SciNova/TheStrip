@@ -1,0 +1,15 @@
+text,timestamp,duration
+"Match the colors in the order they light up",0.0,2.0
+"A wrong choice just replays the sequence",25.3,2.0
+"There are three medals — bronze, silver, and gold",56.2,2.0
+"...but you have to clear every level in a tier to earn it",60.0,2.0
+"Good, completed bronze — let's go for silver",63.0,2.0
+"...and the pace keeps climbing with it — by now you can tell",80.0,2.0
+"The default is Happy Simon (major scale)",84.1,2.0
+"...and then Sad Simon (minor scale)",91.5,2.0
+"...and then Arabic Simon (double harmonic scale)",98.8,2.0
+"...and then Chinese Simon (pentatonic scale)",106.2,2.0
+"wait, isn't this racist?",109.5,2.0
+"...and then Scary Simon (augmented triad)",113.6,2.0
+"...and finally, Chromatic Simon (chromatic scale)",121.0,2.0
+"...and I like Happy Simon the most",128.3,2.0

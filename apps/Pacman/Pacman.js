@@ -191,7 +191,6 @@ export class Pacman extends Game {
 		this.moveUpPressed = false;
 		this.moveDownPressed = false;
 		this.lives = 3;
-		this.playLevel();
 	}
 
 	buildStage() {

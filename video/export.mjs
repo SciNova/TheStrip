@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { writeFileSync, readFileSync, existsSync, readFile } from 'fs';
+import { writeFileSync, readFileSync, existsSync, readFile, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import http from 'http';
@@ -33,11 +33,17 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((resolve) => server.listen(0, resolve));
 const PORT = server.address().port;
-const BUILD_DIR = path.join(ROOT_DIR, 'build');
 const TITLE = process.argv[2];
 const MODE = process.argv[3];
 const DURATION_SECONDS = Number(process.argv[4]);
 const GAME_NAME = TITLE.split('-')[0].toLowerCase();
+
+// Per-title: frame-*.png and audio.wav are intermediate artifacts, and two
+// titles' exports can genuinely run concurrently (or overlap at the tail
+// end of one and the start of another) - a shared flat build/ directory
+// means one run's frames/audio silently clobber another's mid-write.
+const BUILD_DIR = path.join(ROOT_DIR, 'build', TITLE);
+mkdirSync(BUILD_DIR, { recursive: true });
 
 const jsonPath = path.join(ROOT_DIR, 'recordings', `${TITLE}.json`);
 const { seed: SEED = null, resolution: RESOLUTION = 120, recording: commands = [] } = existsSync(jsonPath)
