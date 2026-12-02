@@ -1,19 +1,17 @@
-BUILD_DIR = build
+HEADERS := $(shell find core -name '*.h' | sort)
+SOURCES := $(shell find core -name '*.cpp' ! -iname '*test*' | sort) main.cpp
+DEVLAB = $(HOME)/DevLab/DevLab.py
+CONTAINER = DEBIAN-13
 
-FQBN_uno   = arduino:avr:uno
-FQBN_mega  = arduino:avr:mega
-FQBN_esp32 = esp32:esp32:esp32
+.PHONY: host wasm clean
 
-.PHONY: uno mega esp32 clean
+host: $(SOURCES) $(HEADERS)
+	mkdir -p build
+	g++ -std=c++17 -I. $(SOURCES) -o build/host
 
-uno:
-	arduino-cli -v compile --fqbn $(FQBN_uno) --output-dir $(BUILD_DIR)/uno .
-
-mega:
-	arduino-cli -v compile --fqbn $(FQBN_mega) --output-dir $(BUILD_DIR)/mega .
-
-esp32:
-	arduino-cli -v compile --fqbn $(FQBN_esp32) --output-dir $(BUILD_DIR)/esp32 .
+wasm: $(SOURCES) $(HEADERS)
+	mkdir -p build
+	python3 $(DEVLAB) $(CONTAINER) login "mkdir -p /host/STRIP/TheStrip/cpp/build && source /root/emsdk/emsdk_env.sh && cd /host/STRIP/TheStrip/cpp && em++ -std=c++17 -I. $(SOURCES) -o build/wasm.js"
 
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -rf build

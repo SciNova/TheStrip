@@ -1,7 +1,6 @@
 import { Button, ButtonEvent } from './Button.js';
 import { Pad } from './Pad.js';
 import { Command } from './Command.js';
-import { InputEvent } from './InputEvent.js';
 
 export class WiredPad extends Pad {
 	constructor(console, id) {

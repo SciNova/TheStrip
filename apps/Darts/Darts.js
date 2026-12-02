@@ -212,8 +212,8 @@ export class Darts extends Game {
 		this.phase = Phase.IDLE;
 	}
 
-	handleInput(padId, event) {
-		if (event.command !== Command.FIRE_PRESS) {
+	handleInput(pad, command) {
+		if (command !== Command.FIRE_PRESS) {
 			return;
 		}
 		if (this.phase === Phase.IDLE) {

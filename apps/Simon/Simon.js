@@ -212,8 +212,8 @@ export class Simon extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		switch (event.command) {
+	handleInput(pad, command) {
+		switch (command) {
 			case Command.A_PRESS: this.aHeld = true; break;
 			case Command.A_RELEASE: this.aHeld = false; break;
 			case Command.B_PRESS: this.bHeld = true; break;
@@ -225,9 +225,9 @@ export class Simon extends Game {
 		}
 
 		if (this.stage === SimonStage.PROGRESS) {
-			if ((event.command === Command.A_PRESS || event.command === Command.B_PRESS) && this.aHeld && this.bHeld) {
+			if ((command === Command.A_PRESS || command === Command.B_PRESS) && this.aHeld && this.bHeld) {
 				this.noteSetIndex = (this.noteSetIndex + Scales.length - 1) % Scales.length;
-			} else if ((event.command === Command.C_PRESS || event.command === Command.D_PRESS) && this.cHeld && this.dHeld) {
+			} else if ((command === Command.C_PRESS || command === Command.D_PRESS) && this.cHeld && this.dHeld) {
 				this.noteSetIndex = (this.noteSetIndex + 1) % Scales.length;
 			}
 			return;
@@ -239,7 +239,7 @@ export class Simon extends Game {
 
 		let color;
 		let pressed;
-		switch (event.command) {
+		switch (command) {
 			case Command.A_PRESS: color = Color.RED; pressed = true; break;
 			case Command.A_RELEASE: color = Color.RED; pressed = false; break;
 			case Command.B_PRESS: color = Color.GREEN; pressed = true; break;

@@ -85,8 +85,8 @@ export class System {
 		}
 	}
 
-	handleCommand(padId, event) {
-		switch (event.command) {
+	handleCommand(pad, command) {
+		switch (command) {
 			case Command.POWER_SHORT_PRESS:
 				if (this.state === SystemState.OFF) {
 					this.state = this.game === null ? SystemState.MENU : SystemState.GAME;
@@ -96,7 +96,7 @@ export class System {
 				break;
 
 			case Command.POWER_LONG_PRESS:
-				if (padId === 0 && (this.state === SystemState.MENU || this.state === SystemState.GAME)) {
+				if (pad === 0 && (this.state === SystemState.MENU || this.state === SystemState.GAME)) {
 					this.unload();
 					this.uptime = 0.0;
 					this.state = SystemState.OFF;
@@ -114,7 +114,7 @@ export class System {
 				break;
 
 			case Command.MENU_LONG_PRESS:
-				if (padId === 0 && this.game !== null) {
+				if (pad === 0 && this.game !== null) {
 					this.unload();
 					this.state = SystemState.MENU;
 				}
@@ -140,17 +140,17 @@ export class System {
 				if (this.state === SystemState.MENU) {
 					this.loadGame(this.menu.selected + 1);
 				} else if (this.game !== null && this.state === SystemState.GAME) {
-					if (this.recorder && this.game.state === GameState.PLAY) this.recorder.record(padId, event.command);
-					this.game.handleInput(padId, event);
+					if (this.recorder && this.game.state === GameState.PLAY) this.recorder.record(pad, command);
+					this.game.handleInput(pad, command);
 				}
 				break;
 
 			default:
 				if (this.state === SystemState.MENU) {
-					this.menu.handleInput(padId, event);
+					this.menu.handleInput(pad, command);
 				} else if (this.game !== null && this.state === SystemState.GAME) {
-					if (this.recorder && this.game.state === GameState.PLAY) this.recorder.record(padId, event.command);
-					this.game.handleInput(padId, event);
+					if (this.recorder && this.game.state === GameState.PLAY) this.recorder.record(pad, command);
+					this.game.handleInput(pad, command);
 				}
 		}
 	}

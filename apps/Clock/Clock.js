@@ -146,10 +146,10 @@ export class Clock extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		if (event.command === Command.A_PRESS || event.command === Command.LEFT_PRESS || event.command === Command.UP_PRESS || event.command === Command.FIRE_PRESS) {
+	handleInput(pad, command) {
+		if (command === Command.A_PRESS || command === Command.LEFT_PRESS || command === Command.UP_PRESS || command === Command.FIRE_PRESS) {
 			this.muted = !this.muted;
-		} else if (event.command === Command.B_PRESS || event.command === Command.C_PRESS || event.command === Command.D_PRESS || event.command === Command.RIGHT_PRESS || event.command === Command.DOWN_PRESS || event.command === Command.FIRE2_PRESS) {
+		} else if (command === Command.B_PRESS || command === Command.C_PRESS || command === Command.D_PRESS || command === Command.RIGHT_PRESS || command === Command.DOWN_PRESS || command === Command.FIRE2_PRESS) {
 			this._levelPressed();
 		}
 	}

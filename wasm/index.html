@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>wasm test</title>
+</head>
+<body>
+	<pre id="out">loading...</pre>
+
+	<script type="module">
+		import ApplicationModule from './build/application.js';
+
+		const Module = await ApplicationModule();
+		const app = Module.getApplication();
+		const out = document.getElementById('out');
+
+		function draw() {
+			out.textContent =
+				'clock.time = ' + app.clock.time +
+				'\nrtc.date = ' + app.rtc.date +
+				'\nrtc.time = ' + app.rtc.time;
+			requestAnimationFrame(draw);
+		}
+		draw();
+	</script>
+</body>
+</html>

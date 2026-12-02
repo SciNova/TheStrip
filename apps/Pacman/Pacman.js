@@ -337,19 +337,19 @@ export class Pacman extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		if (event.command === Command.A || event.command === Command.UP) {
+	handleInput(pad, command) {
+		if (command === Command.A || command === Command.UP) {
 			this.moveUpPressed = true;
 			this.moveDownPressed = false;
 			this._updateMovement();
-		} else if (event.command === Command.A_RELEASE || event.command === Command.UP_RELEASE) {
+		} else if (command === Command.A_RELEASE || command === Command.UP_RELEASE) {
 			this.moveUpPressed = false;
 			this._updateMovement();
-		} else if (event.command === Command.C || event.command === Command.DOWN) {
+		} else if (command === Command.C || command === Command.DOWN) {
 			this.moveDownPressed = true;
 			this.moveUpPressed = false;
 			this._updateMovement();
-		} else if (event.command === Command.C_RELEASE || event.command === Command.DOWN_RELEASE) {
+		} else if (command === Command.C_RELEASE || command === Command.DOWN_RELEASE) {
 			this.moveDownPressed = false;
 			this._updateMovement();
 		}

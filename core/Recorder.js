@@ -4,7 +4,7 @@ export class Recorder {
 		this.recording = [];
 	}
 
-	record(padId, command) {
-		this.recording.push([padId, command, this.system.game.time]);
+	record(pad, command) {
+		this.recording.push([pad, command, this.system.game.time]);
 	}
 }

@@ -1,15 +1,13 @@
+#pragma once
+
+#include "Widget.h"
+
 class ProgressBar : public Widget {
 public:
-	int color;
+	uint32_t color;
 	float value;
 
-	ProgressBar(Game* game, int location, int size, int color, bool inverted = false) : Widget(game, location, size, inverted) {
-		this->color = color;
-		value = 0.0;
-	}
+	ProgressBar(Game* game, int location, int size, uint32_t color, bool inverted = false);
 
-	int renderPixel(int i) override {
-		int filled = fmin(round(value * size), size);
-		return i < filled ? color : 0x000000;
-	}
+	uint32_t renderPixel(int i) override;
 };

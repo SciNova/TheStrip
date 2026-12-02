@@ -97,6 +97,6 @@ export class StopWatch extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
+	handleInput(pad, command) {
 	}
 }

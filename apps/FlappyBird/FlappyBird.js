@@ -110,8 +110,8 @@ export class FlappyBird extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		if (Command.isGameCommand(event.command)) {
+	handleInput(pad, command) {
+		if (Command.isGameCommand(command)) {
 			FlappyBird._birdBoost(this.bird);
 		}
 	}

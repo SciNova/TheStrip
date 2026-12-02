@@ -126,8 +126,8 @@ export class Moodlight extends Game {
 		this.speed = Math.max(SPEED_MIN, Math.min(SPEED_MAX, this.speed));
 	}
 
-	handleInput(padId, event) {
-		switch (event.command) {
+	handleInput(pad, command) {
+		switch (command) {
 			case Command.FIRE_PRESS:
 			case Command.FIRE2_PRESS:
 			case Command.A_PRESS:

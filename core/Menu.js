@@ -60,13 +60,13 @@ export class Menu {
 		}
 	}
 
-	handleInput(padId, event) {
-		if (event.command === Command.LEFT_PRESS || event.command === Command.A_PRESS || event.command === Command.UP_PRESS) {
+	handleInput(pad, command) {
+		if (command === Command.LEFT_PRESS || command === Command.A_PRESS || command === Command.UP_PRESS) {
 			if (this.selected > 0) {
 				this.selected -= 1;
 				this.system.audio.playSynthCustom('SINUS', 1000, 0.05, 0.0, 0.03, 0.0, 0.02);
 			}
-		} else if (event.command === Command.RIGHT_PRESS || event.command === Command.B_PRESS || event.command === Command.DOWN_PRESS) {
+		} else if (command === Command.RIGHT_PRESS || command === Command.B_PRESS || command === Command.DOWN_PRESS) {
 			if (this.selected < this.games.length - 1) {
 				this.selected += 1;
 				this.system.audio.playSynthCustom('SINUS', 1000, 0.05, 0.0, 0.03, 0.0, 0.02);

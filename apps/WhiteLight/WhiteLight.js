@@ -71,8 +71,8 @@ export class WhiteLight extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		switch (event.command) {
+	handleInput(pad, command) {
+		switch (command) {
 			case Command.FIRE_PRESS:
 			case Command.FIRE2_PRESS:
 			case Command.A_PRESS:

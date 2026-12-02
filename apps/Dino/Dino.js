@@ -160,8 +160,8 @@ export class Dino extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		if (Command.isGameCommand(event.command)) {
+	handleInput(pad, command) {
+		if (Command.isGameCommand(command)) {
 			this.player.jump();
 		}
 	}

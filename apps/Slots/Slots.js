@@ -235,17 +235,17 @@ export class Slots extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		if (event.command === Command.LEFT_PRESS) {
+	handleInput(pad, command) {
+		if (command === Command.LEFT_PRESS) {
 			this.scaleIndex = (this.scaleIndex + Scales.length - 1) % Scales.length;
 			return;
 		}
-		if (event.command === Command.RIGHT_PRESS) {
+		if (command === Command.RIGHT_PRESS) {
 			this.scaleIndex = (this.scaleIndex + 1) % Scales.length;
 			return;
 		}
 
-		if (this.stage === Slots.STAGE_IDLE && Command.isGameCommand(event.command)) {
+		if (this.stage === Slots.STAGE_IDLE && Command.isGameCommand(command)) {
 			this.spin();
 		}
 	}

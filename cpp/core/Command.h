@@ -1,3 +1,5 @@
+#pragma once
+
 class Command {
 public:
 	static constexpr int A_PRESS = 0x01;

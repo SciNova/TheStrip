@@ -1,8 +1,10 @@
+#pragma once
+
+class Game;
+
 class BasePlayer {
 public:
 	Game* game;
 
-	BasePlayer(Game* game) {
-		this->game = game;
-	}
+	BasePlayer(Game* game);
 };

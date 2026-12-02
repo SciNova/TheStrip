@@ -117,8 +117,8 @@ export class ColorLight extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		switch (event.command) {
+	handleInput(pad, command) {
+		switch (command) {
 			case Command.FIRE_PRESS:
 			case Command.A_PRESS:
 			case Command.B_PRESS:

@@ -264,14 +264,14 @@ export class Stack extends Game {
 		this.render();
 	}
 
-	handleInput(padId, event) {
-		if (event.command === Command.A) {
+	handleInput(pad, command) {
+		if (command === Command.A) {
 			this.bullets.push(new Bullet(this, Color.RED));
 			this.audio.playSynth(SystemSound.SHOOT);
-		} else if (event.command === Command.B) {
+		} else if (command === Command.B) {
 			this.bullets.push(new Bullet(this, Color.GREEN));
 			this.audio.playSynth(SystemSound.SHOOT);
-		} else if (event.command === Command.C) {
+		} else if (command === Command.C) {
 			this.bullets.push(new Bullet(this, Color.BLUE));
 			this.audio.playSynth(SystemSound.SHOOT);
 		}

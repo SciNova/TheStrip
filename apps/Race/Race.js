@@ -329,16 +329,16 @@ export class Race extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
+	handleInput(pad, command) {
 		if (this.raceState !== RaceState.PLAYING) {
 			return;
 		}
-		if (!Command.isGameCommand(event.command)) {
+		if (!Command.isGameCommand(command)) {
 			return;
 		}
-		if (padId === 0) {
+		if (pad === 0) {
 			this.playerA.boost();
-		} else if (padId === 1) {
+		} else if (pad === 1) {
 			this.playerB.boost();
 		}
 	}

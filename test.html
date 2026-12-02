@@ -3,53 +3,81 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Track player test</title>
+	<title>Screen capture test</title>
 	<style>
-		button { display: block; width: 100%; text-align: left; margin: 2px 0; font-family: monospace; }
-		h3 { margin: 10px 0 2px; }
+		body { font-family: monospace; }
+		button { display: block; width: 100%; text-align: left; margin: 2px 0; }
+		video { width: 100%; margin: 4px 0; }
 	</style>
 </head>
 <body>
-	<h3>Basic Waltz Phrase (I-IV-V-I)</h3>
-	<button id="waltz">Play</button>
-
-	<h3>Jingle Bells (first segment)</h3>
-	<button id="jingleBells">Play</button>
-
-	<h3>Portnoy Tribute (7/8)</h3>
-	<button id="portnoy">Play</button>
-
-	<h3>Looney Tunes Theme (melody only)</h3>
-	<button id="looneyTunes">Play</button>
-
-	<h3>Mario Theme (melody only)</h3>
-	<button id="mario">Play</button>
-
+	<button id="permission">Request screen-share permission</button>
+	<button id="record" disabled>Record</button>
 	<div id="status">not started</div>
+	<div id="clips"></div>
 
 	<script type="module">
-		import { ABCFormat } from '/core/abc.js';
-		import { Tracker } from '/core/tracker.js';
-
 		const status = document.getElementById('status');
-		let context = null;
+		const permissionBtn = document.getElementById('permission');
+		const recordBtn = document.getElementById('record');
+		const clipsDiv = document.getElementById('clips');
 
-		function bind(id, path) {
-			document.getElementById(id).addEventListener('click', async () => {
-				if (!context) {
-					context = new AudioContext();
-				}
-				const track = await ABCFormat.load(path);
-				new Tracker(track).play(context);
-				status.textContent = `played ${id}`;
-			});
-		}
+		let stream = null;
+		let mediaRecorder = null;
+		let chunks = [];
+		let recording = false;
 
-		bind('waltz', 'tunes/waltz.abc');
-		bind('jingleBells', 'tunes/jingle.abc');
-		bind('portnoy', 'tunes/portnoy.abc');
-		bind('looneyTunes', 'tunes/looney.abc');
-		bind('mario', 'tunes/mario.abc');
+		permissionBtn.addEventListener('click', async () => {
+			try {
+				stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+				status.textContent = 'permission granted, stream ready';
+				recordBtn.disabled = false;
+				stream.getVideoTracks()[0].addEventListener('ended', () => {
+					status.textContent = 'sharing stopped by system UI';
+					recordBtn.disabled = true;
+				});
+			} catch (err) {
+				status.textContent = 'permission denied: ' + err.message;
+			}
+		});
+
+		recordBtn.addEventListener('click', () => {
+			if (!recording) {
+				chunks = [];
+				mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+				mediaRecorder.ondataavailable = (e) => {
+					if (e.data.size > 0) {
+						chunks.push(e.data);
+					}
+				};
+				mediaRecorder.onstop = () => {
+					const blob = new Blob(chunks, { type: 'video/webm' });
+					const url = URL.createObjectURL(blob);
+
+					const video = document.createElement('video');
+					video.src = url;
+					video.controls = true;
+
+					const link = document.createElement('a');
+					link.href = url;
+					link.download = `clip-${Date.now()}.webm`;
+					link.textContent = 'download';
+
+					clipsDiv.appendChild(video);
+					clipsDiv.appendChild(link);
+					clipsDiv.appendChild(document.createElement('br'));
+				};
+				mediaRecorder.start();
+				recording = true;
+				recordBtn.textContent = 'Stop';
+				status.textContent = 'recording...';
+			} else {
+				mediaRecorder.stop();
+				recording = false;
+				recordBtn.textContent = 'Record';
+				status.textContent = 'stopped, clip saved below';
+			}
+		});
 	</script>
 </body>
 </html>

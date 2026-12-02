@@ -791,10 +791,10 @@ export class DemoScene extends Game {
 		}
 	}
 
-	handleInput(padId, event) {
-		if (event.command === Command.LEFT) {
+	handleInput(pad, command) {
+		if (command === Command.LEFT) {
 			this.stage = (this.stage - 1 + STAGE_COUNT) % STAGE_COUNT;
-		} else if (event.command === Command.RIGHT) {
+		} else if (command === Command.RIGHT) {
 			this.stage = (this.stage + 1) % STAGE_COUNT;
 		} else {
 			return;
