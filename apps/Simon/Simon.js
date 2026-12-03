@@ -2,7 +2,7 @@ import { Game } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 import { Note, Scale } from '../../core/audio/Note.js';
-import { SystemSound } from '../../core/audio/SystemSound.js';
+import { SystemSound, SystemSample } from '../../core/audio/SystemSound.js';
 import { Audio } from '../../core/audio/Audio.js';
 import { ProgressBar } from '../../core/graphics/ProgressBar.js';
 import { WidgetState } from '../../core/graphics/WidgetState.js';
@@ -199,11 +199,11 @@ export class Simon extends Game {
 				this.step = step;
 				const col = this.sequence[step - 1];
 				this._display(col);
-				this.audio.playSynthCustom('SQUARE', Note.frequency(this.noteForColor(col)), entryDuration * 0.9, 0, 0, 1.0, 0);
+				this.audio.playNote(this.noteForColor(col), 'SQUARE', entryDuration * 0.9, 0, 0, 1.0, 0);
 			}
 		} else if (this.stage === SimonStage.INPUT) {
 			if (this.levelTime - this.inputStartTime > INPUT_TIMEOUT) {
-				this.audio.playSynthCustom('SAWTOOTH', Note.frequency(FAIL_NOTE), FAIL_DURATION, 0, 0, 1.0, TONE_RELEASE);
+				this.audio.playNote(FAIL_NOTE, 'SAWTOOTH', FAIL_DURATION, 0, 0, 1.0, TONE_RELEASE);
 				this.delay(1.0);
 				this.stage = SimonStage.LEVEL_FAIL;
 			}
@@ -257,14 +257,14 @@ export class Simon extends Game {
 			}
 			const expected = this.sequence[this.step - 1];
 			if (color !== expected) {
-				this.audio.playSynthCustom('SAWTOOTH', Note.frequency(FAIL_NOTE), FAIL_DURATION, 0, 0, 1.0, TONE_RELEASE);
+				this.audio.playNote(FAIL_NOTE, 'SAWTOOTH', FAIL_DURATION, 0, 0, 1.0, TONE_RELEASE);
 				this.delay(1.0);
 				this.stage = SimonStage.LEVEL_FAIL;
 				return;
 			}
 			this.inputColor = color;
 			this._display(color);
-			this.audio.playSynthCustom('SQUARE', Note.frequency(this.noteForColor(color)), null, 0, 0, 1.0, 0, null, null, null, null, null, null, null, null, null, TONE_CHANNEL);
+			this.audio.playNote(this.noteForColor(color), 'SQUARE', null, 0, 0, 1.0, 0, null, null, null, null, null, null, TONE_CHANNEL);
 			return;
 		}
 
@@ -283,10 +283,10 @@ export class Simon extends Game {
 			if (this.level > TOTAL_LEVELS) {
 				this.stage = SimonStage.COMPLETE;
 				this.clear();
-				this.audio.play(SystemSound.CHEERING);
+				this.audio.playSample(SystemSample.CHEERING);
 			} else {
 				if (rankUp) {
-					this.audio.play(SystemSound.CHEERING);
+					this.audio.playSample(SystemSample.CHEERING);
 				}
 				this._startLevel();
 			}

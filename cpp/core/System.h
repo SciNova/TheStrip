@@ -11,7 +11,7 @@ class Sound;
 class System {
 public:
 	Game* game;
-	Audio* audio;
+	Audio audio;
 	Strip strip;
 	Clock clock;
 	Sound* sounds[Audio::CHANNELS];

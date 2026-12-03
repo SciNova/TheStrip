@@ -103,7 +103,7 @@ export class Clock extends Game {
 			this.showColon = !this.showColon;
 			this.updateDisplay();
 			if (!this.muted) {
-				this.audio.playSynth(SystemSound.TICK);
+				this.audio.play(SystemSound.TICK);
 			}
 		}
 

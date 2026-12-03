@@ -1,7 +1,7 @@
 import { Game } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
-import { SystemSound } from '../../core/audio/SystemSound.js';
+import { SystemSound, SystemSample } from '../../core/audio/SystemSound.js';
 import { Note } from '../../core/audio/Note.js';
 import { Scale } from '../../core/audio/Note.js';
 import { Shape } from '../../core/graphics/Shape.js';
@@ -88,7 +88,7 @@ class Wheel extends Shape {
 					const fruit = this.symbols[this.rotation % Wheel.NUM_SYMBOLS];
 					const scale = Scales[this.game.scaleIndex];
 					const note = scale[FRUIT_SCALE_POSITION[fruit]];
-					this.game.audio.playSynthCustom('SAWTOOTH', Note.frequency(note), 0.3, 0.0, 0.18, 0.0, 0.08);
+					this.game.audio.playNote(note, 'SAWTOOTH', 0.3, 0.0, 0.18, 0.0, 0.08);
 				}
 			}
 
@@ -103,7 +103,7 @@ class Wheel extends Shape {
 
 		if (this.speed > 0) {
 			if (Math.floor(this.rotation) !== Math.floor(this._prevRotation)) {
-				this.game.audio.playSynth(SystemSound.TICK);
+				this.game.audio.play(SystemSound.TICK);
 			}
 		}
 
@@ -218,7 +218,7 @@ export class Slots extends Game {
 		}
 
 		if (centreFruits[0] === centreFruits[1] && centreFruits[1] === centreFruits[2]) {
-			this.audio.play(SystemSound.CHEERING);
+			this.audio.playSample(SystemSample.CHEERING);
 		}
 
 		this.delay(4.0);

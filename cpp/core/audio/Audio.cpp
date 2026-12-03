@@ -1,11 +1,9 @@
 #include "Audio.h"
 #include "Sound.h"
 #include "Patch.h"
-#include "../System.h"
-#include "../Game.h"
 #include <math.h>
 
-Audio::Audio(System& system) : system(system), lfo(this) {
+Audio::Audio() {
 	sampleRate = 48000;
 	timestamp = 0.0;
 	for (int i = 0; i < CHANNELS; i++) {
@@ -13,32 +11,44 @@ Audio::Audio(System& system) : system(system), lfo(this) {
 	}
 }
 
-void Audio::playSynth(Patch* patch, float frequency) {
-	playSynthCustom(Waveform::NONE, !isnan(frequency) ? frequency : patch->frequency,
-		NAN, NAN, NAN, NAN, NAN, Waveform::NONE, NAN, LFODestination::NONE, NAN, false, NAN, NAN, patch);
+void Audio::play(Patch* sound) {
+	playCustom(sound->frequency, sound->waveform, sound->duration,
+		sound->attack, sound->decay, sound->sustain, sound->release,
+		sound->cutoff, sound->resonance,
+		sound->lfoWaveform, sound->lfoFrequency, sound->lfoAmount, sound->lfoDestination);
 }
 
-void Audio::playSynthCustom(Waveform waveform, float frequency, float duration,
+void Audio::playNote(int note, Waveform waveform, float duration,
 		float attack, float decay, float sustain, float release,
-		Waveform lfoWaveform, float lfoFrequency, LFODestination lfoDestination,
-		float lfoAmount, bool lfoSync, float cutoff, float resonance,
-		Patch* patch, float offset, int channel) {
+		float cutoff, float resonance,
+		Waveform lfoWaveform, float lfoFrequency, float lfoAmount,
+		LFODestination lfoDestination, int channel) {
 	Sound* sound = new Sound(this);
-	sound->playSynth(waveform, frequency, duration, attack, decay, sustain, release,
-		lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, patch, offset);
-	soundsOf(system)[channel != -1 ? channel : freeChannel()] = sound;
+	sound->playNote(note, waveform, duration, attack, decay, sustain, release,
+		cutoff, resonance, lfoWaveform, lfoFrequency, lfoAmount, lfoDestination);
+	sounds[channel != -1 ? channel : freeChannel()] = sound;
+}
+
+void Audio::playCustom(float frequency, Waveform waveform, float duration,
+		float attack, float decay, float sustain, float release,
+		float cutoff, float resonance,
+		Waveform lfoWaveform, float lfoFrequency, float lfoAmount,
+		LFODestination lfoDestination, int channel) {
+	Sound* sound = new Sound(this);
+	sound->playCustom(frequency, waveform, duration, attack, decay, sustain, release,
+		cutoff, resonance, lfoWaveform, lfoFrequency, lfoAmount, lfoDestination);
+	sounds[channel != -1 ? channel : freeChannel()] = sound;
 }
 
 void Audio::playSample(Sample* sample, int note, float rate, bool loop, float duration, float volume,
 		Waveform lfoWaveform, float lfoFrequency, LFODestination lfoDestination,
-		float lfoAmount, bool lfoSync, float cutoff, float resonance, float offset, int channel) {
+		float lfoAmount, float cutoff, float resonance, float offset, int channel) {
 	Sound* sound = new Sound(this);
-	sound->playSample(sample, note, rate, loop, duration, volume, lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, offset);
-	soundsOf(system)[channel != -1 ? channel : freeChannel()] = sound;
+	sound->playSample(sample, note, rate, loop, duration, volume, lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, cutoff, resonance, offset);
+	sounds[channel != -1 ? channel : freeChannel()] = sound;
 }
 
 int Audio::freeChannel() {
-	Sound** sounds = soundsOf(system);
 	int index = -1;
 	for (int i = 0; i < CHANNELS; i++) {
 		if (!sounds[i]) {
@@ -61,7 +71,6 @@ void Audio::loop() {
 }
 
 float Audio::render() {
-	Sound** sounds = soundsOf(system);
 	for (int i = 0; i < CHANNELS; i++) {
 		channels[i] = sounds[i] ? sounds[i]->render() : 0.0;
 	}
@@ -76,7 +85,6 @@ float Audio::render() {
 }
 
 void Audio::noteOff(int channel) {
-	Sound** sounds = soundsOf(system);
 	if (channel != -1) {
 		if (sounds[channel]) {
 			sounds[channel]->noteOff();
@@ -91,14 +99,9 @@ void Audio::noteOff(int channel) {
 }
 
 void Audio::stop() {
-	Sound** sounds = soundsOf(system);
 	for (int i = 0; i < CHANNELS; i++) {
 		if (sounds[i]) {
 			sounds[i]->stop();
 		}
 	}
-}
-
-Sound** Audio::soundsOf(System& system) {
-	return system.game ? system.game->sounds : system.sounds;
 }

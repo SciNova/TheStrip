@@ -2,9 +2,8 @@
 #include "System.h"
 #include <math.h>
 
-Game::Game(const char* name) : system(sys) {
+Game::Game(const char* name) : system(sys), audio(system.audio) {
 	this->name = name;
-	this->audio = system.audio;
 	this->pixels = system.strip.pixels;
 	this->resolution = system.strip.length;
 	time = 0.0;
@@ -15,6 +14,7 @@ Game::Game(const char* name) : system(sys) {
 	for (int i = 0; i < Audio::CHANNELS; i++) {
 		sounds[i] = nullptr;
 	}
+	audio.sounds = sounds;
 }
 
 void Game::loop() {
@@ -31,10 +31,12 @@ void Game::loop() {
 
 void Game::pause() {
 	state = GameState::PAUSED;
+	audio.sounds = system.sounds;
 }
 
 void Game::play() {
 	state = GameState::PLAY;
+	audio.sounds = sounds;
 }
 
 void Game::togglePause() {

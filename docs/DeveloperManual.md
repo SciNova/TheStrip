@@ -100,3 +100,104 @@ void handleInput(int pad, int command) override {
 	}
 }
 ```
+
+## Audio
+
+### Built-in sounds
+
+The simplest sound is one of the system's built-in ones — a complete, ready-to-play sound, nothing to configure:
+
+```cpp
+system.audio.play(SystemSound::EXPLOSION);
+```
+
+### Built-in samples
+
+Some are recordings instead of synthesized tones — play those with `playSample` instead:
+
+```cpp
+system.audio.playSample(SystemSample::BOOING);
+```
+
+### Custom sounds
+
+For a sound of your own, play a waveform at a note for a duration through `system.audio`:
+
+```cpp
+playNote(note, waveform, duration);
+```
+
+This plays a square wave at note C4 for half a second:
+
+```cpp
+system.audio.playNote(Note::C4, Waveform::SQUARE, 0.5);
+```
+
+For exact control over the pitch instead of a musical note, use `playCustom` with a frequency in Hz:
+
+```cpp
+system.audio.playCustom(880, Waveform::SQUARE, 0.5);
+```
+
+### Envelope
+
+`attack`, `decay`, `sustain`, and `release` come right after `duration`, in that order:
+
+- `attack` — the fade-in time.
+- `decay` — the time to settle from full volume down to the `sustain` level.
+- `sustain` — the held volume level (0 to 1, not a time).
+- `release` — the fade-out time after the note ends.
+
+```cpp
+playNote(note, waveform, duration, attack, decay, sustain, release);
+```
+
+The same square wave, now with a short attack and a longer release:
+
+```cpp
+system.audio.playNote(Note::C4, Waveform::SQUARE, 0.5, 0.05, 0.1, 0.6, 0.2);
+```
+
+### Filter
+
+`cutoff` and `resonance` shape the tone by cutting frequencies above a point:
+
+- `cutoff` — the cutoff frequency, in Hz.
+- `resonance` — how pronounced the peak is right at the cutoff.
+
+```cpp
+playNote(note, waveform, duration, attack, decay, sustain, release, cutoff, resonance);
+```
+
+A square wave muffled down to 400Hz, with a pronounced resonance peak:
+
+```cpp
+system.audio.playNote(Note::C4, Waveform::SQUARE, 1.0, 0.05, 0.1, 0.6, 0.2, 400, 0.6);
+```
+
+### LFO
+
+For modulation, you need an LFO — a second, slower waveform that doesn't make sound itself, but moves something else over time:
+
+- `lfoWaveform` — the shape of the modulation wave, same `Waveform` values as the synth itself.
+- `lfoFrequency` — how fast it cycles, in Hz.
+- `lfoAmount` — how strongly it modulates the destination.
+- `lfoDestination` — what it modulates: `PITCH` for vibrato, `VOLUME` for tremolo, or `CUTOFF` for a wah-like sweep.
+
+Vibrato — a 6Hz LFO wobbling the pitch by 2%:
+
+```cpp
+system.audio.playNote(Note::C4, Waveform::SQUARE, 1.0, 0.05, 0.1, 0.6, 0.2, NAN, NAN, Waveform::SINUS, 6.0, 0.02, LFODestination::PITCH);
+```
+
+Tremolo — the same 6Hz LFO, now wobbling the volume by 50%:
+
+```cpp
+system.audio.playNote(Note::C4, Waveform::SQUARE, 1.0, 0.05, 0.1, 0.6, 0.2, NAN, NAN, Waveform::SINUS, 6.0, 0.5, LFODestination::VOLUME);
+```
+
+Wah — a slower 2Hz LFO wobbling the filter cutoff by 80%:
+
+```cpp
+system.audio.playNote(Note::C4, Waveform::SQUARE, 1.0, 0.05, 0.1, 0.6, 0.2, NAN, NAN, Waveform::SINUS, 2.0, 0.8, LFODestination::CUTOFF);
+```

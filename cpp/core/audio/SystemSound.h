@@ -4,56 +4,25 @@
 #include "Waveform.h"
 #include "LFODestination.h"
 
+class Sample;
+
+class SystemSample {
+public:
+	static Sample* BOOING;
+	static Sample* CHEERING;
+};
+
+inline Sample* SystemSample::BOOING = nullptr;
+inline Sample* SystemSample::CHEERING = nullptr;
+
 class SystemSound {
 public:
-	static Patch BOOING;
-	static Patch CHEERING;
-	static Patch BASS;
-	static Patch PIANO;
-	static Patch SYNTH;
 	static Patch TICK;
 	static Patch SHOOT;
 	static Patch WARNING;
 	static Patch EXPLOSION;
 	static Patch SPAWN;
 	static Patch CHECKPOINT;
-};
-
-inline Patch SystemSound::BOOING = {
-	.sample = nullptr,
-	.waveform = Waveform::NONE,
-};
-
-inline Patch SystemSound::CHEERING = {
-	.sample = nullptr,
-	.waveform = Waveform::NONE,
-};
-
-inline Patch SystemSound::BASS = {
-	.waveform = Waveform::SINUS,
-	.frequency = 110,
-	.attack = 0.01,
-	.decay = 0.1,
-	.sustain = 0.8,
-	.release = 0.2,
-};
-
-inline Patch SystemSound::PIANO = {
-	.waveform = Waveform::SQUARE,
-	.frequency = 440,
-	.attack = 0.0,
-	.decay = 0.3,
-	.sustain = 0.3,
-	.release = 0.3,
-};
-
-inline Patch SystemSound::SYNTH = {
-	.waveform = Waveform::SAWTOOTH,
-	.frequency = 440,
-	.attack = 0.0,
-	.decay = 0.1,
-	.sustain = 0.6,
-	.release = 0.15,
 };
 
 inline Patch SystemSound::TICK = {
@@ -78,7 +47,6 @@ inline Patch SystemSound::SHOOT = {
 	.lfoFrequency = 6,
 	.lfoDestination = LFODestination::PITCH,
 	.lfoAmount = 0.9,
-	.lfoSync = true,
 };
 
 inline Patch SystemSound::WARNING = {
@@ -93,7 +61,6 @@ inline Patch SystemSound::WARNING = {
 	.lfoFrequency = 30,
 	.lfoDestination = LFODestination::VOLUME,
 	.lfoAmount = 0.8,
-	.lfoSync = true,
 };
 
 inline Patch SystemSound::EXPLOSION = {
@@ -108,7 +75,6 @@ inline Patch SystemSound::EXPLOSION = {
 	.lfoFrequency = 1.2,
 	.lfoDestination = LFODestination::CUTOFF,
 	.lfoAmount = 0.9,
-	.lfoSync = true,
 	.cutoff = 3000,
 	.resonance = 0.3,
 };
@@ -125,7 +91,6 @@ inline Patch SystemSound::SPAWN = {
 	.lfoFrequency = 8,
 	.lfoDestination = LFODestination::PITCH,
 	.lfoAmount = 0.7,
-	.lfoSync = true,
 };
 
 inline Patch SystemSound::CHECKPOINT = {

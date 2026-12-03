@@ -63,7 +63,7 @@ export class StopWatch extends Game {
 			this.lastSecond = currentSecond;
 			this.showColon = !this.showColon;
 			this.updateDisplay();
-			this.audio.playSynth(SystemSound.TICK);
+			this.audio.play(SystemSound.TICK);
 		}
 
 		for (let i = 0; i < this.resolution; i++) {

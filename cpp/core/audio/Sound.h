@@ -8,8 +8,6 @@
 #include "Filter.h"
 
 class Audio;
-class System;
-class Patch;
 class Sample;
 
 class Sound {
@@ -23,7 +21,6 @@ public:
 	LFO lfo;
 	LFODestination lfoDestination;
 	float lfoAmount;
-	bool lfoSync;
 	Filter filter;
 
 	Waveform waveform;
@@ -43,18 +40,24 @@ public:
 
 	Sound(Audio* audio);
 
-	void playSynth(Waveform waveform, float frequency, float duration = NAN,
+	void playNote(int note, Waveform waveform, float duration = NAN,
 			float attack = NAN, float decay = NAN, float sustain = NAN, float release = NAN,
-			Waveform lfoWaveform = Waveform::NONE, float lfoFrequency = NAN, LFODestination lfoDestination = LFODestination::NONE,
-			float lfoAmount = NAN, bool lfoSync = false, float cutoff = NAN, float resonance = NAN,
-			Patch* patch = nullptr, float offset = NAN);
+			float cutoff = NAN, float resonance = NAN,
+			Waveform lfoWaveform = Waveform::NONE, float lfoFrequency = NAN, float lfoAmount = NAN,
+			LFODestination lfoDestination = LFODestination::NONE);
+
+	void playCustom(float frequency, Waveform waveform, float duration = NAN,
+			float attack = NAN, float decay = NAN, float sustain = NAN, float release = NAN,
+			float cutoff = NAN, float resonance = NAN,
+			Waveform lfoWaveform = Waveform::NONE, float lfoFrequency = NAN, float lfoAmount = NAN,
+			LFODestination lfoDestination = LFODestination::NONE);
 
 	void playSample(Sample* sample, int note = Note::NONE, float rate = NAN, bool loop = false, float duration = NAN, float volume = 1.0,
 			Waveform lfoWaveform = Waveform::NONE, float lfoFrequency = NAN, LFODestination lfoDestination = LFODestination::VOLUME,
-			float lfoAmount = 1.0, bool lfoSync = false, float cutoff = NAN, float resonance = NAN, float offset = NAN);
+			float lfoAmount = 1.0, float cutoff = NAN, float resonance = NAN, float offset = NAN);
 
-	void applyLfoAndFilter(Waveform lfoWaveform, float lfoFrequency, LFODestination lfoDestination,
-			float lfoAmount, bool lfoSync, float cutoff, float resonance, Patch* patch);
+	void applyLfoAndFilter(float cutoff, float resonance,
+			Waveform lfoWaveform, float lfoFrequency, float lfoAmount, LFODestination lfoDestination);
 
 	void noteOff();
 	void remove();

@@ -2,7 +2,7 @@ import { Game } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { GameState } from '../../core/Game.js';
-import { SystemSound } from '../../core/audio/SystemSound.js';
+import { SystemSound, SystemSample } from '../../core/audio/SystemSound.js';
 import { Note, Scale } from '../../core/audio/Note.js';
 import { Shape } from '../../core/graphics/Shape.js';
 import { Alignment } from '../../core/graphics/Alignment.js';
@@ -147,7 +147,7 @@ export class Stack extends Game {
 		this.bullets = [];
 		this.snakePositionRemainder = 0.0;
 		const note = Scale.MAJOR[Math.floor(this.system.random() * Scale.MAJOR.length)];
-		this.audio.playSynthCustom(undefined, Note.frequency(note), 1.0);
+		this.audio.playNote(note, undefined, 1.0);
 	}
 
 	buildStage() {
@@ -202,14 +202,14 @@ export class Stack extends Game {
 			for (const dot of this.snake.dots) {
 				currentPos += 1 + dot.gap;
 				if (currentPos === this.resolution - 1) {
-					this.audio.playSynth(SystemSound.SPAWN);
+					this.audio.play(SystemSound.SPAWN);
 					break;
 				}
 			}
 		}
 
 		if (this.snake.position === 0) {
-			this.audio.play(SystemSound.BOOING);
+			this.audio.playSample(SystemSample.BOOING);
 			this.bullets = [];
 			this.delay(4.0);
 			return;
@@ -240,19 +240,19 @@ export class Stack extends Game {
 					headDot.explode();
 					this.snake.position += 1 + headDot.gap;
 					this.bullets.shift();
-					this.audio.playSynth(SystemSound.EXPLOSION);
+					this.audio.play(SystemSound.EXPLOSION);
 				} else {
 					this.bullets.shift();
 					const newDot = new Dot(this, bullet.color, 0);
 					this.snake.dots.unshift(newDot);
 					this.snake.position -= 1;
-					this.audio.playSynth(SystemSound.WARNING);
+					this.audio.play(SystemSound.WARNING);
 				}
 			}
 		}
 
 		if (this.snake.dots.length === 0) {
-			this.audio.play(SystemSound.CHEERING);
+			this.audio.playSample(SystemSample.CHEERING);
 			if (this.level === this.snake.LEVELS) {
 				this.state = GameState.COMPLETED;
 			} else {
@@ -267,13 +267,13 @@ export class Stack extends Game {
 	handleInput(pad, command) {
 		if (command === Command.A) {
 			this.bullets.push(new Bullet(this, Color.RED));
-			this.audio.playSynth(SystemSound.SHOOT);
+			this.audio.play(SystemSound.SHOOT);
 		} else if (command === Command.B) {
 			this.bullets.push(new Bullet(this, Color.GREEN));
-			this.audio.playSynth(SystemSound.SHOOT);
+			this.audio.play(SystemSound.SHOOT);
 		} else if (command === Command.C) {
 			this.bullets.push(new Bullet(this, Color.BLUE));
-			this.audio.playSynth(SystemSound.SHOOT);
+			this.audio.play(SystemSound.SHOOT);
 		}
 	}
 }

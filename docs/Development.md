@@ -20,6 +20,8 @@ Moodlight: Shows continuous rainbow gradient; three buttons control speed (incre
 
 ## Log
 
+#### [3 Dec 2026 – Claude Sonnet 5 – DeveloperManual.md's Audio section built section by section, surfacing and fixing a chain of real design flaws in the audio engine: a disconnected System::audio pointer, a Patch-plus-manual-override mashup traced to its origin commit, a half-implemented LFO sharing mode, an unused offset parameter, and three sound categories wrongly sharing one shape, each fixed first in JS and ported to cpp/](../log/20261203.md)
+
 #### [2 Dec 2026 (b) – Claude Sonnet 5 – Documentation reorganized into docs/, a DeveloperManual.md begun section by section against real cpp/ code, a dead InputEvent abstraction removed from the JS core, a real non-virtual-dispatch bug caught and fixed in the C++ Game class along the way, and Color converted from an enum class to plain constexpr constants to match the JS core's own earlier precedent](../log/20261202b.md)
 
 #### [2 Dec 2026 – Claude Sonnet 5 – A `wasm/` exploration folder built up from a Clock demo into a verified async File-loading state machine, a real C++ `core/` engine port begun with Audio/Sound and trackers deliberately scoped out, a project-wide header-only→.h/.cpp split forced by a genuine circular dependency, and a first real Arduino/ESP32 build attempt](../log/20261202.md)

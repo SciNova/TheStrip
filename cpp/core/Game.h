@@ -15,7 +15,7 @@ enum class GameState {
 class Game {
 public:
 	System& system;
-	Audio* audio;
+	Audio& audio;
 	uint32_t* pixels;
 	uint8_t resolution;
 	const char* name;

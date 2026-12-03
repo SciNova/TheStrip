@@ -1,7 +1,7 @@
 import { Game } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
-import { SystemSound } from '../../core/audio/SystemSound.js';
+import { SystemSound, SystemSample } from '../../core/audio/SystemSound.js';
 import { Shape } from '../../core/graphics/Shape.js';
 import { Alignment } from '../../core/graphics/Alignment.js';
 import { EdgeMode } from '../../core/graphics/EdgeMode.js';
@@ -35,16 +35,16 @@ class Semaphore extends Widget {
 
 		if (this.phase === null && elapsed >= 1.0) {
 			this.phase = SemaphoreState.RED;
-			this.game.audio.playSynthCustom('SQUARE', 880, 0.15, 0.0, 0.0, 1.0, 0.05);
+			this.game.audio.playCustom(880, 'SQUARE', 0.15, 0.0, 0.0, 1.0, 0.05);
 		} else if (this.phase === SemaphoreState.RED && elapsed >= 2.0) {
 			this.phase = SemaphoreState.RED2;
-			this.game.audio.playSynthCustom('SQUARE', 880, 0.15, 0.0, 0.0, 1.0, 0.05);
+			this.game.audio.playCustom(880, 'SQUARE', 0.15, 0.0, 0.0, 1.0, 0.05);
 		} else if (this.phase === SemaphoreState.RED2 && elapsed >= 3.0) {
 			this.phase = SemaphoreState.YELLOW;
-			this.game.audio.playSynthCustom('SQUARE', 880, 0.15, 0.0, 0.0, 1.0, 0.05);
+			this.game.audio.playCustom(880, 'SQUARE', 0.15, 0.0, 0.0, 1.0, 0.05);
 		} else if (this.phase === SemaphoreState.YELLOW && elapsed >= 4.0) {
 			this.phase = SemaphoreState.GREEN;
-			this.game.audio.playSynthCustom('SQUARE', 880, 0.4, 0.0, 0.0, 1.0, 0.05);
+			this.game.audio.playCustom(880, 'SQUARE', 0.4, 0.0, 0.0, 1.0, 0.05);
 		} else if (this.phase === SemaphoreState.GREEN && elapsed >= 5.5) {
 			this.fadeOut();
 		}
@@ -176,13 +176,13 @@ class Player extends Shape {
 		this.travel += Math.abs(this.location - oldLocation);
 		if (this.travel >= this.lap * this.game.resolution * 2) {
 			this.lap += 1;
-			this.game.audio.playSynth(SystemSound.CHECKPOINT);
+			this.game.audio.play(SystemSound.CHECKPOINT);
 		}
 
 		const prevTick = Math.floor(prevTravel / (this.game.resolution * Player.TICK));
 		const currTick = Math.floor(this.travel / (this.game.resolution * Player.TICK));
 		if (prevTick !== currTick) {
-			this.game.audio.playSynth(SystemSound.TICK);
+			this.game.audio.play(SystemSound.TICK);
 		}
 
 		this.alignment = this.reverse ? Alignment.FORWARD : Alignment.BACKWARD;
@@ -290,7 +290,7 @@ export class Race extends Game {
 					this.raceState = RaceState.PLAYING;
 				}
 			} else if (this.playerA.lap > Race.TOTAL_LAPS || this.playerB.lap > Race.TOTAL_LAPS) {
-				this.audio.play(SystemSound.CHEERING);
+				this.audio.playSample(SystemSample.CHEERING);
 
 				const hostTravel = this.playerA.travel;
 				const guestTravel = this.playerB.travel;

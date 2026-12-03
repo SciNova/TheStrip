@@ -1,16 +1,7 @@
 import { LFODestination } from './LFODestination.js';
 
-export const SystemSound = Object.freeze({
-	BOOING: Object.freeze({
-		sample: 0,
-		waveform: null,
-		duration: null,
-	}),
-	CHEERING: Object.freeze({
-		sample: 1,
-		waveform: null,
-		duration: null,
-	}),
+
+export const Patch = Object.freeze({
 	BASS: Object.freeze({
 		sample: null,
 		waveform: 'SINUS',
@@ -41,6 +32,14 @@ export const SystemSound = Object.freeze({
 		sustain: 0.6,
 		release: 0.15,
 	}),
+});
+
+export const SystemSample = Object.freeze({
+	BOOING: 0,
+	CHEERING: 1,
+});
+
+export const SystemSound = Object.freeze({
 	TICK: Object.freeze({
 		sample: null,
 		waveform: 'NOISE',
@@ -64,7 +63,6 @@ export const SystemSound = Object.freeze({
 		lfoFrequency: 6,
 		lfoDestination: LFODestination.PITCH,
 		lfoAmount: 0.9,
-		lfoSync: true,
 	}),
 	WARNING: Object.freeze({
 		sample: null,
@@ -79,7 +77,6 @@ export const SystemSound = Object.freeze({
 		lfoFrequency: 30,
 		lfoDestination: LFODestination.VOLUME,
 		lfoAmount: 0.8,
-		lfoSync: true,
 	}),
 	EXPLOSION: Object.freeze({
 		sample: null,
@@ -94,7 +91,6 @@ export const SystemSound = Object.freeze({
 		lfoFrequency: 1.2,
 		lfoDestination: LFODestination.CUTOFF,
 		lfoAmount: 0.9,
-		lfoSync: true,
 		cutoff: 3000,
 		resonance: 0.3,
 	}),
@@ -111,7 +107,6 @@ export const SystemSound = Object.freeze({
 		lfoFrequency: 8,
 		lfoDestination: LFODestination.PITCH,
 		lfoAmount: 0.7,
-		lfoSync: true,
 	}),
 	CHECKPOINT: Object.freeze({
 		sample: null,

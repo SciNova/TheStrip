@@ -1,9 +1,6 @@
 #include "Sound.h"
 #include "Audio.h"
-#include "Patch.h"
 #include "Sample.h"
-#include "../System.h"
-#include "../Game.h"
 #include <math.h>
 
 Sound::Sound(Audio* audio) : lfo(audio), filter(audio) {
@@ -15,7 +12,6 @@ Sound::Sound(Audio* audio) : lfo(audio), filter(audio) {
 	volume = 0.0;
 	lfoDestination = LFODestination::NONE;
 	lfoAmount = NAN;
-	lfoSync = false;
 
 	waveform = Waveform::NONE;
 	frequency = 0.0;
@@ -33,31 +29,40 @@ Sound::Sound(Audio* audio) : lfo(audio), filter(audio) {
 	position = 0.0;
 }
 
-void Sound::playSynth(Waveform waveform, float frequency, float duration,
+void Sound::playNote(int note, Waveform waveform, float duration,
 		float attack, float decay, float sustain, float release,
-		Waveform lfoWaveform, float lfoFrequency, LFODestination lfoDestination,
-		float lfoAmount, bool lfoSync, float cutoff, float resonance,
-		Patch* patch, float offset) {
-	this->waveform = (waveform != Waveform::NONE) ? waveform : (patch ? patch->waveform : Waveform::NONE);
+		float cutoff, float resonance,
+		Waveform lfoWaveform, float lfoFrequency, float lfoAmount,
+		LFODestination lfoDestination) {
+	playCustom(Note::frequency(note), waveform, duration, attack, decay, sustain, release,
+		cutoff, resonance, lfoWaveform, lfoFrequency, lfoAmount, lfoDestination);
+}
+
+void Sound::playCustom(float frequency, Waveform waveform, float duration,
+		float attack, float decay, float sustain, float release,
+		float cutoff, float resonance,
+		Waveform lfoWaveform, float lfoFrequency, float lfoAmount,
+		LFODestination lfoDestination) {
+	this->waveform = waveform;
 	this->frequency = frequency;
-	this->attack = !isnan(attack) ? attack : (patch && !isnan(patch->attack) ? patch->attack : 0.0);
-	this->decay = !isnan(decay) ? decay : (patch && !isnan(patch->decay) ? patch->decay : 0.0);
-	this->sustain = !isnan(sustain) ? sustain : (patch && !isnan(patch->sustain) ? patch->sustain : 1.0);
-	this->release = !isnan(release) ? release : (patch && !isnan(patch->release) ? patch->release : 0.0);
-	this->duration = !isnan(duration) ? duration : (patch ? patch->duration : NAN);
+	this->attack = !isnan(attack) ? attack : 0.0;
+	this->decay = !isnan(decay) ? decay : 0.0;
+	this->sustain = !isnan(sustain) ? sustain : 1.0;
+	this->release = !isnan(release) ? release : 0.0;
+	this->duration = duration;
 	timestamp = audio->timestamp;
-	phase = !isnan(offset) ? fmod(offset * this->frequency, 1.0) : 0.0;
+	phase = 0.0;
 	playing = true;
 	volume = 0.0;
 	releaseTimestamp = NAN;
 	releaseVolume = 0.0;
 
-	applyLfoAndFilter(lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, patch);
+	applyLfoAndFilter(cutoff, resonance, lfoWaveform, lfoFrequency, lfoAmount, lfoDestination);
 }
 
 void Sound::playSample(Sample* sample, int note, float rate, bool loop, float duration, float volume,
 		Waveform lfoWaveform, float lfoFrequency, LFODestination lfoDestination,
-		float lfoAmount, bool lfoSync, float cutoff, float resonance, float offset) {
+		float lfoAmount, float cutoff, float resonance, float offset) {
 	this->sample = sample;
 	if (!isnan(rate)) {
 		this->rate = rate;
@@ -75,32 +80,25 @@ void Sound::playSample(Sample* sample, int note, float rate, bool loop, float du
 	position = !isnan(offset) ? offset * audio->sampleRate : 0.0;
 	playing = true;
 
-	applyLfoAndFilter(lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, nullptr);
+	applyLfoAndFilter(cutoff, resonance, lfoWaveform, lfoFrequency, lfoAmount, lfoDestination);
 }
 
-void Sound::applyLfoAndFilter(Waveform lfoWaveform, float lfoFrequency, LFODestination lfoDestination,
-		float lfoAmount, bool lfoSync, float cutoff, float resonance, Patch* patch) {
-	bool resolvedLfoSync = lfoSync || (patch && patch->lfoSync);
-	Waveform resolvedLfoWaveform = (lfoWaveform != Waveform::NONE) ? lfoWaveform : (patch ? patch->lfoWaveform : Waveform::NONE);
-	float resolvedLfoFrequency = !isnan(lfoFrequency) ? lfoFrequency : (patch ? patch->lfoFrequency : NAN);
-	LFO& lfoTarget = resolvedLfoSync ? lfo : audio->lfo;
-	if (resolvedLfoWaveform != Waveform::NONE) {
-		lfoTarget.waveform = resolvedLfoWaveform;
+void Sound::applyLfoAndFilter(float cutoff, float resonance,
+		Waveform lfoWaveform, float lfoFrequency, float lfoAmount, LFODestination lfoDestination) {
+	if (lfoWaveform != Waveform::NONE) {
+		lfo.waveform = lfoWaveform;
 	}
-	if (!isnan(resolvedLfoFrequency)) {
-		lfoTarget.frequency = resolvedLfoFrequency;
+	if (!isnan(lfoFrequency)) {
+		lfo.frequency = lfoFrequency;
 	}
-	this->lfoDestination = (lfoDestination != LFODestination::NONE) ? lfoDestination : (patch ? patch->lfoDestination : LFODestination::NONE);
-	this->lfoAmount = !isnan(lfoAmount) ? lfoAmount : (patch && !isnan(patch->lfoAmount) ? patch->lfoAmount : 1.0);
-	this->lfoSync = resolvedLfoSync;
+	this->lfoDestination = lfoDestination;
+	this->lfoAmount = !isnan(lfoAmount) ? lfoAmount : 1.0;
 
-	float resolvedCutoff = !isnan(cutoff) ? cutoff : (patch ? patch->cutoff : NAN);
-	float resolvedResonance = !isnan(resonance) ? resonance : (patch ? patch->resonance : NAN);
-	if (!isnan(resolvedCutoff)) {
-		filter.cutoff = resolvedCutoff;
+	if (!isnan(cutoff)) {
+		filter.cutoff = cutoff;
 	}
-	if (!isnan(resolvedResonance)) {
-		filter.resonance = resolvedResonance;
+	if (!isnan(resonance)) {
+		filter.resonance = resonance;
 	}
 }
 
@@ -114,10 +112,9 @@ void Sound::noteOff() {
 }
 
 void Sound::remove() {
-	Sound** sounds = audio->system.game ? audio->system.game->sounds : audio->system.sounds;
 	for (int i = 0; i < Audio::CHANNELS; i++) {
-		if (sounds[i] == this) {
-			sounds[i] = nullptr;
+		if (audio->sounds[i] == this) {
+			audio->sounds[i] = nullptr;
 			break;
 		}
 	}
@@ -188,7 +185,7 @@ float Sound::renderSynth() {
 	}
 
 	if (lfoDestination == LFODestination::PITCH) {
-		LFO& source = lfoSync ? lfo : audio->lfo;
+		LFO& source = lfo;
 		float freq = frequency * (1.0 + lfoAmount * source.render());
 		phase = fmod(phase + freq / audio->sampleRate, 1.0);
 		value *= volume;
@@ -196,10 +193,10 @@ float Sound::renderSynth() {
 		phase = fmod(phase + frequency / audio->sampleRate, 1.0);
 
 		if (lfoDestination == LFODestination::VOLUME) {
-			LFO& source = lfoSync ? lfo : audio->lfo;
+			LFO& source = lfo;
 			value *= volume * lfoAmount * source.render();
 		} else if (lfoDestination == LFODestination::CUTOFF) {
-			LFO& source = lfoSync ? lfo : audio->lfo;
+			LFO& source = lfo;
 			float cutoff = filter.cutoff * (1.0 + lfoAmount * source.render());
 			value = filter.process(value, cutoff) * volume;
 		} else {
@@ -245,14 +242,14 @@ float Sound::renderSample() {
 	position += rate;
 
 	if (lfoDestination == LFODestination::VOLUME) {
-		LFO& source = lfoSync ? lfo : audio->lfo;
+		LFO& source = lfo;
 		value *= volume * lfoAmount * source.render();
 	} else if (lfoDestination == LFODestination::CUTOFF) {
-		LFO& source = lfoSync ? lfo : audio->lfo;
+		LFO& source = lfo;
 		float cutoff = filter.cutoff * (1.0 + lfoAmount * source.render());
 		value = filter.process(value, cutoff) * volume;
 	} else if (lfoDestination == LFODestination::PITCH) {
-		LFO& source = lfoSync ? lfo : audio->lfo;
+		LFO& source = lfo;
 		float r = rate * (1.0 + lfoAmount * source.render());
 		position += r - rate;
 		value *= volume;

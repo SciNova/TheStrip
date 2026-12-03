@@ -1,4 +1,3 @@
-import { LFO } from './LFO.js';
 import { Sound } from './Sound.js';
 import { LFODestination } from './LFODestination.js';
 
@@ -11,7 +10,6 @@ export class Audio {
 		this.timestamp = 0.0;
 		this.channels = new Float32Array(Audio.CHANNELS);
 		this.data = [];
-		this.lfo = new LFO(this);
 		this.system.sounds = new Array(Audio.CHANNELS).fill(null);
 		this.system.trackers = [];
 		this.system.freeChannels = Audio.CHANNELS;
@@ -22,16 +20,24 @@ export class Audio {
 		return this._nextCustomId++;
 	}
 
-	playSynth(patch, frequency = null) {
-		this.playSynthCustom(undefined, frequency ?? patch.frequency, undefined, undefined, undefined, undefined, undefined,
-			undefined, undefined, undefined, undefined, undefined, undefined, undefined, patch);
+	play(sound) {
+		this.playCustom(sound.frequency, sound.waveform, sound.duration, sound.attack, sound.decay, sound.sustain, sound.release,
+			sound.lfoWaveform, sound.lfoFrequency, sound.lfoDestination, sound.lfoAmount, sound.cutoff, sound.resonance);
 	}
 
-	playSynthCustom(waveform = null, frequency, duration = null, attack = null, decay = null, sustain = null, release = null,
-		lfoWaveform = null, lfoFrequency = null, lfoDestination = null, lfoAmount = null, lfoSync = null,
-		cutoff = null, resonance = null, patch = null, offset = null, channel = null) {
+	playNote(note, waveform, duration = null, attack = null, decay = null, sustain = null, release = null,
+		lfoWaveform = null, lfoFrequency = null, lfoDestination = null, lfoAmount = null,
+		cutoff = null, resonance = null, channel = null) {
 		const sound = new Sound(this);
-		sound.playSynth(waveform, frequency, duration, attack, decay, sustain, release, lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, patch, offset);
+		sound.playNote(note, waveform, duration, attack, decay, sustain, release, lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, cutoff, resonance);
+		(this.system.game ?? this.system).sounds[channel ?? this.freeChannel()] = sound;
+	}
+
+	playCustom(frequency, waveform = null, duration = null, attack = null, decay = null, sustain = null, release = null,
+		lfoWaveform = null, lfoFrequency = null, lfoDestination = null, lfoAmount = null,
+		cutoff = null, resonance = null, channel = null) {
+		const sound = new Sound(this);
+		sound.playCustom(frequency, waveform, duration, attack, decay, sustain, release, lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, cutoff, resonance);
 		(this.system.game ?? this.system).sounds[channel ?? this.freeChannel()] = sound;
 	}
 
@@ -76,11 +82,11 @@ export class Audio {
 		return index;
 	}
 
-	playSample(id, note = null, rate = null, loop = false, duration = null, volume = 1.0,
-		lfoWaveform = null, lfoFrequency = null, lfoDestination = LFODestination.NONE, lfoAmount = 1.0, lfoSync = false,
+	playSample(sample, note = null, rate = null, loop = false, duration = null, volume = 1.0,
+		lfoWaveform = null, lfoFrequency = null, lfoDestination = LFODestination.NONE, lfoAmount = 1.0,
 		cutoff = null, resonance = null, offset = null, channel = null) {
 		const sound = new Sound(this);
-		sound.playSample(id, note, rate, loop, duration, volume, lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, offset);
+		sound.playSample(sample, note, rate, loop, duration, volume, lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, cutoff, resonance, offset);
 		(this.system.game ?? this.system).sounds[channel ?? this.freeChannel()] = sound;
 	}
 

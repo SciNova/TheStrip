@@ -15,7 +15,6 @@ export class Sound {
 		this.lfo = new LFO(audio);
 		this.lfoDestination = null;
 		this.lfoAmount = null;
-		this.lfoSync = null;
 		this.filter = new Filter(audio);
 
 		this.waveform = null;
@@ -34,29 +33,35 @@ export class Sound {
 		this.position = 0.0;
 	}
 
-	playSynth(waveform = null, frequency, duration = null, attack = null, decay = null, sustain = null, release = null,
-		lfoWaveform = null, lfoFrequency = null, lfoDestination = null, lfoAmount = null, lfoSync = null,
-		cutoff = null, resonance = null, patch = null, offset = null) {
-		const p = patch ?? {};
-		this.waveform = waveform ?? p.waveform;
+	playNote(note, waveform, duration = null, attack = null, decay = null, sustain = null, release = null,
+		lfoWaveform = null, lfoFrequency = null, lfoDestination = null, lfoAmount = null,
+		cutoff = null, resonance = null) {
+		this.playCustom(Note.frequency(note), waveform, duration, attack, decay, sustain, release,
+			lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, cutoff, resonance);
+	}
+
+	playCustom(frequency, waveform = null, duration = null, attack = null, decay = null, sustain = null, release = null,
+		lfoWaveform = null, lfoFrequency = null, lfoDestination = null, lfoAmount = null,
+		cutoff = null, resonance = null) {
+		this.waveform = waveform;
 		this.frequency = frequency;
-		this.attack = attack ?? p.attack ?? 0.0;
-		this.decay = decay ?? p.decay ?? 0.0;
-		this.sustain = sustain ?? p.sustain ?? 1.0;
-		this.release = release ?? p.release ?? 0.0;
-		this.duration = duration ?? p.duration ?? null;
+		this.attack = attack ?? 0.0;
+		this.decay = decay ?? 0.0;
+		this.sustain = sustain ?? 1.0;
+		this.release = release ?? 0.0;
+		this.duration = duration;
 		this.timestamp = this.audio.timestamp;
-		this.phase = offset !== null ? (offset * this.frequency) % 1.0 : 0.0;
+		this.phase = 0.0;
 		this.playing = true;
 		this.volume = 0.0;
 		this.releaseTimestamp = null;
 		this.releaseVolume = 0.0;
 
-		this._applyLfoAndFilter(lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, p);
+		this._applyLfoAndFilter(lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, cutoff, resonance);
 	}
 
 	playSample(id, note = null, rate = null, loop = false, duration = null, volume = 1.0,
-		lfoWaveform = null, lfoFrequency = null, lfoDestination = LFODestination.NONE, lfoAmount = 1.0, lfoSync = false,
+		lfoWaveform = null, lfoFrequency = null, lfoDestination = LFODestination.NONE, lfoAmount = 1.0,
 		cutoff = null, resonance = null, offset = null) {
 		this.sample = id;
 		if (rate !== null) {
@@ -75,32 +80,24 @@ export class Sound {
 		this.position = offset !== null ? offset * this.audio.sampleRate : 0.0;
 		this.playing = true;
 
-		this._applyLfoAndFilter(lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, null);
+		this._applyLfoAndFilter(lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, cutoff, resonance);
 	}
 
-	_applyLfoAndFilter(lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, lfoSync, cutoff, resonance, patch) {
-		const p = patch ?? {};
-		const resolvedLfoSync = lfoSync ?? p.lfoSync ?? false;
-		const resolvedLfoWaveform = lfoWaveform ?? p.lfoWaveform ?? null;
-		const resolvedLfoFrequency = lfoFrequency ?? p.lfoFrequency ?? null;
-		const lfoTarget = resolvedLfoSync ? this.lfo : this.audio.lfo;
-		if (resolvedLfoWaveform !== null) {
-			lfoTarget.waveform = resolvedLfoWaveform;
+	_applyLfoAndFilter(lfoWaveform, lfoFrequency, lfoDestination, lfoAmount, cutoff, resonance) {
+		if (lfoWaveform !== null) {
+			this.lfo.waveform = lfoWaveform;
 		}
-		if (resolvedLfoFrequency !== null) {
-			lfoTarget.frequency = resolvedLfoFrequency;
+		if (lfoFrequency !== null) {
+			this.lfo.frequency = lfoFrequency;
 		}
-		this.lfoDestination = lfoDestination ?? p.lfoDestination ?? LFODestination.NONE;
-		this.lfoAmount = lfoAmount ?? p.lfoAmount ?? 1.0;
-		this.lfoSync = resolvedLfoSync;
+		this.lfoDestination = lfoDestination ?? LFODestination.NONE;
+		this.lfoAmount = lfoAmount ?? 1.0;
 
-		const resolvedCutoff = cutoff ?? p.cutoff ?? null;
-		const resolvedResonance = resonance ?? p.resonance ?? null;
-		if (resolvedCutoff !== null) {
-			this.filter.cutoff = resolvedCutoff;
+		if (cutoff !== null) {
+			this.filter.cutoff = cutoff;
 		}
-		if (resolvedResonance !== null) {
-			this.filter.resonance = resolvedResonance;
+		if (resonance !== null) {
+			this.filter.resonance = resonance;
 		}
 	}
 
@@ -184,7 +181,7 @@ export class Sound {
 		}
 
 		if (this.lfoDestination === LFODestination.PITCH) {
-			const source = this.lfoSync ? this.lfo : this.audio.lfo;
+			const source = this.lfo;
 			const frequency = this.frequency * (1.0 + this.lfoAmount * source.render());
 			this.phase = (this.phase + frequency / this.audio.sampleRate) % 1.0;
 			value *= this.volume;
@@ -192,10 +189,10 @@ export class Sound {
 			this.phase = (this.phase + this.frequency / this.audio.sampleRate) % 1.0;
 
 			if (this.lfoDestination === LFODestination.VOLUME) {
-				const source = this.lfoSync ? this.lfo : this.audio.lfo;
+				const source = this.lfo;
 				value *= this.volume * this.lfoAmount * source.render();
 			} else if (this.lfoDestination === LFODestination.CUTOFF) {
-				const source = this.lfoSync ? this.lfo : this.audio.lfo;
+				const source = this.lfo;
 				const cutoff = this.filter.cutoff * (1.0 + this.lfoAmount * source.render());
 				value = this.filter.process(value, cutoff) * this.volume;
 			} else {
@@ -242,14 +239,14 @@ export class Sound {
 		this.position += this.rate;
 
 		if (this.lfoDestination === LFODestination.VOLUME) {
-			const source = this.lfoSync ? this.lfo : this.audio.lfo;
+			const source = this.lfo;
 			value *= this.volume * this.lfoAmount * source.render();
 		} else if (this.lfoDestination === LFODestination.CUTOFF) {
-			const source = this.lfoSync ? this.lfo : this.audio.lfo;
+			const source = this.lfo;
 			const cutoff = this.filter.cutoff * (1.0 + this.lfoAmount * source.render());
 			value = this.filter.process(value, cutoff) * this.volume;
 		} else if (this.lfoDestination === LFODestination.PITCH) {
-			const source = this.lfoSync ? this.lfo : this.audio.lfo;
+			const source = this.lfo;
 			const rate = this.rate * (1.0 + this.lfoAmount * source.render());
 			this.position += rate - this.rate;
 			value *= this.volume;
