@@ -82,6 +82,11 @@ export class Dino extends Game {
 	constructor(system) {
 		super('Dino', system);
 		this.id = GameId.DINO;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.player = new Player(this);
 		this.obstacles = new Array(this.resolution).fill(null);
 		this.gap = 0;

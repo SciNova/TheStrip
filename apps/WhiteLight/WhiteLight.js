@@ -8,6 +8,11 @@ export class WhiteLight extends Game {
 	constructor(system) {
 		super('WhiteLight', system);
 		this.id = GameId.WHITE_LIGHT;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.brightness = 0.5;
 		this.fading = false;
 		this.fadeStartTime = 0.0;

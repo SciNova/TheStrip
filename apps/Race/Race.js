@@ -232,6 +232,11 @@ export class Race extends Game {
 	constructor(system) {
 		super('Race', system);
 		this.id = GameId.RACE;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.inverted = false;
 	}
 

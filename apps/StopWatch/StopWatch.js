@@ -32,13 +32,18 @@ export class StopWatch extends Game {
 	constructor(system) {
 		super('StopWatch', system);
 		this.id = GameId.STOPWATCH;
+		this.init();
+		this.updateDisplay();
+	}
+
+	init() {
+		super.init();
 		this.cubes = [];
 		for (let i = 0; i < StopWatch.DIGIT_COUNT; i++) {
 			this.cubes.push(new Square(this, DIGIT_PATTERNS));
 		}
 		this.lastSecond = -1;
 		this.showColon = true;
-		this.updateDisplay();
 	}
 
 	setDigit(cubeIdx, digit) {

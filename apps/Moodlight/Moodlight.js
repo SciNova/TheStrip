@@ -56,6 +56,11 @@ export class Moodlight extends Game {
 	constructor(system) {
 		super('Moodlight', system);
 		this.id = GameId.MOODLIGHT;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.activeTheme = 0;
 		this.fadeFromTheme = null;
 		this.fadeProgress = 0.0;

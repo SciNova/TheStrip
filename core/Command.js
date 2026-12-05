@@ -72,6 +72,12 @@ export class Command {
 	static BT_SHORT_PRESS = 0xF8;
 	static BT_LONG_PRESS = 0xF9;
 
+	static NEXT_SHORT_PRESS = 0xF6;
+	static NEXT_LONG_PRESS = 0xF7;
+
+	static PREV_SHORT_PRESS = 0xF4;
+	static PREV_LONG_PRESS = 0xF5;
+
 	static isGameCommand(command) {
 		return command === Command.A_PRESS
 			|| command === Command.B_PRESS

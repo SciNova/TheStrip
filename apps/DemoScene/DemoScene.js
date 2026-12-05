@@ -328,9 +328,6 @@ export class DemoScene extends Game {
 	constructor(system) {
 		super('DemoScene', system);
 		this.id = GameId.DEMO_SCENE;
-		this.stage = ACTIVE_STAGES[0];
-		this.stageStart = 0.0;
-		this.activeSlot = 0;
 
 		this.tracker = new Tracker(this.audio);
 		this.system.load('/modplayer/mods/faggots_universe.mod').then((buffer) => {
@@ -338,6 +335,15 @@ export class DemoScene extends Game {
 			this.tracker.load(track);
 			this.tracker.play(0, TRACK_SEGMENT_COUNT, true);
 		});
+
+		this.init();
+	}
+
+	init() {
+		super.init();
+		this.stage = ACTIVE_STAGES[0];
+		this.stageStart = 0.0;
+		this.activeSlot = 0;
 
 		this.fractalSeed = 0.0;
 

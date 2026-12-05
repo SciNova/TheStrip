@@ -181,6 +181,11 @@ export class Darts extends Game {
 	constructor(system) {
 		super('Darts', system);
 		this.id = GameId.DARTS;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.levelCount = Darts.LEVELS;
 		this.target = new Target(this);
 		this.needle = new Needle(this);

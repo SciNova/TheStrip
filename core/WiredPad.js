@@ -25,6 +25,8 @@ export class WiredPad extends Pad {
 			new Button(console.system),
 			new Button(console.system),
 			new Button(console.system),
+			new Button(console.system),
+			new Button(console.system),
 		];
 	}
 }

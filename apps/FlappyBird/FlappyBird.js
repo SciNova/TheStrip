@@ -22,7 +22,11 @@ export class FlappyBird extends Game {
 	constructor(system) {
 		super('FlappyBird', system);
 		this.id = GameId.FLAPPY_BIRD;
+		this.init();
+	}
 
+	init() {
+		super.init();
 		const mid = this.resolution / 2.0;
 		this.bird = new Bird(mid);
 

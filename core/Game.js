@@ -65,14 +65,17 @@ export class Game {
 		this.resolution = system.strip.length;
 		this.name = name;
 		this.clock = new Clock();
-		this.time = 0.0;
-		this.levelTime = 0.0;
-		this.level = 0;
-		this.delayTime = 0.0;
 		this.sounds = new Array(Audio.CHANNELS).fill(null);
 		this.trackers = [];
 		this.freeChannels = Audio.CHANNELS;
 		this.audio.active = this;
+	}
+
+	init() {
+		this.time = 0.0;
+		this.levelTime = 0.0;
+		this.level = 0;
+		this.delayTime = 0.0;
 	}
 
 	loop() {

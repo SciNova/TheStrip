@@ -9,6 +9,8 @@
 
 [User Manual](docs/UserManual.md)
 
+[Log](log/index.md)
+
 
 
 

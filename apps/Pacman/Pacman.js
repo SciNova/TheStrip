@@ -185,6 +185,11 @@ export class Pacman extends Game {
 	constructor(system) {
 		super('Pacman', system);
 		this.id = GameId.PACMAN;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.totalPellets = Math.floor(this.resolution / (Pacman.GAP + 1));
 		this.player = new Player();
 		this.ghosts = [];

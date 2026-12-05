@@ -151,14 +151,21 @@ export class System {
 				break;
 
 			case Command.MENU_LONG_PRESS:
-				if (pad === 0 && this.game !== null) {
+				if (pad !== 0) {
+					break;
+				}
+				if (this.state === SystemState.MENU && this.game !== null) {
 					this.unload();
-					this.state = SystemState.MENU;
+				} else if (this.state === SystemState.GAME && this.game !== null) {
+					this.game.init();
+					this.game.playLevel();
 				}
 				break;
 
 			case Command.PAUSE_SHORT_PRESS:
-				if (this.state === SystemState.GAME && this.game) {
+				if (this.state === SystemState.MENU) {
+					this.loadGame(this.menu.selected + 1);
+				} else if (this.state === SystemState.GAME && this.game) {
 					this.togglePause();
 				}
 				break;
@@ -170,13 +177,22 @@ export class System {
 			case Command.BT_LONG_PRESS:
 				break;
 
+			case Command.NEXT_SHORT_PRESS:
+			case Command.PREV_SHORT_PRESS:
+				if (this.state === SystemState.MENU) {
+					this.menu.handleInput(pad, command);
+				}
+				break;
+
+			case Command.NEXT_LONG_PRESS:
+			case Command.PREV_LONG_PRESS:
+				break;
+
 			case Command.FIRE_PRESS:
 			case Command.FIRE2_PRESS:
 			case Command.C_PRESS:
 			case Command.D_PRESS:
-				if (this.state === SystemState.MENU) {
-					this.loadGame(this.menu.selected + 1);
-				} else if (this.game !== null && this.state === SystemState.GAME) {
+				if (this.game !== null && this.state === SystemState.GAME) {
 					if (this.recorder && !this.paused && this.game.state !== GameState.COMPLETED) this.recorder.record(pad, command);
 					this.game.handleInput(pad, command);
 				}

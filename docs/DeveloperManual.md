@@ -201,3 +201,12 @@ Wah — a slower 2Hz LFO wobbling the filter cutoff by 80%:
 ```cpp
 system.audio.playNote(Note::C4, Waveform::SQUARE, 1.0, 0.05, 0.1, 0.6, 0.2, NAN, NAN, Waveform::SINUS, 2.0, 0.8, LFODestination::CUTOFF);
 ```
+
+## System button availability
+
+| Button | Multi-game console | Single-app (mains) | Single-app (battery) |
+|---|---|---|---|
+| Power | Required | Absent | Optional |
+| Menu | Required | Absent | Absent |
+| Pause | Required | Absent | Absent |
+| BT/BLE | Optional | Optional | Optional |

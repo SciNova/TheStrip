@@ -60,6 +60,11 @@ export class Simon extends Game {
 	constructor(system) {
 		super('Simon', system);
 		this.id = GameId.SIMON;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.sequence = new Array(TOTAL_LEVELS).fill(0);
 		this.progressBar = new ProgressBar(this, 0, this.resolution, 1.0, false, 0x000000, Color.YELLOW, 0x000000, 1.0, 1.0, RANK_SEGMENTS);
 		this.progressBar.blend = true;

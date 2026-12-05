@@ -112,7 +112,7 @@ class WiredConsoleView {
 		const padView = this.padViews[index];
 		const padId = padView.pad.id;
 		const elements = padView.container.querySelectorAll('[data-sys]');
-		const buttons = [Button.POWER, Button.MENU, Button.PAUSE, Button.BT];
+		const buttons = [Button.POWER, Button.BT, Button.MENU, Button.PREV, Button.NEXT, Button.PAUSE];
 
 		for (let i = 0; i < elements.length; i++) {
 			const el = elements[i];
@@ -211,6 +211,8 @@ class WiredConsoleView {
 
 		if (e.key.toLowerCase() === 'p') this.setButton(systemTargetId, Button.POWER, true);
 		if (e.key.toLowerCase() === 'm') this.setButton(systemTargetId, Button.MENU, true);
+		if (e.key === '[') this.setButton(systemTargetId, Button.PREV, true);
+		if (e.key === ']') this.setButton(systemTargetId, Button.NEXT, true);
 		if (e.key === ' ') this.setButton(systemTargetId, Button.PAUSE, true);
 		if (e.key.toLowerCase() === 'b') this.setButton(systemTargetId, Button.BT, true);
 
@@ -224,8 +226,8 @@ class WiredConsoleView {
 		if (!(this.is3D && this.composeMode)) {
 			if (e.key === 'ArrowUp') { this.setButton(homeId, Button.UP, true); e.preventDefault(); }
 			if (e.key === 'ArrowDown') { this.setButton(homeId, Button.DOWN, true); e.preventDefault(); }
-			if (e.key === 'ArrowLeft') { this.setButton(homeId, Button.LEFT, true); e.preventDefault(); }
-			if (e.key === 'ArrowRight') { this.setButton(homeId, Button.RIGHT, true); e.preventDefault(); }
+			if (e.key === 'ArrowLeft') { this.setButton(homeId, Button.LEFT, true); this.setButton(systemTargetId, Button.PREV, true); e.preventDefault(); }
+			if (e.key === 'ArrowRight') { this.setButton(homeId, Button.RIGHT, true); this.setButton(systemTargetId, Button.NEXT, true); e.preventDefault(); }
 		}
 
 		if (e.key === '7') this.setButton(guestId, Button.A, true);
@@ -241,6 +243,8 @@ class WiredConsoleView {
 
 		if (e.key.toLowerCase() === 'p') this.setButton(systemTargetId, Button.POWER, false);
 		if (e.key.toLowerCase() === 'm') this.setButton(systemTargetId, Button.MENU, false);
+		if (e.key === '[') this.setButton(systemTargetId, Button.PREV, false);
+		if (e.key === ']') this.setButton(systemTargetId, Button.NEXT, false);
 		if (e.key === ' ') this.setButton(systemTargetId, Button.PAUSE, false);
 		if (e.key.toLowerCase() === 'b') this.setButton(systemTargetId, Button.BT, false);
 
@@ -254,8 +258,8 @@ class WiredConsoleView {
 		if (!(this.is3D && this.composeMode)) {
 			if (e.key === 'ArrowUp') { this.setButton(homeId, Button.UP, false); e.preventDefault(); }
 			if (e.key === 'ArrowDown') { this.setButton(homeId, Button.DOWN, false); e.preventDefault(); }
-			if (e.key === 'ArrowLeft') { this.setButton(homeId, Button.LEFT, false); e.preventDefault(); }
-			if (e.key === 'ArrowRight') { this.setButton(homeId, Button.RIGHT, false); e.preventDefault(); }
+			if (e.key === 'ArrowLeft') { this.setButton(homeId, Button.LEFT, false); this.setButton(systemTargetId, Button.PREV, false); e.preventDefault(); }
+			if (e.key === 'ArrowRight') { this.setButton(homeId, Button.RIGHT, false); this.setButton(systemTargetId, Button.NEXT, false); e.preventDefault(); }
 		}
 
 		if (e.key === '7') this.setButton(guestId, Button.A, false);

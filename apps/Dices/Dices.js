@@ -50,6 +50,11 @@ export class Dices extends Game {
 	constructor(system) {
 		super('Dices', system);
 		this.id = GameId.DICES;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.dice1 = new Dice(this);
 		this.dice2 = new Dice(this);
 		this.stage = Stage.IDLE;

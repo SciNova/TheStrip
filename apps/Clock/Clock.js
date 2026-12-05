@@ -47,7 +47,12 @@ export class Clock extends Game {
 		this.fadeStartTime = 0.0;
 		this.fadeStartBrightness = 0.0;
 		this.fadeTargetBrightness = 0.0;
+		this.init();
 		this.updateDisplay();
+	}
+
+	init() {
+		super.init();
 	}
 
 	_levelPressed() {

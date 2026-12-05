@@ -31,6 +31,8 @@ export class Button {
 	static MENU = 15;
 	static PAUSE = 16;
 	static BT = 17;
+	static NEXT = 18;
+	static PREV = 19;
 
 	constructor(system) {
 		this.system = system;

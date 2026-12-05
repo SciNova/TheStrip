@@ -166,6 +166,11 @@ export class Stack extends Game {
 	constructor(system) {
 		super('Stack', system);
 		this.id = GameId.STACK;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.snake = new Snake(this);
 		this.bullets = [];
 		this.snakePositionRemainder = 0.0;

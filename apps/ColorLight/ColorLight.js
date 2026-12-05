@@ -9,6 +9,11 @@ export class ColorLight extends Game {
 	constructor(system) {
 		super('ColorLight', system);
 		this.id = GameId.COLOR_LIGHT;
+		this.init();
+	}
+
+	init() {
+		super.init();
 		this.mode = 0;
 		this.brightness = 0.5;
 		this.temperature = 0.5;

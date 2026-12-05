@@ -174,7 +174,11 @@ export class Slots extends Game {
 	constructor(system) {
 		super('Slots', system);
 		this.id = GameId.SLOTS;
+		this.init();
+	}
 
+	init() {
+		super.init();
 		this.segmentPixels = Math.floor(this.resolution / Slots.NUM_WHEELS);
 		if (this.segmentPixels % 2 === 0) {
 			this.segmentPixels -= 1;

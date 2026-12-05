@@ -13,8 +13,8 @@ export class WiredConsole {
 			new WiredPad(this, 1),
 		];
 		this.inputs = [
-			[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
-			[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+			[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+			[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
 		];
 	}
 
@@ -84,6 +84,14 @@ export class WiredConsole {
 		if (event === ButtonEvent.RELEASE) this.system.handleCommand(pad0.id, Command.BT_SHORT_PRESS);
 		else if (event === ButtonEvent.HOLD) this.system.handleCommand(pad0.id, Command.BT_LONG_PRESS);
 
+		event = pad0.buttons[Button.NEXT].process(this.inputs[0][Button.NEXT]);
+		if (event === ButtonEvent.RELEASE) this.system.handleCommand(pad0.id, Command.NEXT_SHORT_PRESS);
+		else if (event === ButtonEvent.HOLD) this.system.handleCommand(pad0.id, Command.NEXT_LONG_PRESS);
+
+		event = pad0.buttons[Button.PREV].process(this.inputs[0][Button.PREV]);
+		if (event === ButtonEvent.RELEASE) this.system.handleCommand(pad0.id, Command.PREV_SHORT_PRESS);
+		else if (event === ButtonEvent.HOLD) this.system.handleCommand(pad0.id, Command.PREV_LONG_PRESS);
+
 		const pad1 = this.pads[1];
 
 		event = pad1.buttons[Button.A].process(this.inputs[1][Button.A]);
@@ -146,5 +154,13 @@ export class WiredConsole {
 		event = pad1.buttons[Button.BT].process(this.inputs[1][Button.BT]);
 		if (event === ButtonEvent.RELEASE) this.system.handleCommand(pad1.id, Command.BT_SHORT_PRESS);
 		else if (event === ButtonEvent.HOLD) this.system.handleCommand(pad1.id, Command.BT_LONG_PRESS);
+
+		event = pad1.buttons[Button.NEXT].process(this.inputs[1][Button.NEXT]);
+		if (event === ButtonEvent.RELEASE) this.system.handleCommand(pad1.id, Command.NEXT_SHORT_PRESS);
+		else if (event === ButtonEvent.HOLD) this.system.handleCommand(pad1.id, Command.NEXT_LONG_PRESS);
+
+		event = pad1.buttons[Button.PREV].process(this.inputs[1][Button.PREV]);
+		if (event === ButtonEvent.RELEASE) this.system.handleCommand(pad1.id, Command.PREV_SHORT_PRESS);
+		else if (event === ButtonEvent.HOLD) this.system.handleCommand(pad1.id, Command.PREV_LONG_PRESS);
 	}
 }
