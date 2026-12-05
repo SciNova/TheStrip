@@ -1,7 +1,9 @@
 import { WiredConsole as CoreWiredConsole } from '../core/WiredConsole.js';
+import { System } from '../core/System.js';
 import { Button } from '../core/Button.js';
 import { Command } from '../core/Command.js';
 import { Audio } from './Audio.js';
+import { Clock } from '../core/Clock.js';
 import { StripView } from './StripView.js';
 import { StripView3D } from './StripView3D.js';
 import { WiredPadView } from './WiredPadView.js';
@@ -10,8 +12,41 @@ class WiredConsole extends CoreWiredConsole {
 	constructor(resolution) {
 		super(resolution);
 		this.system.load = (path) => fetch(path).then((response) => response.arrayBuffer());
-		this.system.clock.now = () => performance.now() / 1000;
+		this.system.clock = new Clock();
 		this.system.audio = new Audio(this.system);
+		this.system.loop = function () {
+			System.prototype.loop.call(this);
+			this.clock.updateTime(performance.now() / 1000);
+			const now = new Date();
+			this.time = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() + now.getMilliseconds() / 1000;
+			this.date = Math.floor(now.getTime() / 86400000);
+		};
+		this.system.pause = function () {
+			System.prototype.pause.call(this);
+			this.audio.postMessage({ action: 'pause' });
+		};
+		this.system.unpause = function () {
+			System.prototype.unpause.call(this);
+			this.audio.postMessage({ action: 'unpause' });
+		};
+		this.system.loadGame = function (gameId) {
+			this.audio.postMessage({ action: 'loadGame', id: gameId });
+			System.prototype.loadGame.call(this, gameId);
+		};
+		this.system.unload = function () {
+			System.prototype.unload.call(this);
+			this.audio.postMessage({ action: 'loadGame', id: null });
+		};
+		let state = this.system.state;
+		Object.defineProperty(this.system, 'state', {
+			get() {
+				return state;
+			},
+			set(value) {
+				state = value;
+				this.audio.postMessage({ action: 'state', state: value });
+			},
+		});
 	}
 }
 

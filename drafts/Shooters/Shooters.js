@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 
@@ -665,6 +665,7 @@ export class Shooters extends Game {
 
 	constructor(system) {
 		super('Shooters', system);
+		this.id = GameId.DRAFT_SHOOTERS;
 		this.player = new Player(this);
 
 		const frog = new Frog(this, -0.1 * this.resolution);

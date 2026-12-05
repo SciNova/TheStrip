@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 
@@ -289,6 +289,7 @@ export class Golf extends Game {
 
 	constructor(system) {
 		super('Golf', system);
+		this.id = GameId.DRAFT_GOLF;
 		this.maxSpeed = Math.sqrt(this.resolution * Ball.GRAVITY);
 		this.buildStage();
 	}

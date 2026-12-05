@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 
 const PLASMA_SPEED = 1.8;
@@ -55,12 +55,24 @@ function plasmaValue(pos, t, scale) {
 export class Moodlight extends Game {
 	constructor(system) {
 		super('Moodlight', system);
+		this.id = GameId.MOODLIGHT;
 		this.activeTheme = 0;
 		this.fadeFromTheme = null;
 		this.fadeProgress = 0.0;
 		this.speed = 1.0;
 		this.phase = [0.0, 0.0, 0.0];
 		this.speedRampDirection = 0;
+	}
+
+	serialize() {
+		return {
+			activeTheme: this.activeTheme,
+			fadeFromTheme: this.fadeFromTheme,
+			fadeProgress: this.fadeProgress,
+			speed: this.speed,
+			phase: this.phase,
+			speedRampDirection: this.speedRampDirection,
+		};
 	}
 
 	_themeColor(themeIndex, pos) {

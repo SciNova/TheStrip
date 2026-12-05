@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -15,6 +15,7 @@ export class QuickDraw extends Game {
 
 	constructor(system) {
 		super('QuickDraw', system);
+		this.id = GameId.DRAFT_QUICK_DRAW;
 		this.wins = 0;
 		this.losses = 0;
 		this._startRound();

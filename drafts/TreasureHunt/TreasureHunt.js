@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -13,6 +13,7 @@ export class TreasureHunt extends Game {
 
 	constructor(system) {
 		super('TreasureHunt', system);
+		this.id = GameId.DRAFT_TREASURE_HUNT;
 		this.score = 0;
 		this.tolerance = TreasureHunt.BASE_TOLERANCE;
 		this.cursorPos = this.resolution / 2.0;

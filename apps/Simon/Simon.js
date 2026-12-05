@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 import { Note, Scale } from '../../core/audio/Note.js';
@@ -59,6 +59,7 @@ const RANK_SEGMENTS = [
 export class Simon extends Game {
 	constructor(system) {
 		super('Simon', system);
+		this.id = GameId.SIMON;
 		this.sequence = new Array(TOTAL_LEVELS).fill(0);
 		this.progressBar = new ProgressBar(this, 0, this.resolution, 1.0, false, 0x000000, Color.YELLOW, 0x000000, 1.0, 1.0, RANK_SEGMENTS);
 		this.progressBar.blend = true;

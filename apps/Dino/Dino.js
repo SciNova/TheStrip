@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 
 class Player {
@@ -81,6 +81,7 @@ export class Dino extends Game {
 
 	constructor(system) {
 		super('Dino', system);
+		this.id = GameId.DINO;
 		this.player = new Player(this);
 		this.obstacles = new Array(this.resolution).fill(null);
 		this.gap = 0;

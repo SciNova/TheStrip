@@ -1,8 +1,8 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 import { System } from '../../core/System.js';
-import { Tracker } from '../../browser/Audio.js';
+import { Tracker } from '../../browser/Tracker.js';
 import { MODFormat } from '../../core/audio/ModFormat.js';
 
 const SEGMENT_COUNT = 4;
@@ -14,6 +14,7 @@ const MIN_BRIGHTNESS = 0.2;
 export class Test extends Game {
 	constructor(system) {
 		super('Test', system);
+		this.id = GameId.DRAFT_TEST;
 		this.faggotsTracker = new Tracker(this.audio);
 		this.faggotsPlaying = false;
 		this.thumbknackTracker = new Tracker(this.audio);

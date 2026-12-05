@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 
@@ -184,6 +184,7 @@ export class Pacman extends Game {
 
 	constructor(system) {
 		super('Pacman', system);
+		this.id = GameId.PACMAN;
 		this.totalPellets = Math.floor(this.resolution / (Pacman.GAP + 1));
 		this.player = new Player();
 		this.ghosts = [];

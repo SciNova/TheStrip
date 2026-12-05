@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -32,6 +32,7 @@ export class Shuffleboard extends Game {
 
 	constructor(system) {
 		super('Shuffleboard', system);
+		this.id = GameId.DRAFT_SHUFFLEBOARD;
 		this.playerWins = 0;
 		this.cpuWins = 0;
 		this._startRound();

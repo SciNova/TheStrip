@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound, SystemSample } from '../../core/audio/SystemSound.js';
@@ -141,6 +141,15 @@ class Wheel extends Shape {
 			this.pixels[j] = (r << 16) | (g << 8) | b;
 		}
 	}
+
+	serialize() {
+		return {
+			speed: this.speed,
+			spinEndTime: this.spinEndTime,
+			rotation: this.rotation,
+			_prevRotation: this._prevRotation,
+		};
+	}
 }
 
 export class Slots extends Game {
@@ -164,6 +173,7 @@ export class Slots extends Game {
 
 	constructor(system) {
 		super('Slots', system);
+		this.id = GameId.SLOTS;
 
 		this.segmentPixels = Math.floor(this.resolution / Slots.NUM_WHEELS);
 		if (this.segmentPixels % 2 === 0) {
@@ -180,6 +190,14 @@ export class Slots extends Game {
 
 		this.stage = Slots.STAGE_IDLE;
 		this.scaleIndex = 0;
+	}
+
+	serialize() {
+		return {
+			stage: this.stage,
+			scaleIndex: this.scaleIndex,
+			wheels: this.wheels.map((wheel) => wheel.serialize()),
+		};
 	}
 
 	spin() {

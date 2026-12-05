@@ -2,7 +2,8 @@ import { Command } from './Command.js';
 import { Clock } from './Clock.js';
 import { Strip } from './Strip.js';
 import { Menu } from './Menu.js';
-import { GameState } from './Game.js';
+import { GameId, GameState } from './Game.js';
+import { Audio } from './audio/Audio.js';
 
 const MAX_LOG_LINES = 200;
 
@@ -16,13 +17,20 @@ export class System {
 	constructor(resolution = 120, seed = null) {
 		this.seed = seed ?? Math.floor(Math.random() * 0x7FFFFFFF);
 		this.clock = new Clock();
+		this.time = 0;
+		this.date = 0;
 		this.audio = null;
+		this.sounds = new Array(Audio.CHANNELS).fill(null);
+		this.trackers = [];
+		this.freeChannels = Audio.CHANNELS;
 		this.strip = new Strip(resolution);
 		this.game = null;
 		this.GAMES = null;
+		this.games = new Array(Math.max(...Object.values(GameId)) + 1).fill(null);
 		this.menu = new Menu(this);
 		this.uptime = 0.0;
 		this.state = SystemState.OFF;
+		this.paused = false;
 		this.logLines = [];
 		this.load = null;
 		this.recorder = null;
@@ -47,6 +55,10 @@ export class System {
 	}
 
 	loadGame(gameId) {
+		if (this.game && this.game.id === gameId) {
+			this.state = SystemState.GAME;
+			return;
+		}
 		this.strip.clear();
 		const GameClass = this.GAMES[gameId];
 		this.game = new GameClass(this);
@@ -64,24 +76,50 @@ export class System {
 	}
 
 	loop() {
-		this.clock.update();
 		if (this.state === SystemState.OFF) {
 			return;
 		}
-		this.uptime += this.clock.delta;
+		this.audio.active = this.state === SystemState.GAME && this.game ? this.game : this;
 		this.audio.loop();
 		if (this.state === SystemState.GAME) {
-			if (this.game && this.game.state === GameState.PLAY) {
+			if (this.game && !this.paused && this.game.state !== GameState.COMPLETED) {
 				this.game.loop();
 			}
 		} else if (this.state === SystemState.MENU) {
 			this.menu.loop();
 		}
+		this.uptime += this.clock.delta;
+		if (this.state === SystemState.GAME) {
+			if (this.game && !this.paused && this.game.state !== GameState.COMPLETED) {
+				this.game.clock.update(this.clock.delta);
+			}
+		}
+	}
+
+	pause() {
+		this.paused = true;
+	}
+
+	unpause() {
+		this.paused = false;
 	}
 
 	togglePause() {
-		if (this.game) {
-			this.game.togglePause();
+		if (this.paused) {
+			this.unpause();
+		} else {
+			this.pause();
+		}
+	}
+
+	suspend(id) {
+		this.games[id] = this.game.serialize();
+	}
+
+	resume(id) {
+		const data = this.games[id];
+		if (data) {
+			this.game.deserialize(data);
 		}
 	}
 
@@ -106,10 +144,9 @@ export class System {
 			case Command.MENU_SHORT_PRESS:
 				if (this.state === SystemState.GAME) {
 					this.state = SystemState.MENU;
-					this.game?.pause();
 				} else if (this.state === SystemState.MENU && this.game !== null) {
 					this.state = SystemState.GAME;
-					this.game.play();
+					this.unpause();
 				}
 				break;
 
@@ -140,7 +177,7 @@ export class System {
 				if (this.state === SystemState.MENU) {
 					this.loadGame(this.menu.selected + 1);
 				} else if (this.game !== null && this.state === SystemState.GAME) {
-					if (this.recorder && this.game.state === GameState.PLAY) this.recorder.record(pad, command);
+					if (this.recorder && !this.paused && this.game.state !== GameState.COMPLETED) this.recorder.record(pad, command);
 					this.game.handleInput(pad, command);
 				}
 				break;
@@ -149,7 +186,7 @@ export class System {
 				if (this.state === SystemState.MENU) {
 					this.menu.handleInput(pad, command);
 				} else if (this.game !== null && this.state === SystemState.GAME) {
-					if (this.recorder && this.game.state === GameState.PLAY) this.recorder.record(pad, command);
+					if (this.recorder && !this.paused && this.game.state !== GameState.COMPLETED) this.recorder.record(pad, command);
 					this.game.handleInput(pad, command);
 				}
 		}

@@ -1,8 +1,8 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { System } from '../../core/System.js';
 import { Command } from '../../core/Command.js';
-import { Tracker } from '../../browser/Audio.js';
+import { Tracker } from '../../browser/Tracker.js';
 import { MODFormat } from '../../core/audio/ModFormat.js';
 
 const Stage = Object.freeze({
@@ -327,6 +327,7 @@ class BouncingBall {
 export class DemoScene extends Game {
 	constructor(system) {
 		super('DemoScene', system);
+		this.id = GameId.DEMO_SCENE;
 		this.stage = ACTIVE_STAGES[0];
 		this.stageStart = 0.0;
 		this.activeSlot = 0;

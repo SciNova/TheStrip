@@ -7,8 +7,6 @@ class System;
 class Sound;
 
 enum class GameState {
-	PLAY,
-	PAUSED,
 	COMPLETED,
 };
 
@@ -32,7 +30,6 @@ public:
 	virtual void loop();
 	void pause();
 	void play();
-	void togglePause();
 	void delay(float seconds);
 	void clear();
 	void blend(uint8_t index, uint32_t value, float alpha);

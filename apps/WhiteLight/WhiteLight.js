@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 
 const FADE_DURATION = 1.0;
@@ -7,31 +7,43 @@ const RAMP_SPEED = 0.5;
 export class WhiteLight extends Game {
 	constructor(system) {
 		super('WhiteLight', system);
-		this.level = 0.5;
+		this.id = GameId.WHITE_LIGHT;
+		this.brightness = 0.5;
 		this.fading = false;
 		this.fadeStartTime = 0.0;
-		this.fadeStartLevel = 0.0;
-		this.fadeTargetLevel = 0.0;
+		this.fadeStartBrightness = 0.0;
+		this.fadeTargetBrightness = 0.0;
 		this.rampDirection = 0;
+	}
+
+	serialize() {
+		return {
+			brightness: this.brightness,
+			fading: this.fading,
+			fadeStartTime: this.fadeStartTime,
+			fadeStartBrightness: this.fadeStartBrightness,
+			fadeTargetBrightness: this.fadeTargetBrightness,
+			rampDirection: this.rampDirection,
+		};
 	}
 
 	_levelStep(direction) {
 		this.fading = false;
-		this.level += direction / 100.0;
-		this.level = Math.max(0.0, Math.min(1.0, this.level));
+		this.brightness += direction / 100.0;
+		this.brightness = Math.max(0.0, Math.min(1.0, this.brightness));
 	}
 
 	_levelPressed() {
-		const now = this.system.clock.rtc;
+		const now = this.clock.time;
 		if (this.fading) {
-			this.fadeStartLevel = this.level;
-			this.fadeTargetLevel = this.fadeTargetLevel === 1.0 ? 0.0 : 1.0;
+			this.fadeStartBrightness = this.brightness;
+			this.fadeTargetBrightness = this.fadeTargetBrightness === 1.0 ? 0.0 : 1.0;
 			this.fadeStartTime = now;
 		} else {
 			this.fading = true;
 			this.fadeStartTime = now;
-			this.fadeStartLevel = this.level;
-			this.fadeTargetLevel = this.level < 1.0 ? 1.0 : 0.0;
+			this.fadeStartBrightness = this.brightness;
+			this.fadeTargetBrightness = this.brightness < 1.0 ? 1.0 : 0.0;
 		}
 	}
 
@@ -39,14 +51,14 @@ export class WhiteLight extends Game {
 		if (!this.fading) {
 			return;
 		}
-		const now = this.system.clock.rtc;
+		const now = this.clock.time;
 		const elapsed = now - this.fadeStartTime;
 		if (elapsed >= FADE_DURATION) {
-			this.level = this.fadeTargetLevel;
+			this.brightness = this.fadeTargetBrightness;
 			this.fading = false;
 		} else {
 			const t = elapsed / FADE_DURATION;
-			this.level = this.fadeStartLevel + (this.fadeTargetLevel - this.fadeStartLevel) * t;
+			this.brightness = this.fadeStartBrightness + (this.fadeTargetBrightness - this.fadeStartBrightness) * t;
 		}
 	}
 
@@ -55,16 +67,16 @@ export class WhiteLight extends Game {
 			return;
 		}
 		this.fading = false;
-		const dt = this.system.clock.delta;
-		this.level += this.rampDirection * RAMP_SPEED * dt;
-		this.level = Math.max(0.0, Math.min(1.0, this.level));
+		const dt = this.clock.delta;
+		this.brightness += this.rampDirection * RAMP_SPEED * dt;
+		this.brightness = Math.max(0.0, Math.min(1.0, this.brightness));
 	}
 
 	loop() {
 		super.loop();
 		this._updateFade();
 		this._updateRamp();
-		const brightness = Math.floor(this.level * 255);
+		const brightness = Math.floor(this.brightness * 255);
 		const color = (brightness << 16) | (brightness << 8) | brightness;
 		for (let i = 0; i < this.resolution; i++) {
 			this.pixels[i] = color;

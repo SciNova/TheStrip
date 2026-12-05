@@ -47,6 +47,39 @@ SystemState
 
 ### Game
 
+`Game` is the base class every playable title on the strip extends.
+
+`name` — the game's name.
+
+`resolution` — the length of the strip.
+
+`pixels` — the colors written for each LED.
+
+`clear()` — turns off every LED.
+
+`time` — the game's elapsed play time.
+
+`level` — the game's current level.
+
+`levelTime` — elapsed play time of the current level.
+
+`setLevel(n)` — sets the game's level to `n`.
+
+`nextLevel()` — advances the game to the next level.
+
+`playLevel()` — builds the current level and starts play.
+
+`buildStage()` — builds the stage for the current level; empty by default, overridden by games that have levels.
+
+`loop()` — advances the game's time; called once per frame.
+
+`handleInput(pad, command)` — the game's entry point for input, defined only by games that need one.
+
+`delay(duration)` — sets `delayTime` to `duration`, pausing the game's own logic without changing `state`.
+
+`delayTime` — counts down to zero once set by `delay()`; a game checks it to know whether to skip its own logic.
+
+
 ```
 Game
     system: System

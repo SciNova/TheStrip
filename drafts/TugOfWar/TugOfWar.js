@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -15,6 +15,7 @@ export class TugOfWar extends Game {
 
 	constructor(system) {
 		super('TugOfWar', system);
+		this.id = GameId.DRAFT_TUG_OF_WAR;
 		this.round = 0;
 		this.score = 0;
 		this.lives = TugOfWar.MAX_LIVES;

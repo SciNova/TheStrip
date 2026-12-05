@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
 import { Square } from '../../core/graphics/Square.js';
@@ -31,6 +31,7 @@ export class StopWatch extends Game {
 
 	constructor(system) {
 		super('StopWatch', system);
+		this.id = GameId.STOPWATCH;
 		this.cubes = [];
 		for (let i = 0; i < StopWatch.DIGIT_COUNT; i++) {
 			this.cubes.push(new Square(this, DIGIT_PATTERNS));

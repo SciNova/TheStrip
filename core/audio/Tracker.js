@@ -7,6 +7,7 @@ export class Tracker {
 		this.track = null;
 		this.channelCount = 0;
 		this.playing = false;
+		this.paused = false;
 		this.startSegment = 0;
 		this.segmentCount = 1;
 		this.loop = false;
@@ -58,6 +59,7 @@ export class Tracker {
 		this.segmentCount = segments;
 		this.loop = loop;
 		this.playing = true;
+		this.paused = false;
 		this.position = 0.0;
 		this.timestamp = this.audio.timestamp;
 		this.segment = segment;
@@ -67,22 +69,17 @@ export class Tracker {
 	}
 
 	pause() {
-		this.playing = false;
-		for (let c = 0; c < this.channelCount; c++) {
-			this.audio.channels[Audio.CHANNELS - 1 - (this.channel + c)] = 0.0;
-		}
+		this.paused = true;
 	}
 
 	resume() {
-		this.playing = true;
+		this.paused = false;
 	}
 
 	stop() {
 		this.playing = false;
+		this.position = 0.0;
 		this.active.fill(null);
-		for (let c = 0; c < this.channelCount; c++) {
-			this.audio.channels[Audio.CHANNELS - 1 - (this.channel + c)] = 0.0;
-		}
 	}
 
 	render() {

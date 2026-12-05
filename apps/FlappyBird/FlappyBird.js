@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 
@@ -21,6 +21,7 @@ class Terrain {
 export class FlappyBird extends Game {
 	constructor(system) {
 		super('FlappyBird', system);
+		this.id = GameId.FLAPPY_BIRD;
 
 		const mid = this.resolution / 2.0;
 		this.bird = new Bird(mid);

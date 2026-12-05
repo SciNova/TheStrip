@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Command } from '../../core/Command.js';
 import { System } from '../../core/System.js';
 
@@ -8,22 +8,38 @@ const RAMP_SPEED = 0.5;
 export class ColorLight extends Game {
 	constructor(system) {
 		super('ColorLight', system);
+		this.id = GameId.COLOR_LIGHT;
 		this.mode = 0;
-		this.level = 0.5;
+		this.brightness = 0.5;
 		this.temperature = 0.5;
 		this.hue = 0.0;
 		this.fading = false;
 		this.fadeStartTime = 0.0;
-		this.fadeStartLevel = 0.0;
-		this.fadeTargetLevel = 0.0;
-		this.levelRampDirection = 0;
+		this.fadeStartBrightness = 0.0;
+		this.fadeTargetBrightness = 0.0;
+		this.brightnessRampDirection = 0;
 		this.modeRampDirection = 0;
+	}
+
+	serialize() {
+		return {
+			mode: this.mode,
+			brightness: this.brightness,
+			temperature: this.temperature,
+			hue: this.hue,
+			fading: this.fading,
+			fadeStartTime: this.fadeStartTime,
+			fadeStartBrightness: this.fadeStartBrightness,
+			fadeTargetBrightness: this.fadeTargetBrightness,
+			brightnessRampDirection: this.brightnessRampDirection,
+			modeRampDirection: this.modeRampDirection,
+		};
 	}
 
 	_levelStep(direction) {
 		this.fading = false;
-		this.level += direction / 100.0;
-		this.level = Math.max(0.0, Math.min(1.0, this.level));
+		this.brightness += direction / 100.0;
+		this.brightness = Math.max(0.0, Math.min(1.0, this.brightness));
 	}
 
 	_modeStep(direction) {
@@ -37,16 +53,16 @@ export class ColorLight extends Game {
 	}
 
 	_levelPressed() {
-		const now = this.system.clock.rtc;
+		const now = this.clock.time;
 		if (this.fading) {
-			this.fadeStartLevel = this.level;
-			this.fadeTargetLevel = this.fadeTargetLevel === 1.0 ? 0.0 : 1.0;
+			this.fadeStartBrightness = this.brightness;
+			this.fadeTargetBrightness = this.fadeTargetBrightness === 1.0 ? 0.0 : 1.0;
 			this.fadeStartTime = now;
 		} else {
 			this.fading = true;
 			this.fadeStartTime = now;
-			this.fadeStartLevel = this.level;
-			this.fadeTargetLevel = this.level < 1.0 ? 1.0 : 0.0;
+			this.fadeStartBrightness = this.brightness;
+			this.fadeTargetBrightness = this.brightness < 1.0 ? 1.0 : 0.0;
 		}
 	}
 
@@ -58,24 +74,24 @@ export class ColorLight extends Game {
 		if (!this.fading) {
 			return;
 		}
-		const now = this.system.clock.rtc;
+		const now = this.clock.time;
 		const elapsed = now - this.fadeStartTime;
 		if (elapsed >= FADE_DURATION) {
-			this.level = this.fadeTargetLevel;
+			this.brightness = this.fadeTargetBrightness;
 			this.fading = false;
 		} else {
 			const t = elapsed / FADE_DURATION;
-			this.level = this.fadeStartLevel + (this.fadeTargetLevel - this.fadeStartLevel) * t;
+			this.brightness = this.fadeStartBrightness + (this.fadeTargetBrightness - this.fadeStartBrightness) * t;
 		}
 	}
 
 	_updateRamps() {
-		const dt = this.system.clock.delta;
+		const dt = this.clock.delta;
 
-		if (this.levelRampDirection !== 0) {
+		if (this.brightnessRampDirection !== 0) {
 			this.fading = false;
-			this.level += this.levelRampDirection * RAMP_SPEED * dt;
-			this.level = Math.max(0.0, Math.min(1.0, this.level));
+			this.brightness += this.brightnessRampDirection * RAMP_SPEED * dt;
+			this.brightness = Math.max(0.0, Math.min(1.0, this.brightness));
 		}
 
 		if (this.modeRampDirection !== 0) {
@@ -93,7 +109,7 @@ export class ColorLight extends Game {
 		super.loop();
 		this._updateFade();
 		this._updateRamps();
-		if (this.level <= 0.0) {
+		if (this.brightness <= 0.0) {
 			this.clear();
 			return;
 		}
@@ -102,15 +118,15 @@ export class ColorLight extends Game {
 			const coolR = 0.8, coolG = 0.8, coolB = 1.0;
 			const warmR = 1.0, warmG = 0.6, warmB = 0.2;
 			const t = this.temperature;
-			const r = (coolR + t * (warmR - coolR)) * this.level;
-			const g = (coolG + t * (warmG - coolG)) * this.level;
-			const b = (coolB + t * (warmB - coolB)) * this.level;
+			const r = (coolR + t * (warmR - coolR)) * this.brightness;
+			const g = (coolG + t * (warmG - coolG)) * this.brightness;
+			const b = (coolB + t * (warmB - coolB)) * this.brightness;
 			const r8 = Math.floor(r * 255);
 			const g8 = Math.floor(g * 255);
 			const b8 = Math.floor(b * 255);
 			color = (r8 << 16) | (g8 << 8) | b8;
 		} else {
-			color = System.hsvToRgb(this.hue, 1, this.level);
+			color = System.hsvToRgb(this.hue, 1, this.brightness);
 		}
 		for (let i = 0; i < this.resolution; i++) {
 			this.pixels[i] = color;
@@ -132,22 +148,22 @@ export class ColorLight extends Game {
 				break;
 
 			case Command.DOWN_PRESS:
-				this.levelRampDirection = -1;
+				this.brightnessRampDirection = -1;
 				break;
 
 			case Command.UP_PRESS:
-				this.levelRampDirection = 1;
+				this.brightnessRampDirection = 1;
 				break;
 
 			case Command.DOWN_RELEASE:
-				if (this.levelRampDirection === -1) {
-					this.levelRampDirection = 0;
+				if (this.brightnessRampDirection === -1) {
+					this.brightnessRampDirection = 0;
 				}
 				break;
 
 			case Command.UP_RELEASE:
-				if (this.levelRampDirection === 1) {
-					this.levelRampDirection = 0;
+				if (this.brightnessRampDirection === 1) {
+					this.brightnessRampDirection = 0;
 				}
 				break;
 

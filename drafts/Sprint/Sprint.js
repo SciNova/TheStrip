@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -22,6 +22,7 @@ export class Sprint extends Game {
 
 	constructor(system) {
 		super('Sprint', system);
+		this.id = GameId.DRAFT_SPRINT;
 		this._resetGame();
 	}
 

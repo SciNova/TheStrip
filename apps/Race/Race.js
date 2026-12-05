@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound, SystemSample } from '../../core/audio/SystemSound.js';
@@ -231,6 +231,7 @@ export class Race extends Game {
 
 	constructor(system) {
 		super('Race', system);
+		this.id = GameId.RACE;
 		this.inverted = false;
 	}
 

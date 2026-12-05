@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { GameState } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
@@ -14,6 +14,7 @@ export class MemoryMatch extends Game {
 
 	constructor(system) {
 		super('MemoryMatch', system);
+		this.id = GameId.DRAFT_MEMORY_MATCH;
 		this.score = 0;
 		this.buildStage();
 	}

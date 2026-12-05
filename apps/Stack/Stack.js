@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { GameState } from '../../core/Game.js';
@@ -63,6 +63,14 @@ class Dot extends Shape {
 			}
 		}
 	}
+
+	serialize() {
+		return {
+			color: this.color,
+			gap: this.gap,
+			explosionTime: this.explosionTime,
+		};
+	}
 }
 
 class Bullet extends Shape {
@@ -88,6 +96,13 @@ class Bullet extends Shape {
 			const t = (i + 1) / 21.0;
 			this.pixels[i] = (Math.floor(r * t) << 16) | (Math.floor(g * t) << 8) | Math.floor(b * t);
 		}
+	}
+
+	serialize() {
+		return {
+			color: this.color,
+			timestamp: this.timestamp,
+		};
 	}
 }
 
@@ -134,6 +149,13 @@ class Snake {
 	length() {
 		return this.dots.reduce((sum, dot) => sum + 1 + dot.gap, 0);
 	}
+
+	serialize() {
+		return {
+			position: this.position,
+			dots: this.dots.map((dot) => dot.serialize()),
+		};
+	}
 }
 
 export class Stack extends Game {
@@ -143,11 +165,21 @@ export class Stack extends Game {
 
 	constructor(system) {
 		super('Stack', system);
+		this.id = GameId.STACK;
 		this.snake = new Snake(this);
 		this.bullets = [];
 		this.snakePositionRemainder = 0.0;
 		const note = Scale.MAJOR[Math.floor(this.system.random() * Scale.MAJOR.length)];
 		this.audio.playNote(note, undefined, 1.0);
+	}
+
+	serialize() {
+		return {
+			...super.serialize(),
+			snake: this.snake.serialize(),
+			bullets: this.bullets.map((bullet) => bullet.serialize()),
+			snakePositionRemainder: this.snakePositionRemainder,
+		};
 	}
 
 	buildStage() {

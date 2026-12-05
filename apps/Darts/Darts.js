@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 
@@ -180,6 +180,7 @@ export class Darts extends Game {
 
 	constructor(system) {
 		super('Darts', system);
+		this.id = GameId.DARTS;
 		this.levelCount = Darts.LEVELS;
 		this.target = new Target(this);
 		this.needle = new Needle(this);

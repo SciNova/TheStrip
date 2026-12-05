@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -11,6 +11,7 @@ export class Blackjack extends Game {
 
 	constructor(system) {
 		super('Blackjack', system);
+		this.id = GameId.DRAFT_BLACKJACK;
 		this.wins = 0;
 		this.losses = 0;
 		this._newHand();

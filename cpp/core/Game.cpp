@@ -9,7 +9,6 @@ Game::Game(const char* name) : system(sys), audio(system.audio) {
 	time = 0.0;
 	levelTime = 0.0;
 	level = 0;
-	state = GameState::PLAY;
 	delayTime = 0.0;
 	for (int i = 0; i < Audio::CHANNELS; i++) {
 		sounds[i] = nullptr;
@@ -30,21 +29,11 @@ void Game::loop() {
 }
 
 void Game::pause() {
-	state = GameState::PAUSED;
 	audio.sounds = system.sounds;
 }
 
 void Game::play() {
-	state = GameState::PLAY;
 	audio.sounds = sounds;
-}
-
-void Game::togglePause() {
-	if (state == GameState::PLAY) {
-		pause();
-	} else {
-		play();
-	}
 }
 
 void Game::delay(float seconds) {

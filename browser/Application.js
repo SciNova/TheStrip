@@ -9,6 +9,18 @@ export class Application extends CoreApplication {
 		super();
 		this.consoleView = null;
 		this.lastLoggedLineCount = -1;
+		this.context = null;
+		this.node = null;
+	}
+
+	send(message, transfer) {
+		if (!this.node) {
+			return;
+		}
+		this.node.port.postMessage(message, transfer);
+	}
+
+	receive(event) {
 	}
 
 	async setup(resolution) {
@@ -101,7 +113,7 @@ export class Application extends CoreApplication {
 		if (!audio.context) {
 			audio.context = new AudioContext();
 			Sample.system = this.consoleView.console.system;
-			await audio.context.audioWorklet.addModule('/browser/AudioWorklet.js?v=' + Date.now());
+			await audio.context.audioWorklet.addModule('/browser/worklet/Application.js?v=' + Date.now());
 			audio.node = new AudioWorkletNode(audio.context, 'audio-processor', {
 				numberOfInputs: 0,
 				numberOfOutputs: 1,
@@ -109,7 +121,6 @@ export class Application extends CoreApplication {
 			});
 			audio.node.port.onmessage = audio.handleMessage.bind(audio);
 			audio.node.connect(audio.context.destination);
-			audio.postMessage({ action: 'start' });
 			audio.loadSamples();
 		}
 		await audio.context.resume();

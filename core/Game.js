@@ -1,4 +1,5 @@
 import { Audio } from './audio/Audio.js';
+import { Clock } from './Clock.js';
 
 export const GameId = Object.freeze({
 	WHITE_LIGHT: 1,
@@ -53,8 +54,6 @@ export const GameId = Object.freeze({
 });
 
 export const GameState = Object.freeze({
-	PLAY: 'PLAY',
-	PAUSED: 'PAUSED',
 	COMPLETED: 'COMPLETED',
 });
 
@@ -65,18 +64,19 @@ export class Game {
 		this.pixels = system.strip.pixels;
 		this.resolution = system.strip.length;
 		this.name = name;
+		this.clock = new Clock();
 		this.time = 0.0;
 		this.levelTime = 0.0;
 		this.level = 0;
-		this.state = GameState.PLAY;
 		this.delayTime = 0.0;
 		this.sounds = new Array(Audio.CHANNELS).fill(null);
 		this.trackers = [];
 		this.freeChannels = Audio.CHANNELS;
+		this.audio.active = this;
 	}
 
 	loop() {
-		const dt = this.system.clock.delta;
+		const dt = this.clock.delta;
 		this.time += dt;
 		this.levelTime += dt;
 		if (this.delayTime > 0.0) {
@@ -84,28 +84,6 @@ export class Game {
 			if (this.delayTime < 0.0) {
 				this.delayTime = 0.0;
 			}
-		}
-	}
-
-	pause() {
-		this.state = GameState.PAUSED;
-		for (const tracker of this.trackers) {
-			tracker.pause();
-		}
-	}
-
-	play() {
-		this.state = GameState.PLAY;
-		for (const tracker of this.trackers) {
-			tracker.play();
-		}
-	}
-
-	togglePause() {
-		if (this.state === GameState.PLAY) {
-			this.pause();
-		} else {
-			this.play();
 		}
 	}
 
@@ -141,6 +119,32 @@ export class Game {
 	playLevel() {
 		this.buildStage();
 		this.levelTime = 0.0;
-		this.play();
+		for (const tracker of this.trackers) {
+			tracker.play();
+		}
+	}
+
+	serialize() {
+		return {
+			time: this.time,
+			levelTime: this.levelTime,
+			level: this.level,
+			state: this.state,
+		};
+	}
+
+	deserialize(data) {
+		this.time = data.time;
+		this.levelTime = data.levelTime;
+		this.level = data.level;
+		this.state = data.state;
+	}
+
+	suspend() {
+		this.system.suspend(this.id);
+	}
+
+	resume() {
+		this.system.resume(this.id);
 	}
 }

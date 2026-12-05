@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -25,6 +25,7 @@ export class Snake2D extends Game {
 
 	constructor(system) {
 		super('Snake2D', system);
+		this.id = GameId.DRAFT_SNAKE_2D;
 		this._resetGame();
 	}
 

@@ -1,5 +1,6 @@
 import { Application as CoreApplication } from '../core/Application.js';
 import { WiredConsole as CoreWiredConsole } from '../core/WiredConsole.js';
+import { Clock } from '../core/Clock.js';
 import { StripView } from '../browser/StripView.js';
 import { StripView3D } from '../browser/StripView3D.js';
 import { Sample } from '../core/audio/Sample.js';
@@ -10,7 +11,7 @@ class WiredConsole extends CoreWiredConsole {
 	constructor(resolution) {
 		super(resolution);
 		this.system.load = (path) => fetch(path).then((response) => response.arrayBuffer());
-		this.system.clock.now = () => performance.now() / 1000;
+		this.system.clock = new Clock();
 		this.system.audio.play = (patch) => this.system.audio.playSample(patch.sample);
 	}
 

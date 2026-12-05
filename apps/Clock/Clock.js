@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -34,6 +34,7 @@ export class Clock extends Game {
 
 	constructor(system) {
 		super('Clock', system);
+		this.id = GameId.CLOCK;
 		this.cubes = [];
 		for (let i = 0; i < Clock.DIGIT_COUNT; i++) {
 			this.cubes.push(new Square(this, DIGIT_PATTERNS));
@@ -41,25 +42,25 @@ export class Clock extends Game {
 		this.lastSecond = -1;
 		this.showColon = true;
 		this.muted = false;
-		this.level = 1.0;
+		this.brightness = 1.0;
 		this.fading = false;
 		this.fadeStartTime = 0.0;
-		this.fadeStartLevel = 0.0;
-		this.fadeTargetLevel = 0.0;
+		this.fadeStartBrightness = 0.0;
+		this.fadeTargetBrightness = 0.0;
 		this.updateDisplay();
 	}
 
 	_levelPressed() {
-		const now = this.system.clock.rtc;
+		const now = this.clock.time;
 		if (this.fading) {
-			this.fadeStartLevel = this.level;
-			this.fadeTargetLevel = this.fadeTargetLevel === 1.0 ? 0.25 : 1.0;
+			this.fadeStartBrightness = this.brightness;
+			this.fadeTargetBrightness = this.fadeTargetBrightness === 1.0 ? 0.25 : 1.0;
 			this.fadeStartTime = now;
 		} else {
 			this.fading = true;
 			this.fadeStartTime = now;
-			this.fadeStartLevel = this.level;
-			this.fadeTargetLevel = this.level < 1.0 ? 1.0 : 0.25;
+			this.fadeStartBrightness = this.brightness;
+			this.fadeTargetBrightness = this.brightness < 1.0 ? 1.0 : 0.25;
 		}
 	}
 
@@ -67,14 +68,14 @@ export class Clock extends Game {
 		if (!this.fading) {
 			return;
 		}
-		const now = this.system.clock.rtc;
+		const now = this.clock.time;
 		const elapsed = now - this.fadeStartTime;
 		if (elapsed >= FADE_DURATION) {
-			this.level = this.fadeTargetLevel;
+			this.brightness = this.fadeTargetBrightness;
 			this.fading = false;
 		} else {
 			const t = elapsed / FADE_DURATION;
-			this.level = this.fadeStartLevel + (this.fadeTargetLevel - this.fadeStartLevel) * t;
+			this.brightness = this.fadeStartBrightness + (this.fadeTargetBrightness - this.fadeStartBrightness) * t;
 		}
 	}
 
@@ -84,7 +85,7 @@ export class Clock extends Game {
 	}
 
 	updateDisplay() {
-		const totalSeconds = Math.floor(this.system.clock.rtc);
+		const totalSeconds = Math.floor(this.system.time);
 		const minutes = Math.floor(totalSeconds / 60) % 100;
 		const seconds = totalSeconds % 60;
 		this.setDigit(0, Math.floor(minutes / 10));
@@ -97,7 +98,7 @@ export class Clock extends Game {
 		super.loop();
 		this._updateFade();
 
-		const currentSecond = Math.floor(this.system.clock.rtc);
+		const currentSecond = Math.floor(this.system.time);
 		if (currentSecond !== this.lastSecond) {
 			this.lastSecond = currentSecond;
 			this.showColon = !this.showColon;
@@ -139,9 +140,9 @@ export class Clock extends Game {
 
 		for (let i = 0; i < this.resolution; i++) {
 			const packed = this.pixels[i];
-			const r = Math.floor(((packed >> 16) & 0xFF) * this.level);
-			const g = Math.floor(((packed >> 8) & 0xFF) * this.level);
-			const b = Math.floor((packed & 0xFF) * this.level);
+			const r = Math.floor(((packed >> 16) & 0xFF) * this.brightness);
+			const g = Math.floor(((packed >> 8) & 0xFF) * this.brightness);
+			const b = Math.floor((packed & 0xFF) * this.brightness);
 			this.pixels[i] = (r << 16) | (g << 8) | b;
 		}
 	}

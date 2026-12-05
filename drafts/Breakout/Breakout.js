@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -24,6 +24,7 @@ export class Breakout extends Game {
 
 	constructor(system) {
 		super('Breakout', system);
+		this.id = GameId.DRAFT_BREAKOUT;
 		this.level = 0;
 		this.score = 0;
 		this.lives = Breakout.MAX_LIVES;

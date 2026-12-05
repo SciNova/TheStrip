@@ -1,4 +1,4 @@
-import { Game } from '../../core/Game.js';
+import { Game, GameId } from '../../core/Game.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { Square2D } from '../../core/graphics/Square2D.js';
@@ -89,6 +89,7 @@ export class Cars extends Game {
 
 	constructor(system) {
 		super('Cars', system);
+		this.id = GameId.DRAFT_CARS;
 		this.camera = new Camera();
 		this.player = new Player(this);
 		this.player.speed = 0.25;
