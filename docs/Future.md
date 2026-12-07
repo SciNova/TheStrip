@@ -1,116 +1,58 @@
-
-# The Strip
-
-[Games](docs/Library.md)
-
-[API](docs/API.md)
-
-[Marketing](docs/Marketing.md)
-
-[User Manual](docs/UserManual.md)
-
-[Log](log/index.md)
+## Future
 
 
-
-
-
-## Strips
+### Rings
 
 | ID | SKU | LEDs | LED Size |
 |----|-------|------|----------|
-| 0x10 | Strip | 120 | 5 mm |
-| 0x11 | Strip2M | 120 | 5 mm |
-| 0x12 | Strip4M | 120 | 5 mm |
-| 0x13 | ⭐ Strip60 | 60 | 5 mm |
-| - | | | |
-| 0x20 | StripMini | 120 | 3 mm |
-| 0x21 | StripMini60 | 60 | 3 mm |
-| - | | | |
-| 0x30 | ⭐ StripRing | 24 | 5 mm |
+| 0x30 | StripRing | 24 | 5 mm |
 | 0x31 | StripRing64 | 64 | 5 mm |
-| | | | |
+
+### Sticks
+
+| ID | SKU | LEDs | LED Size |
+|----|-------|------|----------|
 | 0x40 | StripStick | 60 | 2 mm |
 | 0x41 | StripStickMini120 | 120 | 1 mm |
-| | | | |
+
+### Panels
+
+| ID | SKU | LEDs | LED Size |
+|----|-------|------|----------|
 | 0xE0 | StripPanel | 8×8 | 5 mm |
-| 0xE1 | ⭐ StripPanel32x8 | 32×8 | 5 mm |
-| 0xE2 | ⭐ StripPanelMini64x32 | 64×32 | 3 mm |
-| | | | |
+| 0xE1 | StripPanel32x8 | 32×8 | 5 mm |
+| 0xE2 | StripPanelMini64x32 | 64×32 | 3 mm |
+
+#### Fans
+
+| ID | SKU | LEDs | LED Size |
+|----|-------|------|----------|
 | 0xF0 | StripFan | 120 | 5 mm |
 | 0xF1 | StripFan60 | 60 | 5 mm |
 | 0xF2 | StripFanMini | 120 | 3 mm |
 | 0xF3 | StripFanMini60 | 60 | 3 mm |
 
 
-## Game Controller
+### Other pads
 
-#### P1c
-![P1c](svg/P1c.svg)
+#### PX
+![PX](svg/PX.svg)
 
-#### P1dc
-![P1dc](svg/P1dc.svg)
+#### PY
+![PY](svg/PY.svg)
 
-#### P1ec
-![P1ec](svg/P1ec.svg)
+#### PZ
+![PZ](svg/PZ.svg)
 
-#### P1edc
-![P1edc](svg/P1edc.svg)
-
-| Connector | Description |
-|-----------|----------|
-| Data socket (snap) | Connecting the Strip or an extension cable |
-| USB‑C socket | Power, charging, USB‑C headphones, tethering two controllers |
-| Audio jack | Headphones with mic, stereo line‑in |
-| Microphone (built‑in) | Voice, clap detection, audio metering |
-
-## Expansion slots
+#### Expansion slots
 
 The top face of the controller contains magnetic snap‑in expansion slots. All slots are covered by blank plates when not in use.
 
-### Control Slot
+##### Control Slot
 
-Accepts control panels for physical input. Available in touch and arcade‑button versions.
+Accepts control panels for physical input.
 
-| SKU | Description | Typical Games |
-|-------|-------------------|---------------|
-| **ABCD** | 4 coloured buttons (RGBY) | SimonSays, future rhythm games |
-| **ABC** | 3 coloured buttons (RGB) | Stack, Moodlight, FlappyBird |
-| **A** | 1 action button | Dino, Dices (single‑input games) |
-| **UD** | 2 directional buttons (up / down) | Pacman (vertical strip), alternative Dices control |
-| **LR** | 2 directional buttons (left / right) | Pacman (horizontal strip), 1D scrollers |
-| **LRA** | 2 directional buttons (left / right) + 1 action button | |
-| **UDA** | 2 directional buttons (up / down) + 1 action button | |
-| **EE** | 2 rotary encoders | Moodlight, any game with knob control |
-
-#### ABCD
-![ABCD Panel](svg/panels/ABCD.svg)
-#### ABC
-![ABC Panel](svg/panels/ABC.svg)
-#### A
-![A Panel](svg/panels/A.svg)
-#### UD
-![UD Panel](svg/panels/UD.svg)
-#### LR
-![LR Panel](svg/panels/LR.svg)
-#### LRA
-![LRA Panel](svg/panels/LRA.svg)
-#### UDA
-![UDA Panel](svg/panels/UDA.svg)
-#### EE
-![EE Panel](svg/panels/EE.svg)
-#### DPAD
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 133.33 100" width="133.33" height="100">
-	<rect x="0" y="0" width="133.33" height="100" rx="5" ry="5" fill="#1a1a1a" />
-	<rect x="5"	y="36.5" width="22" height="22" rx="3" ry="3" fill="#ffffff" data-label="L" data-code="DpadALeft" />
-	<rect x="49" y="36.5" width="22" height="22" rx="3" ry="3" fill="#ffffff" data-label="R" data-code="DpadARight" />
-	<rect x="27" y="14.5" width="22" height="22" rx="3" ry="3" fill="#ffffff" data-label="U" data-code="DpadAUp" />
-	<rect x="27" y="58.5" width="22" height="22" rx="3" ry="3" fill="#ffffff" data-label="D" data-code="DpadADown" />
-	<circle cx="107" cy="32" r="15" fill="#e74c3c" data-label="BA" data-code="ButtonA" />
-	<circle cx="107" cy="68" r="15" fill="#e74c3c" data-label="BB" data-code="ButtonB" />
-</svg>
-
-### Display Slot
+##### Display Slot
 
 Accepts narrow LED display modules.
 
@@ -121,7 +63,8 @@ Accepts narrow LED display modules.
 | Strip60Display | 60 | 2 mm |
 | Strip120MiniDisplay | 120 | 1 mm |
 
-### One Led Display
+One Led Display:
+
 <svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="5mm" viewBox="0 0 120 5">
 	<rect x="0" y="0" width="120" height="5" fill="#228B22" />
 	<rect x="58" y="0" width="4" height="5" fill="#FFFFFF" />
@@ -132,7 +75,8 @@ Accepts narrow LED display modules.
 	<rect x="61.2" y="3.917" width="0.8" height="0.5" fill="#999999" />
 </svg>
 
-### Four Led DIsplay
+Four Led Display:
+
 <svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="5mm" viewBox="0 0 120 5">
 	<defs>
 		<g id="led5mm">
@@ -369,96 +313,16 @@ Accepts accessory modules for sensors, screens, and alternative displays. A modu
 | EnvironmentModule | Temperature, humidity, barometric pressure sensors |
 | ProximityModule | Time‑of‑flight / proximity sensor |
 
-### Converter & Cables
-
-| SKU | Description |
-|-----|-------------|
-| Converter C1 | Magnetic pogo plug to USB‑C female adapter (included with all Strip units) |
-| Extension E1 | 1‑metre cable, magnetic pogo connectors at both ends |
-| Extension E2 | 2‑metre cable, magnetic pogo connectors at both ends |
-| Injector I1 | Mid‑strip power injector, magnetic pogo connectors at both ends, USB‑C female port |
-
-### Configurations
-
-#### Ambient Light System
-
-* Components: One Strip unit with a Converter C1
-* Setup: Connect the Converter C1 to the Strip's data magnetic socket, insert a USB‑C power adapter, and control via the mobile app.
-
-#### Single‑Player Gaming System
-
-* Components: One Strip unit, one Converter C1, one P1 controller (any model)
-* Optional: Extension E1 or E2 cable for greater distance between the player and the Strip.
-
-#### Two‑Player Gaming System
-
-* Components: One Strip unit, one Converter C1, two P1 controllers
-* Optional: Two Extension E1 or E2 cables for player comfort.
-
-#### Multi‑Unit Deployment
-
-* Independent Units: Each gaming system operates autonomously.
-* Scalability: Multiple complete systems can be deployed side‑by‑side.
-* Example (10‑lane setup): 10× Strip4M, 10× Converter C1, 20× P1 controllers, 20× Extension E2 cables.
 
 
-# Hacker Manual
 
-### Display Slot Pinout
 
-| Pin | Function |
-|---|---|
-| 1 | VCC |
-| 2 | DATA |
-| 3 | GND |
 
-### Accessory Slot Pinout
 
-| Pin | Name |
-|-----|------|
-| 1 | VCC |
-| 2 | DATA |
-| 3 | SCLK |
-| 4 | MOSI |
-| 5 | MISO |
-| 6 | CS |
-| 7 | CS2 |
-| 8 | D/C	|
-| 9 | RST	|
-| 10 | GND	|
 
-### Control Slot Pinout
 
-| Pin | Name |
-|---|---|
-| 1 | VCC |
-| 2 | Left Button|
-| 3 | Right Button |
-| 4 | Up Button |
-| 5 | Down Button |
-| 6 | Action Button |
-| 7 | Action 2 Button |
-| 8 | Button A |
-| 9 | Button B |
-| 10 | Button C |
-| 11 | Button D |
-| 12 | Encoder Button |
-| 13 | Encoder clock |
-| 14 | Encoder data |
-| 15 | Encoder 2 Button|
-| 16 | Encoder 2 clock |
-| 17 | Encoder 2 data |
-| 18 | Joystick X |
-| 19 | Joystick Y |
-| 20 | GND	|
 
-### Data connector pinout
 
-| Pin | Name | Description |
-|-----|------|-------------|
-| 1	 | +5V	| 5 V DC power input |
-| 2	 | GND	| Common ground |
-| 3	 | DATA | Bidirectional data |
-| 4	 | AUDIO | Global audio pcm stream (same mix on both ends) |
-| 5	 | LOCAL_AUDIO | Local audio pcm stream (spatial mix optimized for this end) |
+
+
 

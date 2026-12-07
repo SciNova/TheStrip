@@ -202,11 +202,74 @@ Wah — a slower 2Hz LFO wobbling the filter cutoff by 80%:
 system.audio.playNote(Note::C4, Waveform::SQUARE, 1.0, 0.05, 0.1, 0.6, 0.2, NAN, NAN, Waveform::SINUS, 2.0, 0.8, LFODestination::CUTOFF);
 ```
 
-## System button availability
+
+# Appendix
+
+## System buttons
 
 | Button | Multi-game console | Single-app (mains) | Single-app (battery) |
 |---|---|---|---|
-| Power | Required | Absent | Optional |
-| Menu | Required | Absent | Absent |
-| Pause | Required | Absent | Absent |
+| Power | + | - | Optional |
+| Menu | + | - | - |
+| Play/Pause | + | - | - |
 | BT/BLE | Optional | Optional | Optional |
+
+## Wiring
+
+### Display Slot Pinout
+
+| Pin | Function |
+|---|---|
+| 1 | VCC |
+| 2 | DATA |
+| 3 | GND |
+
+### Accessory Slot Pinout
+
+| Pin | Name |
+|-----|------|
+| 1 | VCC |
+| 2 | DATA |
+| 3 | SCLK |
+| 4 | MOSI |
+| 5 | MISO |
+| 6 | CS |
+| 7 | CS2 |
+| 8 | D/C	|
+| 9 | RST	|
+| 10 | GND	|
+
+### Control Slot Pinout
+
+| Pin | Name |
+|---|---|
+| 1 | VCC |
+| 2 | Left Button|
+| 3 | Right Button |
+| 4 | Up Button |
+| 5 | Down Button |
+| 6 | Fire Button |
+| 7 | Fire 2 Button |
+| 8 | Button A |
+| 9 | Button B |
+| 10 | Button C |
+| 11 | Button D |
+| 12 | Encoder Button |
+| 13 | Encoder clock |
+| 14 | Encoder data |
+| 15 | Encoder 2 Button|
+| 16 | Encoder 2 clock |
+| 17 | Encoder 2 data |
+| 18 | Joystick X |
+| 19 | Joystick Y |
+| 20 | GND	|
+
+### Data connector pinout
+
+| Pin | Name | Description |
+|-----|------|-------------|
+| 1	 | +5V	| 5 V DC power input |
+| 2	 | GND	| Common ground |
+| 3	 | DATA | Bidirectional data |
+| 4	 | AUDIO | Global audio pcm stream (same mix on both ends) |
+| 5	 | LOCAL_AUDIO | Local audio pcm stream (spatial mix optimized for this end) |

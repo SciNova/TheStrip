@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+	#scene-container {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100vh;
+	}
+
+	canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	nav h3 {
+		margin: 16px 0 4px 0;
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: #aaa;
+	}
+
+	nav h3:first-child {
+		margin-top: 0;
+	}
+
+	nav a {
+		display: block;
+	}
+
+	nav a.active {
+		color: #4a9;
+		font-weight: bold;
+	}
+</style>
+
+<div id="scene-container"></div>
+
+<nav id="nav">
+	<h3>Parts</h3>
+	<a href="#P-MP-B-bottom" data-sku="P-MP-B-bottom">P-MP-B-bottom</a>
+	<a href="#P-MP-B-top" data-sku="P-MP-B-top">P-MP-B-top</a>
+	<a href="#P-MP-B-5C-top" data-sku="P-MP-B-5C-top">P-MP-B-5C-top</a>
+	<a href="#P-AP-F-top" data-sku="P-AP-F-top">P-AP-F-top</a>
+	<a href="#P-AP-F-bottom" data-sku="P-AP-F-bottom">P-AP-F-bottom</a>
+	<a href="#P-AP-ABC-top" data-sku="P-AP-ABC-top">P-AP-ABC-top</a>
+	<a href="#P-AP-ABC-bottom" data-sku="P-AP-ABC-bottom">P-AP-ABC-bottom</a>
+	<a href="#P-AP-ABCD-top" data-sku="P-AP-ABCD-top">P-AP-ABCD-top</a>
+	<a href="#P-AP-ABCD-bottom" data-sku="P-AP-ABCD-bottom">P-AP-ABCD-bottom</a>
+	<a href="#P-MPP-X-top" data-sku="P-MPP-X-top">P-MPP-X-top</a>
+	<a href="#P-MPP-X-bottom" data-sku="P-MPP-X-bottom">P-MPP-X-bottom</a>
+	<a href="#P-MPP-EE-top" data-sku="P-MPP-EE-top">P-MPP-EE-top</a>
+	<a href="#P-MP-B-button" data-sku="P-MP-B-button">P-MP-B-button</a>
+	<a href="#P-MPP-square-button" data-sku="P-MPP-square-button">P-MPP-square-button</a>
+	<a href="#P-MPP-round-button" data-sku="P-MPP-round-button">P-MPP-round-button</a>
+	<a href="#P-MPP-encoder" data-sku="P-MPP-encoder">P-MPP-encoder</a>
+
+	<h3>Packages</h3>
+	<a href="#S1" data-sku="S1" data-package>S1</a>
+	<a href="#S2" data-sku="S2" data-package>S2</a>
+	<a href="#S4" data-sku="S4" data-package>S4</a>
+	<a href="#package-MP-B" data-sku="MP-B" data-package>MP-B</a>
+	<a href="#package-MPP-X" data-sku="MPP-X" data-package>MPP-X</a>
+	<a href="#package-MPP-EE" data-sku="MPP-EE" data-package>MPP-EE</a>
+	<a href="#package-AP-F" data-sku="AP-F" data-package>AP-F</a>
+	<a href="#package-AP-ABC" data-sku="AP-ABC" data-package>AP-ABC</a>
+	<a href="#package-AP-ABCD" data-sku="AP-ABCD" data-package>AP-ABCD</a>
+
+	<h3>Mini Pads</h3>
+	<a href="#MP-B" class="active" data-sku="MP-B" data-old>MP-B</a>
+	<a href="#MP-B-5C" data-sku="MP-B-5C" data-old>MP-B-5C</a>
+	<a href="#MPP-X" data-sku="MPP-X" data-old>MPP-X</a>
+	<a href="#MPP-EE" data-sku="MPP-EE" data-old>MPP-EE</a>
+	<a href="#c1" data-sku="c1" data-old>c1</a>
+	<a href="#c2" data-sku="c2" data-old>c2</a>
+
+	<h3>Arcade Pads</h3>
+	<a href="#AP-F" data-sku="AP-F" data-old>AP-F</a>
+	<a href="#AP-ABC" data-sku="AP-ABC" data-old>AP-ABC</a>
+	<a href="#AP-ABCD" data-sku="AP-ABCD" data-old>AP-ABCD</a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.7.4/umd/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/3MFLoader.js"></script>
+
+<script>
+	const DEFAULT_SKU = 'MP-B';
+
+	// Built from OpenSCAD (scad/*.scad -> .3mf) instead of meshkit's OBJ/MTL
+	// pipeline - everything except the package boxes and the Strips (both
+	// still need the per-face textures only OBJ/MTL carries, which 3MF/STL
+	// can't).
+	const THREEMF_SKUS = new Set([
+		'MP-B', 'MP-B-5C', 'MPP-X', 'MPP-EE', 'C1', 'C2',
+		'AP-F', 'AP-ABC', 'AP-ABCD',
+		'P-MP-B-BOTTOM', 'P-MP-B-TOP', 'P-MP-B-5C-TOP',
+		'P-AP-F-TOP', 'P-AP-F-BOTTOM',
+		'P-AP-ABC-TOP', 'P-AP-ABC-BOTTOM', 'P-AP-ABCD-TOP', 'P-AP-ABCD-BOTTOM',
+		'P-MPP-X-TOP', 'P-MPP-X-BOTTOM', 'P-MPP-EE-TOP',
+		'P-MP-B-BUTTON', 'P-MPP-SQUARE-BUTTON', 'P-MPP-ROUND-BUTTON', 'P-MPP-ENCODER',
+	]);
+
+	// S2 (300x300x60mm) is the mid-size reference: 300 * 2.2 fills most of the
+	// screen. Every SKU uses this same fixed distance so relative real-world
+	// size is preserved when switching between them, instead of each one
+	// being re-zoomed to fill the screen on its own.
+	const CAMERA_DISTANCE = 660;
+
+	let scene, camera, renderer, orbitControls, box, grids;
+
+	// Dark green, 1cm (10mm) cells - this file's whole scene is in mm
+	// (WIDTH/DEPTH etc. in generate.py), same unit GridHelper's size/
+	// divisions are given in here.
+	const GRID_COLOR = 0x006400;
+	const GRID_CELL_MM = 10;
+	const GRID_MIN_DIVISIONS = 10;
+
+	function init() {
+		const container = document.getElementById('scene-container');
+
+		scene = new THREE.Scene();
+		scene.background = new THREE.Color(0x1a1a1a);
+
+		camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 5000);
+		camera.position.set(400, 300, 400);
+
+		renderer = new THREE.WebGLRenderer({ antialias: true });
+		renderer.setSize(container.clientWidth, container.clientHeight);
+		container.appendChild(renderer.domElement);
+
+		orbitControls = new THREE.OrbitControls(camera, renderer.domElement);
+		orbitControls.enableDamping = true;
+		orbitControls.dampingFactor = 0.05;
+
+		const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+		scene.add(ambientLight);
+
+		const pointLight1 = new THREE.PointLight(0xffffff, 1.2);
+		pointLight1.position.set(300, 400, 300);
+		scene.add(pointLight1);
+
+		const pointLight2 = new THREE.PointLight(0xffffff, 0.8);
+		pointLight2.position.set(-300, -100, -300);
+		scene.add(pointLight2);
+
+		const pointLight3 = new THREE.PointLight(0xffffff, 1.0);
+		pointLight3.position.set(0, -300, 300);
+		scene.add(pointLight3);
+
+		loadProduct(DEFAULT_SKU, '/products/old/');
+
+		animate();
+
+		window.addEventListener('resize', onWindowResize);
+		setupButtonHandlers();
+		setupMenuToggle();
+	}
+
+	// Runs unconditionally on every loaded object, regardless of whether its
+	// materials came from a .mtl or from OBJLoader's own default fallback -
+	// so even a flat, single-color (or literally black) face still shows a
+	// face-dependent highlight and reads as 3D. specular/shininess drive the
+	// Phong highlight independently of the material's own diffuse color.
+	function ensureSpecular(obj) {
+		obj.traverse((child) => {
+			if (child.isMesh) {
+				// A mesh with more than one usemtl group (e.g. pbpd's
+				// "body"/"default" split) gets an ARRAY of materials from
+				// OBJLoader, not a single material object - applying these
+				// properties straight to that array would silently no-op
+				// (stray properties on the array itself) and then throw on
+				// `.color.setHex`, since arrays have no `.color`, aborting
+				// this traverse callback before the rest of the object ever
+				// got touched. Loop over every material either way.
+				const materials = Array.isArray(child.material) ? child.material : [child.material];
+				for (const material of materials) {
+					// A material whose own .mtl explicitly set "Ks 0 0 0"
+					// (an exact black specular - MTLLoader's default
+					// fallback specular is 0x111111, never exactly zero)
+					// was authored to be flat matte on purpose - e.g. the
+					// packaging boxes' true black would otherwise read as
+					// shiny silver under this forced highlight. Leave
+					// those alone; only materials with no specular
+					// opinion of their own get the forced shine.
+					const authoredFlat = material.specular
+						&& material.specular.r === 0 && material.specular.g === 0 && material.specular.b === 0;
+					if (!authoredFlat) {
+						material.shininess = 80;
+						material.specular = new THREE.Color(0x555555);
+					}
+					material.side = THREE.DoubleSide;
+					// No texture means nothing but this specular highlight is
+					// going to read the shape - a leftover, never-actually-set
+					// white base color (OBJLoader/MeshPhongMaterial's own
+					// default, r=g=b=1) would wash it out under ambient, so
+					// force a plain plastic gray. But a material can also have
+					// no map while still carrying a real, deliberately authored
+					// Kd (e.g. s1.mtl's "bottom": true black, no texture) - that
+					// case must be left alone, or this overwrites an intentional
+					// color with gray. Only the genuinely-untouched default gets
+					// the override.
+					const unsetDefaultColor = material.color
+						&& material.color.r === 1 && material.color.g === 1 && material.color.b === 1;
+					if (!material.map && unsetDefaultColor) {
+						material.color.setHex(0x808080);
+					}
+				}
+			}
+		});
+	}
+
+	// Three reference grids, one per principal plane, sitting flush
+	// against the part's own bounding-box min corner on each axis (like
+	// the part is resting in the corner of a 3-sided reference box)
+	// instead of cutting through its middle - so the lines read as a
+	// size reference, not clutter in front of the geometry.
+	function addReferenceGrids(bbox) {
+		if (grids) grids.forEach((grid) => scene.remove(grid));
+
+		const size = bbox.getSize(new THREE.Vector3());
+		// The vertical axis is measured from the real world floor (y=0),
+		// not this part's own bbox.min.y - a part that's genuinely
+		// elevated (e.g. p-mp-b-top sitting on top of a 10mm base) must
+		// show a visible gap above the grid, not have the grid slide up
+		// to meet it every time.
+		const verticalSpan = bbox.max.y;
+		// A small part (e.g. one 8mm wall corner) would otherwise size the
+		// grid down to barely more than its own footprint - a single cell,
+		// nothing to read scale or alignment against - so GRID_MIN_DIVISIONS
+		// is a floor on how fine the grid gets, independent of part size.
+		const rawSize = Math.max(size.x, size.z, verticalSpan) * 1.2;
+		const gridSize = Math.max(Math.ceil(rawSize / GRID_CELL_MM), GRID_MIN_DIVISIONS) * GRID_CELL_MM;
+		const divisions = gridSize / GRID_CELL_MM;
+		const half = gridSize / 2;
+
+		// GridHelper always spans -half..+half around its own position, so
+		// each one is shifted by +half along its in-plane axes - X/Z start
+		// exactly at bbox.min (one shared corner) and only extend toward
+		// where the part actually is; Y starts at the true floor (0) on
+		// every grid, so elevation above it is always visible.
+		const floor = new THREE.GridHelper(gridSize, divisions, GRID_COLOR, GRID_COLOR);
+		floor.position.set(bbox.min.x + half, 0, bbox.min.z + half);
+
+		const back = new THREE.GridHelper(gridSize, divisions, GRID_COLOR, GRID_COLOR);
+		back.rotation.x = Math.PI / 2;
+		back.position.set(bbox.min.x + half, half, bbox.min.z);
+
+		const side = new THREE.GridHelper(gridSize, divisions, GRID_COLOR, GRID_COLOR);
+		side.rotation.z = Math.PI / 2;
+		side.position.set(bbox.min.x, half, bbox.min.z + half);
+
+		grids = [floor, back, side];
+		grids.forEach((grid) => scene.add(grid));
+	}
+
+	function placeBox(obj) {
+		ensureSpecular(obj);
+
+		if (box) scene.remove(box);
+		box = obj;
+		scene.add(box);
+
+		const bbox = new THREE.Box3().setFromObject(box);
+		const center = bbox.getCenter(new THREE.Vector3());
+		addReferenceGrids(bbox);
+		camera.position.set(CAMERA_DISTANCE, CAMERA_DISTANCE * 0.75, CAMERA_DISTANCE);
+		orbitControls.target.set(center.x, center.y, center.z);
+		orbitControls.update();
+	}
+
+	function loadObjOnly(objUrl) {
+		new THREE.OBJLoader().load(objUrl, placeBox);
+	}
+
+	// OpenSCAD's 3MF export carries no color/material of its own (it's
+	// geometry only) - every mesh comes back with 3MFLoader's own default,
+	// so force the same plain plastic gray ensureSpecular gives an
+	// untextured OBJ, rather than leaving it however 3MFLoader's default
+	// material happens to look.
+	function loadThreeMF(url) {
+		new THREE.ThreeMFLoader().load(url, (obj) => {
+			// OpenSCAD is Z-up; this viewer (like every .obj here, via
+			// finalize_y_up) is Y-up - without this, the model comes in
+			// lying on what should be its side.
+			obj.rotation.x = -Math.PI / 2;
+			obj.traverse((child) => {
+				if (child.isMesh) {
+					child.material = new THREE.MeshPhongMaterial({
+						color: 0x808080, specular: 0x555555, shininess: 80, side: THREE.DoubleSide,
+					});
+					// 3MF's geometry is indexed (shared vertices between
+					// adjacent faces) - computeVertexNormals() on that
+					// averages normals across faces, smoothing edges that
+					// should be sharp. toNonIndexed() first (each face gets
+					// its own private vertex copies, same as OBJLoader
+					// already does for our .obj files) keeps the normals
+					// flat/faceted instead.
+					child.geometry = child.geometry.toNonIndexed();
+					child.geometry.computeVertexNormals();
+				}
+			});
+			placeBox(obj);
+		});
+	}
+
+	function loadProduct(skuId, dir) {
+		// dir comes from the clicked link's own data-package/data-old
+		// attribute (see setupButtonHandlers) - Packages and the old
+		// Mini Pads/Arcade Pads combos each have their own folder, and
+		// several SKUs (e.g. MP-B, MPP-X) are reused across more than
+		// one of these, so the folder has to come from the link, not be
+		// guessed from the SKU text alone.
+		dir = dir || (skuId.toUpperCase().startsWith('P-') ? '/products/parts/' : '/products/');
+
+		if (THREEMF_SKUS.has(skuId.toUpperCase())) {
+			loadThreeMF(`${dir}${skuId.toLowerCase()}.3mf`);
+			return;
+		}
+
+		const objUrl = `${dir}${skuId.toLowerCase()}.obj`;
+		const mtlUrl = `${dir}${skuId.toLowerCase()}.mtl`;
+
+		// Try the .mtl directly - if it's not there (layer-1 SKU, no
+		// texture layer at all), fall back to a plain OBJLoader with no
+		// materials, which three.js renders in its default material.
+		const mtlLoader = new THREE.MTLLoader();
+		mtlLoader.setResourcePath(dir);
+		mtlLoader.load(
+			mtlUrl,
+			(materials) => {
+				materials.preload();
+
+				const objLoader = new THREE.OBJLoader();
+				objLoader.setMaterials(materials);
+				objLoader.load(objUrl, placeBox);
+			},
+			undefined,
+			() => loadObjOnly(objUrl)
+		);
+	}
+
+	function setupButtonHandlers() {
+		const links = document.querySelectorAll('#nav a');
+
+		links.forEach((link) => {
+			link.addEventListener('click', (event) => {
+				event.preventDefault();
+
+				links.forEach((l) => l.classList.remove('active'));
+				link.classList.add('active');
+
+				const dir = link.hasAttribute('data-package') ? '/products/packages/'
+					: link.hasAttribute('data-old') ? '/products/old/'
+					: undefined;
+				loadProduct(link.getAttribute('data-sku'), dir);
+				document.getElementById('nav').classList.remove('open');
+			});
+		});
+	}
+
+	function setupMenuToggle() {
+		const toggle = document.getElementById('menuToggle');
+		const nav = document.getElementById('nav');
+
+		toggle.addEventListener('click', (event) => {
+			event.stopPropagation();
+			nav.classList.toggle('open');
+		});
+
+		document.addEventListener('click', (event) => {
+			if (nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) {
+				nav.classList.remove('open');
+			}
+		});
+	}
+
+	function animate() {
+		requestAnimationFrame(animate);
+		orbitControls.update();
+		renderer.render(scene, camera);
+	}
+
+	function onWindowResize() {
+		const container = document.getElementById('scene-container');
+		camera.aspect = container.clientWidth / container.clientHeight;
+		camera.updateProjectionMatrix();
+		renderer.setSize(container.clientWidth, container.clientHeight);
+	}
+
+	init();
+</script>
+{% endblock %}

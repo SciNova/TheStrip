@@ -1,0 +1,87 @@
+# The Strip
+
+
+[Games](Library.md)
+
+[User Manual](UserManual.md)
+
+[Developer Manual](DeveloperManual.md)
+
+[API](API.md)
+
+[Marketing](Marketing.md)
+
+[Assets](Assets.md)
+
+[Parts](Parts.md)
+
+[Future](Future.md)
+
+[Log](../log/index.md)
+
+
+The RGB Strip is a programmable RGB LED system that functions as an ambient light, a one-dimensional gaming display, and a reactive output for sensor‑driven applications. It can be controlled by a game controller, a browser, native mobile app, or IR remote.
+
+### Specs
+
+* Power: 5V DC USB-C socket
+* Buzzer — built into the strip.
+* Phone socket — a line-out for headphones or a wired speaker.
+* Microphone (built‑in) — Voice, clap detection, audio metering.
+* Bluetooth Low Energy: 5.3 / 5.2 / 5.0 / 4.2 (legacy)
+* Bluetooth Audio: 5.3 / 4.2 (legacy)
+* IR remote: NEC/Samsung, RC5/RC6, Sony SIRC
+
+
+## Strips
+
+| SKU | Name | ID | LEDs | LED Size |
+|-----|------|----|------|----------|
+| S1 | Strip | 0x10 | 120 | 5 mm |
+| S2 | Strip2M | 0x11 | 120 | 5 mm |
+| S4 | Strip4M | 0x12 | 120 | 5 mm |
+|  | Strip60 | 0x13 | 60 | 5 mm |
+|  | StripMini | 0x20 | 120 | 3 mm |
+|  | StripMini60 | 0x21 | 60 | 3 mm |
+
+
+
+## Pads
+
+| SKU | Name | Size (mm) |
+|-----|------|-----------|
+| MP-B | Mini Pad Base | 150 x 50 x 10 |
+| MPP-X | X Mini Pad Panel | 150 x 50 x 9 |
+| MPP-EE | EE Mini Pad Panel | 150 x 50 x 23 |
+
+## Arcade pads
+
+| SKU | Name | Size (mm) |
+|-----|------|-----------|
+| AP-F | Arcade Pad with F button | 100 x 100 x 80 |
+| AP-ABC | Arcade Pad with ABC buttons | 300 x 100 x 80 |
+| AP-ABCD | Arcade Pad with ABCD buttons | 400 x 100 x 80 |
+
+
+
+## Configurations
+
+#### Ambient Light System
+
+* Components: One Strip unit
+* Setup: Insert a USB‑C power adapter and control via the mobile app.
+
+#### Single‑Player Gaming System
+
+* Components: One Strip unit, one Mini Pad (a Mini Pad Base with a Mini Pad Panel snapped onto it) or one Arcade Pad
+* Setup: Pair the pad over BLE.
+
+#### Two‑Player Gaming System
+
+* Components: One Strip unit, two pads (any mix of Mini Pads and Arcade Pads)
+
+#### Tournament Deployment
+
+* Independent Units: Each gaming system operates autonomously.
+* Scalability: Multiple complete systems can be deployed side‑by‑side, bowling‑lane style, with Arcade Pads.
+* Example (10‑lane setup): 10× Strip4M, 20× Arcade Pads.

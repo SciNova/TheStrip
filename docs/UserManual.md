@@ -1,14 +1,5 @@
 # User Manual
 
-The RGB Strip is a programmable RGB LED system that functions as an ambient light, a one-dimensional gaming display, and a reactive output for sensor‑driven applications. It can be controlled by a game controller, a browser, native mobile app, or IR remote.
-
-* Power: 5V DC USB-C socket
-* Bluetooth Low Energy: 5.3 / 5.2 / 5.0 / 4.2 (legacy)
-* Bluetooth Audio: 5.3 / 4.2 (legacy)
-* IR remote: NEC/Samsung, RC5/RC6, Sony SIRC
-* Buzzer — built into the strip.
-* Phone socket — a line-out for headphones or a wired speaker.
-
 ### Buttons
 
 Available buttons differ by pad and system model.

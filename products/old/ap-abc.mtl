@@ -1,0 +1,13 @@
+newmtl default
+
+newmtl red
+Kd 0.902 0.451 0.451
+Ks 0.000 0.000 0.000
+
+newmtl green
+Kd 0.204 0.859 0.204
+Ks 0.000 0.000 0.000
+
+newmtl blue
+Kd 0.545 0.545 0.922
+Ks 0.000 0.000 0.000

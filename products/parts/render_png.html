@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:transparent;} #c{display:block;}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.7.4/umd/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/3MFLoader.js"></script>
+<script>
+const WIDTH = 1600, HEIGHT = 1200;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({
+	canvas, antialias: true, alpha: true, preserveDrawingBuffer: true,
+});
+renderer.setSize(WIDTH, HEIGHT);
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+// No scene.background - stays transparent, so the PNG can be
+// transparent too (via page.screenshot's omitBackground).
+
+const camera = new THREE.PerspectiveCamera(75, WIDTH / HEIGHT, 0.1, 5000);
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+scene.add(ambientLight);
+const pointLight1 = new THREE.PointLight(0xffffff, 1.2);
+pointLight1.position.set(300, 400, 300);
+scene.add(pointLight1);
+const pointLight2 = new THREE.PointLight(0xffffff, 0.8);
+pointLight2.position.set(-300, -100, -300);
+scene.add(pointLight2);
+const pointLight3 = new THREE.PointLight(0xffffff, 1.0);
+pointLight3.position.set(0, -300, 300);
+scene.add(pointLight3);
+
+// Same direction as products.html's own default camera
+// (CAMERA_DISTANCE, CAMERA_DISTANCE * 0.75, CAMERA_DISTANCE), in this
+// same Y-up viewer space.
+const DIRECTION = new THREE.Vector3(1, 0.75, 1).normalize();
+
+const params = new URLSearchParams(location.search);
+const file = params.get('file') || 'part.3mf';
+
+new THREE.ThreeMFLoader().load(file, (obj) => {
+	// OpenSCAD is Z-up; this viewer is Y-up.
+	obj.rotation.x = -Math.PI / 2;
+	obj.traverse((child) => {
+		if (child.isMesh) {
+			// 3MF's geometry is indexed - computeVertexNormals() on that
+			// smooths sharp edges, so un-index first (same fix as products.html).
+			child.geometry = child.geometry.toNonIndexed();
+			child.geometry.computeVertexNormals();
+			// Deliberately NOT overriding material - the embedded 3MF
+			// color is the whole point here.
+		}
+	});
+	scene.add(obj);
+
+	const bbox = new THREE.Box3().setFromObject(obj);
+	const center = bbox.getCenter(new THREE.Vector3());
+	const size = bbox.getSize(new THREE.Vector3());
+
+	// Fit the whole bounding sphere into the frame along the tighter of
+	// the camera's horizontal/vertical FOV, then back the camera off
+	// along DIRECTION until it just contains that sphere.
+	const radius = size.length() / 2;
+	const vFov = camera.fov * Math.PI / 180;
+	const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+	const fitFov = Math.min(vFov, hFov);
+	const distance = radius / Math.sin(fitFov / 2);
+
+	camera.position.copy(center).addScaledVector(DIRECTION, distance);
+	camera.lookAt(center);
+	camera.updateProjectionMatrix();
+
+	renderer.render(scene, camera);
+	window.__rendered = true;
+}, undefined, (err) => {
+	window.__error = String(err);
+});
+</script>
+</body>
+</html>

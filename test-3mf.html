@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>3MF test</title>
+<style>html,body{margin:0;height:100%;background:#1a1a1a}</style>
+</head>
+<body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fflate@0.7.4/umd/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/3MFLoader.js"></script>
+<script>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a1a);
+
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 5000);
+camera.position.set(200, 150, 200);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const orbitControls = new THREE.OrbitControls(camera, renderer.domElement);
+orbitControls.enableDamping = true;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+const light = new THREE.PointLight(0xffffff, 1.2);
+light.position.set(200, 300, 200);
+scene.add(light);
+
+new THREE.ThreeMFLoader().load('/products/colortest.3mf', (obj) => {
+    console.log('3MF loaded:', obj);
+    obj.rotation.x = -Math.PI / 2;
+    obj.traverse((child) => {
+        if (child.isMesh) {
+            console.log('mesh material (NOT overridden):', child.material);
+            if (Array.isArray(child.material)) {
+                child.material.forEach((m) => { m.side = THREE.DoubleSide; });
+            } else if (child.material) {
+                child.material.side = THREE.DoubleSide;
+            } else {
+                child.material = new THREE.MeshPhongMaterial({ color: 0x808080, side: THREE.DoubleSide });
+            }
+            child.geometry = child.geometry.toNonIndexed();
+            child.geometry.computeVertexNormals();
+        }
+    });
+    scene.add(obj);
+    const bbox = new THREE.Box3().setFromObject(obj);
+    const center = bbox.getCenter(new THREE.Vector3());
+    orbitControls.target.copy(center);
+    orbitControls.update();
+}, undefined, (err) => console.error('3MF load error:', err));
+
+function animate() {
+    requestAnimationFrame(animate);
+    orbitControls.update();
+    renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

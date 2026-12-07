@@ -1,0 +1,27 @@
+o MPP-X
+mtllib mpp-x.mtl
+# 160 x 60 x 14mm, 5mm clearance around a 150 x 50 x 9mm part
+v -80 14 -30
+v -80 14 30
+v 80 14 30
+v 80 14 -30
+v -80 0 -30
+v -80 0 30
+v 80 0 30
+v 80 0 -30
+
+vt 0 1
+vt 0 0
+vt 1 0
+vt 1 1
+
+usemtl top
+f 2/2 3/3 1/1
+f 4/4 1/1 3/3
+usemtl black
+f 7 6 5
+f 5 8 7
+f 1 4 8 5
+f 4 3 7 8
+f 3 2 6 7
+f 2 1 5 6

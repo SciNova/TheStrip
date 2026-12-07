@@ -55,7 +55,6 @@ export class Application extends CoreApplication {
 		const panelSwapGuest = document.getElementById('panelSwapGuest');
 		const debugToggle = document.getElementById('debugToggle');
 		const recordToggle = document.getElementById('recordToggle');
-		const hideToggle = document.getElementById('hideToggle');
 		const nav = document.getElementById('nav');
 
 		menuToggle.addEventListener('click', () => {
@@ -72,10 +71,6 @@ export class Application extends CoreApplication {
 
 		debugToggle.addEventListener('click', () => {
 			this.debugPanel.classList.toggle('open');
-		});
-
-		hideToggle.addEventListener('click', () => {
-			document.body.classList.toggle('hiddenUI');
 		});
 
 		recordToggle.addEventListener('click', () => {

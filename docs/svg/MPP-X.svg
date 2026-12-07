@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="50mm" viewBox="0 0 150 50">
+  <rect x="0" y="0" width="150" height="50" rx="3" ry="3" fill="#1a1a1a" />
+
+  <rect x="12" y="18" width="14" height="14" rx="3" ry="3" fill="#ffffff" data-label="L" data-code="DpadLeft" />
+  <rect x="48" y="18" width="14" height="14" rx="3" ry="3" fill="#ffffff" data-label="R" data-code="DpadRight" />
+  <rect x="30" y="4" width="14" height="14" rx="3" ry="3" fill="#ffffff" data-label="U" data-code="DpadUp" />
+  <rect x="30" y="32" width="14" height="14" rx="3" ry="3" fill="#ffffff" data-label="D" data-code="DpadDown" />
+
+  <circle cx="98" cy="14" r="8" fill="#e74c3c" data-label="F1" data-code="ButtonFire" />
+  <circle cx="124" cy="14" r="8" fill="#c0392b" data-label="F2" data-code="ButtonFire2" />
+
+  <rect x="76" y="28" width="14" height="14" rx="3" ry="3" fill="#e74c3c" data-label="BA" data-code="ButtonA" />
+  <rect x="94" y="28" width="14" height="14" rx="3" ry="3" fill="#2ecc71" data-label="BB" data-code="ButtonB" />
+  <rect x="112" y="28" width="14" height="14" rx="3" ry="3" fill="#3498db" data-label="BC" data-code="ButtonC" />
+  <rect x="130" y="28" width="14" height="14" rx="3" ry="3" fill="#f1c40f" data-label="BD" data-code="ButtonD" />
+</svg>

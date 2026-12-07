@@ -1,0 +1,27 @@
+o AP-ABCD
+mtllib ap-abcd.mtl
+# 410 x 110 x 85mm, 5mm clearance around a 400 x 100 x 80mm part
+v -205 85 -55
+v -205 85 55
+v 205 85 55
+v 205 85 -55
+v -205 0 -55
+v -205 0 55
+v 205 0 55
+v 205 0 -55
+
+vt 0 1
+vt 0 0
+vt 1 0
+vt 1 1
+
+usemtl top
+f 2/2 3/3 1/1
+f 4/4 1/1 3/3
+usemtl black
+f 7 6 5
+f 5 8 7
+f 1 4 8 5
+f 4 3 7 8
+f 3 2 6 7
+f 2 1 5 6

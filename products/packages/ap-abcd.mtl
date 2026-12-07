@@ -1,0 +1,10 @@
+newmtl top
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+map_Kd ap-abcd-top.jpg
+
+newmtl black
+Kd 0.0 0.0 0.0
+Ks 0.000 0.000 0.000
+map_Kd black.png

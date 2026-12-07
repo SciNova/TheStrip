@@ -1,19 +1,25 @@
 body {
-	font-family: sans-serif;
-	background-color: #666;
+	font-family: 'Ubuntu', sans-serif;
 	color: white;
 	display: flex;
 	flex-direction: column;
+	min-height: 100vh;
 }
 
 html, body {
 	margin: 0;
 	padding: 0;
 	width: 100%;
-	height: 100%;
+	overflow-x: hidden;
+	background: #15141f;
+}
+
+#app {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
 	overflow: hidden;
-	cxbackground: black;
-	background: #222222;
 }
 
 #strip {
@@ -33,7 +39,7 @@ html, body {
 	margin: 0 auto 1px;
 	}
 
-#pads {
+div#pads {
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
@@ -71,7 +77,7 @@ html, body {
 	height: 18px;
 	border-radius: 4px;
 	border: none;
-	background: #444;
+	background: #29273d;
 	color: white;
 	padding: 0;
 	margin: 0 1px;
@@ -91,113 +97,55 @@ html, body {
 	margin: 0 2px;
 }
 
-#menuToggle {
-	position: fixed;
-	top: 10px;
-	left: 10px;
+#topBar {
+	flex-shrink: 0;
 	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: #29273d;
+	padding: 6px 10px;
+}
+
+#logo {
+	display: flex;
+	align-items: center;
+}
+
+#logo img {
+	height: 20px;
+	width: auto;
+}
+
+#bottomBar {
+	flex-shrink: 0;
+	z-index: 10;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 4px;
+	background: #29273d;
+	padding: 6px 10px;
+}
+
+#menuToggle,
+#bottomBar button {
 	box-sizing: border-box;
 	width: 30px;
 	height: 30px;
 	border-radius: 6px;
 	border: none;
-	background: #444;
+	background: #29273d;
 	color: white;
 	font-size: 12px;
 	line-height: 30px;
 	padding: 2px;
 	appearance: none;
 	cursor: pointer;
-	transition: opacity 1s;
-	opacity: 1;
-}
-
-#res120, #res60, #res40, #res30, #panelSwapHome, #panelSwapGuest {
-	position: fixed;
-	top: 10px;
-	z-index: 10;
-	box-sizing: border-box;
-	width: 30px;
-	height: 30px;
-	border-radius: 6px;
-	border: none;
-	background: #444;
-	color: white;
-	font-size: 12px;
-	line-height: 30px;
-	padding: 2px;
-	appearance: none;
-	cursor: pointer;
-	transition: opacity 1s;
-	opacity: 1;
-}
-
-#res120 {
-	right: 130px;
-}
-
-#res60 {
-	right: 90px;
-}
-
-#res40 {
-	right: 50px;
-}
-
-#res30 {
-	right: 10px;
-}
-
-#panelSwapHome {
-	right: 50px;
-	top: 50px;
-}
-
-#panelSwapGuest {
-	right: 10px;
-	top: 50px;
-}
-
-#debugToggle {
-	position: fixed;
-	top: 90px;
-	right: 10px;
-	z-index: 10;
-	box-sizing: border-box;
-	width: 30px;
-	height: 30px;
-	border-radius: 6px;
-	border: none;
-	background: #444;
-	color: white;
-	font-size: 12px;
-	line-height: 30px;
-	padding: 2px;
-	appearance: none;
-	cursor: pointer;
-	transition: opacity 1s;
-	opacity: 1;
 }
 
 #recordToggle {
-	position: fixed;
-	bottom: 50px;
-	right: 10px;
-	z-index: 10;
-	box-sizing: border-box;
-	width: 30px;
-	height: 30px;
-	border-radius: 6px;
-	border: none;
-	background: #444;
 	color: #f44;
-	font-size: 12px;
-	line-height: 30px;
-	padding: 2px;
-	appearance: none;
-	cursor: pointer;
-	transition: opacity 1s;
-	opacity: 1;
 }
 
 #recordToggle.recording {
@@ -205,55 +153,16 @@ html, body {
 	background: #f44;
 }
 
-#hideToggle {
-	position: fixed;
-	bottom: 10px;
-	right: 10px;
-	z-index: 10;
-	box-sizing: border-box;
-	width: 30px;
-	height: 30px;
-	border-radius: 6px;
-	border: none;
-	background: #444;
-	color: white;
-	font-size: 12px;
-	line-height: 30px;
-	padding: 2px;
-	appearance: none;
-	cursor: pointer;
-	transition: opacity 1s;
-	opacity: 1;
-}
-
-body.hiddenUI #menuToggle,
-body.hiddenUI #res120,
-body.hiddenUI #res60,
-body.hiddenUI #res40,
-body.hiddenUI #res30,
-body.hiddenUI #panelSwapHome,
-body.hiddenUI #panelSwapGuest,
-body.hiddenUI #debugToggle,
-body.hiddenUI #recordToggle,
-body.hiddenUI #nav {
-	opacity: 0;
-	pointer-events: none;
-}
-
-body.hiddenUI #hideToggle {
-	opacity: 0.03;
-}
-
 nav {
 	position: fixed;
-	top: 55px;
+	top: 52px;
 	left: 10px;
 	z-index: 9;
 	display: none;
 	flex-direction: column;
 	overflow-y: auto;
 	max-height: 80vh;
-	background: rgba(0, 0, 0, 0.6);
+	background: rgba(41, 39, 61, 0.6);
 	padding: 10px;
 	border-radius: 6px;
 	transition: opacity 1s;
@@ -275,7 +184,7 @@ nav a {
 #debug {
 	display: none;
 	position: fixed;
-	top: 130px;
+	top: 52px;
 	right: 10px;
 	z-index: 10;
 	width: 140px;
@@ -307,4 +216,88 @@ nav a {
 	overflow-y: auto;
 	white-space: pre-wrap;
 	word-break: break-all;
+}
+
+#docPage {
+	width: 100%;
+	max-width: 800px;
+	min-width: 0;
+	margin: 0 auto;
+	padding: 1.5em;
+	line-height: 1.6;
+	box-sizing: border-box;
+}
+
+#docPage a {
+	color: #8b8beb;
+}
+
+#docPage pre {
+	background: #29273d;
+	padding: 1em;
+	max-width: 100%;
+	overflow-x: auto;
+	border-radius: 6px;
+}
+
+#docPage p {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+#docPage table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+}
+
+#docPage th,
+#docPage td {
+	border: 1px solid #29273d;
+	padding: 0.4em 0.8em;
+	text-align: left;
+}
+
+#docPage th {
+	background: #29273d;
+}
+
+#docPage td img {
+	display: block;
+	max-width: 60px;
+	max-height: 60px;
+	height: auto;
+}
+
+#docPage code {
+	background: #29273d;
+	padding: 0.1em 0.3em;
+	border-radius: 3px;
+}
+
+#docPage textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font-family: monospace;
+	font-size: 1em;
+	background: #1f1d2e;
+	color: white;
+	border: 1px solid #29273d;
+	border-radius: 6px;
+	padding: 0.5em;
+}
+
+#docPage button {
+	background: #29273d;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	padding: 0.5em 1em;
+	font-family: 'Ubuntu', sans-serif;
+	cursor: pointer;
+}
+
+#docPage ul {
+	line-height: 2;
 }

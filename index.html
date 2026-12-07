@@ -1,17 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-<button id="menuToggle">☰</button>
-<button id="res120" onclick="init(120)">120</button>
-<button id="res60" onclick="init(60)">60</button>
-<button id="res40" onclick="init(40)">40</button>
-<button id="res30" onclick="init(30)">30</button>
-<button id="panelSwapHome">+</button>
-<button id="panelSwapGuest">-</button>
-<button id="debugToggle">LOG</button>
-<button id="recordToggle">●</button>
-<button id="hideToggle">👁</button>
 <nav id="nav">
+	<a href="/docs/">Documentation</a>
+	<a href="/products">Products</a>
+
 	<h3>Apps</h3>
 	<a onclick="loadGame(GameId.COLOR_LIGHT)">ColorLight</a>
 	<a onclick="loadGame(GameId.DEMO_SCENE)">DemoScene</a>
@@ -69,6 +62,7 @@
 	<a onclick="loadGame(GameId.DRAFT_SPACE_INVADERS_2D)">SpaceInvaders2D</a>
 </nav>
 
+<div id="app">
 <div id="strip"></div>
 <div id="pads">
 	<div class="padColumn">
@@ -101,6 +95,17 @@
 		</div>
 		<div id="pad2"></div>
 	</div>
+</div>
+<div id="bottomBar">
+	<button id="res120" onclick="init(120)">120</button>
+	<button id="res60" onclick="init(60)">60</button>
+	<button id="res40" onclick="init(40)">40</button>
+	<button id="res30" onclick="init(30)">30</button>
+	<button id="panelSwapHome">+</button>
+	<button id="panelSwapGuest">-</button>
+	<button id="debugToggle">LOG</button>
+	<button id="recordToggle">●</button>
+</div>
 </div>
 <div id="debug">
 	<div id="debugInfo"></div>

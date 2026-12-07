@@ -1,0 +1,7 @@
+newmtl body
+Ka 0.502 0.502 0.502
+Kd 0.502 0.502 0.502
+Ks 0.000 0.000 0.000
+map_Kd mp-b-body.png
+
+newmtl default

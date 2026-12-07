@@ -1,0 +1,31 @@
+newmtl default
+
+newmtl white
+Kd 1.0 1.0 1.0
+Ks 0.000 0.000 0.000
+map_Kd mpp-x-white.png
+
+newmtl red
+Kd 0.902 0.451 0.451
+Ks 0.000 0.000 0.000
+map_Kd mpp-x-red.png
+
+newmtl green
+Kd 0.204 0.859 0.204
+Ks 0.000 0.000 0.000
+map_Kd mpp-x-green.png
+
+newmtl blue
+Kd 0.545 0.545 0.922
+Ks 0.000 0.000 0.000
+map_Kd mpp-x-blue.png
+
+newmtl yellow
+Kd 0.647 0.651 0.114
+Ks 0.000 0.000 0.000
+map_Kd mpp-x-yellow.png
+
+newmtl firegray
+Kd 0.275 0.275 0.275
+Ks 0.000 0.000 0.000
+map_Kd mpp-x-firegray.png
