@@ -54,8 +54,17 @@
 	<a href="#P-MPP-X-bottom" data-sku="P-MPP-X-bottom">P-MPP-X-bottom</a>
 	<a href="#P-MPP-EE-top" data-sku="P-MPP-EE-top">P-MPP-EE-top</a>
 	<a href="#P-MP-B-button" data-sku="P-MP-B-button">P-MP-B-button</a>
-	<a href="#P-MPP-square-button" data-sku="P-MPP-square-button">P-MPP-square-button</a>
-	<a href="#P-MPP-round-button" data-sku="P-MPP-round-button">P-MPP-round-button</a>
+	<a href="#P-MPP-square-button-white" data-sku="P-MPP-square-button-white">P-MPP-square-button-white</a>
+	<a href="#P-MPP-square-button-red" data-sku="P-MPP-square-button-red">P-MPP-square-button-red</a>
+	<a href="#P-MPP-square-button-green" data-sku="P-MPP-square-button-green">P-MPP-square-button-green</a>
+	<a href="#P-MPP-square-button-blue" data-sku="P-MPP-square-button-blue">P-MPP-square-button-blue</a>
+	<a href="#P-MPP-square-button-yellow" data-sku="P-MPP-square-button-yellow">P-MPP-square-button-yellow</a>
+	<a href="#P-MPP-round-button-black" data-sku="P-MPP-round-button-black">P-MPP-round-button-black</a>
+	<a href="#P-AP-button" data-sku="P-AP-button">P-AP-button</a>
+	<a href="#P-AP-button-red" data-sku="P-AP-button-red">P-AP-button-red</a>
+	<a href="#P-AP-button-green" data-sku="P-AP-button-green">P-AP-button-green</a>
+	<a href="#P-AP-button-blue" data-sku="P-AP-button-blue">P-AP-button-blue</a>
+	<a href="#P-AP-button-yellow" data-sku="P-AP-button-yellow">P-AP-button-yellow</a>
 	<a href="#P-MPP-encoder" data-sku="P-MPP-encoder">P-MPP-encoder</a>
 
 	<h3>Packages</h3>
@@ -104,7 +113,10 @@
 		'P-AP-F-TOP', 'P-AP-F-BOTTOM',
 		'P-AP-ABC-TOP', 'P-AP-ABC-BOTTOM', 'P-AP-ABCD-TOP', 'P-AP-ABCD-BOTTOM',
 		'P-MPP-X-TOP', 'P-MPP-X-BOTTOM', 'P-MPP-EE-TOP',
-		'P-MP-B-BUTTON', 'P-MPP-SQUARE-BUTTON', 'P-MPP-ROUND-BUTTON', 'P-MPP-ENCODER',
+		'P-MP-B-BUTTON', 'P-MPP-ENCODER',
+		'P-MPP-SQUARE-BUTTON-WHITE', 'P-MPP-SQUARE-BUTTON-RED', 'P-MPP-SQUARE-BUTTON-GREEN',
+		'P-MPP-SQUARE-BUTTON-BLUE', 'P-MPP-SQUARE-BUTTON-YELLOW', 'P-MPP-ROUND-BUTTON-BLACK',
+		'P-AP-BUTTON', 'P-AP-BUTTON-RED', 'P-AP-BUTTON-GREEN', 'P-AP-BUTTON-BLUE', 'P-AP-BUTTON-YELLOW',
 	]);
 
 	// S2 (300x300x60mm) is the mid-size reference: 300 * 2.2 fills most of the
@@ -279,11 +291,11 @@
 		new THREE.OBJLoader().load(objUrl, placeBox);
 	}
 
-	// OpenSCAD's 3MF export carries no color/material of its own (it's
-	// geometry only) - every mesh comes back with 3MFLoader's own default,
-	// so force the same plain plastic gray ensureSpecular gives an
-	// untextured OBJ, rather than leaving it however 3MFLoader's default
-	// material happens to look.
+	// generate_3mf.py's own export carries each part's real color() (the
+	// embedded <basematerials> 3MFLoader reads into child.material.color)
+	// - keep that, just rebuilt as a shiny MeshPhongMaterial for the same
+	// plastic look ensureSpecular gives an untextured OBJ, instead of
+	// leaving it however 3MFLoader's own default material happens to look.
 	function loadThreeMF(url) {
 		new THREE.ThreeMFLoader().load(url, (obj) => {
 			// OpenSCAD is Z-up; this viewer (like every .obj here, via
@@ -292,8 +304,10 @@
 			obj.rotation.x = -Math.PI / 2;
 			obj.traverse((child) => {
 				if (child.isMesh) {
+					const color = child.material && child.material.color
+						? child.material.color : new THREE.Color(0x808080);
 					child.material = new THREE.MeshPhongMaterial({
-						color: 0x808080, specular: 0x555555, shininess: 80, side: THREE.DoubleSide,
+						color, specular: 0x555555, shininess: 80, side: THREE.DoubleSide,
 					});
 					// 3MF's geometry is indexed (shared vertices between
 					// adjacent faces) - computeVertexNormals() on that

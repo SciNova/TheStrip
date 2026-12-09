@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""px2svg.py – convert all .px files in the current directory into a single snapshots.md
+"""px2svg.py – convert .px files into SVG
 
 Each .px file is a raw RGB dump (resolution * 3 bytes).  The script creates an
-SVG showing the strip as a row of coloured circles on a transparent background
-and wraps it in a Markdown heading for direct embedding in documentation.
+SVG showing the strip as a row of coloured circles on a transparent background.
+
+With no arguments, converts every .px file in the current directory into a
+single snapshots.md, each wrapped in its own Markdown heading for direct
+embedding in documentation.
+
+With a .px file given as an argument, writes just that file's SVG next to it
+(same basename, .svg extension) - e.g. `px2svg.py apps/Race/Icon/icon.px`
+writes apps/Race/Icon/icon.svg.
 """
 
 import glob
@@ -33,6 +40,17 @@ def px_to_svg(data: bytes) -> str:
     return "\n".join(lines)
 
 def main():
+    if len(sys.argv) > 1:
+        filepath = sys.argv[1]
+        with open(filepath, "rb") as f:
+            data = f.read()
+        svg = px_to_svg(data)
+        outpath = os.path.splitext(filepath)[0] + ".svg"
+        with open(outpath, "w", encoding="utf-8") as f:
+            f.write(svg + "\n")
+        print(f"Converted {filepath} to {outpath}", file=sys.stderr)
+        return
+
     px_files = sorted(glob.glob("*.px"))
     if not px_files:
         print("No .px files found in current directory.", file=sys.stderr)

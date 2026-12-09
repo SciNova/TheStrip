@@ -36,18 +36,22 @@ connector_hole_radius = 0.5;
 connector_y = 6;
 connector_span = (connector_pin_count - 1) * connector_pitch;
 
-difference() {
-    translate([thickness, thickness, height - thickness])
-        rounded_box(WIDTH - 2 * thickness, DEPTH - 2 * thickness, thickness, CORNER_RADIUS - thickness);
+// standing on the floor: this lid is authored at its assembled height
+// (dropped into the wall's own top opening), so lowered here by that
+// same offset to rest flat on z=0 as a standalone part.
+translate([0, 0, -(height - thickness)])
+    difference() {
+        translate([thickness, thickness, height - thickness])
+            rounded_box(WIDTH - 2 * thickness, DEPTH - 2 * thickness, thickness, CORNER_RADIUS - thickness);
 
-    for (c = screw_corners) {
-        translate([c[0], c[1], height - thickness - 1])
-            cylinder(r=clearance_radius, h=thickness + 2, $fn=32);
-        translate([c[0], c[1], height - counterbore_depth])
-            cylinder(r=counterbore_radius, h=counterbore_depth + 1, $fn=32);
+        for (c = screw_corners) {
+            translate([c[0], c[1], height - thickness - 1])
+                cylinder(r=clearance_radius, h=thickness + 2, $fn=32);
+            translate([c[0], c[1], height - counterbore_depth])
+                cylinder(r=counterbore_radius, h=counterbore_depth + 1, $fn=32);
+        }
+
+        for (i = [0 : connector_pin_count - 1])
+            translate([WIDTH / 2 - connector_span / 2 + i * connector_pitch, connector_y, height - thickness - 1])
+                cylinder(r=connector_hole_radius, h=thickness + 2, $fn=16);
     }
-
-    for (i = [0 : connector_pin_count - 1])
-        translate([WIDTH / 2 - connector_span / 2 + i * connector_pitch, connector_y, height - thickness - 1])
-            cylinder(r=connector_hole_radius, h=thickness + 2, $fn=16);
-}

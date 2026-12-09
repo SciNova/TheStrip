@@ -25,9 +25,16 @@ box_length = outer_protrusion + wall_thickness + inner_overlap;
 plate_width = hole_width + 2 * plate_margin;
 plate_height = hole_height + 2 * plate_margin;
 
-union() {
-    translate([-box_width / 2, -outer_protrusion, -box_height / 2])
-        cube([box_width, box_length, box_height]);
-    translate([-plate_width / 2, wall_thickness + inner_overlap, -plate_height / 2])
-        cube([plate_width, plate_thickness, plate_height]);
-}
+// standing on the floor: rotated so the insertion axis (originally Y)
+// becomes vertical, back plate down, pressable cap up; lifted so the
+// plate's own bottom face (now the lowest point) sits at z=0.
+lift = wall_thickness + inner_overlap + plate_thickness;
+
+translate([0, 0, lift])
+    rotate([-90, 0, 0])
+    union() {
+        translate([-box_width / 2, -outer_protrusion, -box_height / 2])
+            cube([box_width, box_length, box_height]);
+        translate([-plate_width / 2, wall_thickness + inner_overlap, -plate_height / 2])
+            cube([plate_width, plate_thickness, plate_height]);
+    }

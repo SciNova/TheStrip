@@ -8,6 +8,10 @@ import { Shape } from '../../core/graphics/Shape.js';
 import { Alignment } from '../../core/graphics/Alignment.js';
 import { EdgeMode } from '../../core/graphics/EdgeMode.js';
 
+const COLORS = 3;
+const COLOR_LIST = [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW].slice(0, COLORS);
+const COMMAND_LIST = [Command.A, Command.B, Command.C, Command.D].slice(0, COLORS);
+
 class Dot extends Shape {
 	static EXPLOSION_DIAMETER = 21;
 	static EXPLOSION_DURATION = 0.5;
@@ -129,14 +133,7 @@ class Snake {
 		for (let n = 0; n < numDots; n++) {
 			let color = null;
 			while (color === null || color === prevColor) {
-				const r = Math.floor(this.game.system.random() * 3);
-				if (r === 0) {
-					color = Color.RED;
-				} else if (r === 1) {
-					color = Color.GREEN;
-				} else {
-					color = Color.BLUE;
-				}
+				color = COLOR_LIST[Math.floor(this.game.system.random() * COLORS)];
 			}
 			const gap = this.game.system.random() < (gapFloat - lowGap) ? highGap : lowGap;
 			this.dots.push(new Dot(this.game, color, gap));
@@ -302,15 +299,11 @@ export class Stack extends Game {
 	}
 
 	handleInput(pad, command) {
-		if (command === Command.A) {
-			this.bullets.push(new Bullet(this, Color.RED));
-			this.audio.play(SystemSound.SHOOT);
-		} else if (command === Command.B) {
-			this.bullets.push(new Bullet(this, Color.GREEN));
-			this.audio.play(SystemSound.SHOOT);
-		} else if (command === Command.C) {
-			this.bullets.push(new Bullet(this, Color.BLUE));
-			this.audio.play(SystemSound.SHOOT);
+		const index = COMMAND_LIST.indexOf(command);
+		if (index === -1) {
+			return;
 		}
+		this.bullets.push(new Bullet(this, COLOR_LIST[index]));
+		this.audio.play(SystemSound.SHOOT);
 	}
 }

@@ -20,6 +20,12 @@ const TONE_CHANNEL = Audio.CHANNELS - 1;
 const FAIL_NOTE = Note.C2;
 const FAIL_DURATION = 0.4;
 
+const COLORS = 4;
+const COLOR_LIST = [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW].slice(0, COLORS);
+const DARK_COLOR_LIST = [Color.DARK_RED, Color.DARK_GREEN, Color.DARK_BLUE, Color.DARK_YELLOW].slice(0, COLORS);
+const PRESS_LIST = [Command.A_PRESS, Command.B_PRESS, Command.C_PRESS, Command.D_PRESS].slice(0, COLORS);
+const RELEASE_LIST = [Command.A_RELEASE, Command.B_RELEASE, Command.C_RELEASE, Command.D_RELEASE].slice(0, COLORS);
+
 const SimonStage = Object.freeze({
 	PROGRESS: 'PROGRESS',
 	PLAYBACK: 'PLAYBACK',
@@ -38,11 +44,7 @@ const Scales = [
 ];
 
 function noteIndexForColor(color) {
-	if (color === Color.RED) return 0;
-	if (color === Color.GREEN) return 1;
-	if (color === Color.BLUE) return 2;
-	if (color === Color.YELLOW) return 3;
-	return -1;
+	return COLOR_LIST.indexOf(color);
 }
 
 const BRONZE = 0xA85C32;
@@ -75,10 +77,6 @@ export class Simon extends Game {
 		this.inputStartTime = 0.0;
 		this.inputColor = 0;
 		this.noteSetIndex = 0;
-		this.aHeld = false;
-		this.bHeld = false;
-		this.cHeld = false;
-		this.dHeld = false;
 		this._startLevel();
 	}
 
@@ -103,16 +101,7 @@ export class Simon extends Game {
 		for (let i = 0; i < TOTAL_LEVELS; i++) {
 			let color;
 			do {
-				const r = Math.floor(this.system.random() * 4);
-				if (r === 0) {
-					color = Color.RED;
-				} else if (r === 1) {
-					color = Color.GREEN;
-				} else if (r === 2) {
-					color = Color.BLUE;
-				} else {
-					color = Color.YELLOW;
-				}
+				color = COLOR_LIST[Math.floor(this.system.random() * COLORS)];
 			} while (color === runColor && runLength >= MAX_REPEAT);
 			if (color === runColor) {
 				runLength += 1;
@@ -125,31 +114,22 @@ export class Simon extends Game {
 	}
 
 	_display(color) {
-		const section = Math.floor(this.resolution / 4);
-		for (let i = 0; i < section; i++) {
-			this.pixels[i] = Color.DARK_RED;
-			this.pixels[i + section] = Color.DARK_GREEN;
-			this.pixels[i + 2 * section] = Color.DARK_BLUE;
-			this.pixels[i + 3 * section] = Color.DARK_YELLOW;
+		const section = Math.floor(this.resolution / COLORS);
+		for (let idx = 0; idx < COLORS; idx++) {
+			for (let i = idx * section; i < (idx + 1) * section; i++) {
+				this.pixels[i] = DARK_COLOR_LIST[idx];
+			}
 		}
 
 		if (color === 0) {
 			return;
 		}
 
-		let start;
-		if (color === Color.RED) {
-			start = 0;
-		} else if (color === Color.GREEN) {
-			start = section;
-		} else if (color === Color.BLUE) {
-			start = 2 * section;
-		} else if (color === Color.YELLOW) {
-			start = 3 * section;
-		} else {
+		const idx = COLOR_LIST.indexOf(color);
+		if (idx === -1) {
 			return;
 		}
-
+		const start = idx * section;
 		for (let i = start; i < start + section; i++) {
 			this.pixels[i] = color;
 		}
@@ -219,23 +199,12 @@ export class Simon extends Game {
 	}
 
 	handleInput(pad, command) {
-		switch (command) {
-			case Command.A_PRESS: this.aHeld = true; break;
-			case Command.A_RELEASE: this.aHeld = false; break;
-			case Command.B_PRESS: this.bHeld = true; break;
-			case Command.B_RELEASE: this.bHeld = false; break;
-			case Command.C_PRESS: this.cHeld = true; break;
-			case Command.C_RELEASE: this.cHeld = false; break;
-			case Command.D_PRESS: this.dHeld = true; break;
-			case Command.D_RELEASE: this.dHeld = false; break;
+		if (command === Command.PREV_SHORT_PRESS) {
+			this.noteSetIndex = (this.noteSetIndex + Scales.length - 1) % Scales.length;
+			return;
 		}
-
-		if (this.stage === SimonStage.PROGRESS) {
-			if ((command === Command.A_PRESS || command === Command.B_PRESS) && this.aHeld && this.bHeld) {
-				this.noteSetIndex = (this.noteSetIndex + Scales.length - 1) % Scales.length;
-			} else if ((command === Command.C_PRESS || command === Command.D_PRESS) && this.cHeld && this.dHeld) {
-				this.noteSetIndex = (this.noteSetIndex + 1) % Scales.length;
-			}
+		if (command === Command.NEXT_SHORT_PRESS) {
+			this.noteSetIndex = (this.noteSetIndex + 1) % Scales.length;
 			return;
 		}
 
@@ -243,18 +212,19 @@ export class Simon extends Game {
 			return;
 		}
 
+		const pressIdx = PRESS_LIST.indexOf(command);
 		let color;
 		let pressed;
-		switch (command) {
-			case Command.A_PRESS: color = Color.RED; pressed = true; break;
-			case Command.A_RELEASE: color = Color.RED; pressed = false; break;
-			case Command.B_PRESS: color = Color.GREEN; pressed = true; break;
-			case Command.B_RELEASE: color = Color.GREEN; pressed = false; break;
-			case Command.C_PRESS: color = Color.BLUE; pressed = true; break;
-			case Command.C_RELEASE: color = Color.BLUE; pressed = false; break;
-			case Command.D_PRESS: color = Color.YELLOW; pressed = true; break;
-			case Command.D_RELEASE: color = Color.YELLOW; pressed = false; break;
-			default: return;
+		if (pressIdx !== -1) {
+			color = COLOR_LIST[pressIdx];
+			pressed = true;
+		} else {
+			const releaseIdx = RELEASE_LIST.indexOf(command);
+			if (releaseIdx === -1) {
+				return;
+			}
+			color = COLOR_LIST[releaseIdx];
+			pressed = false;
 		}
 
 		if (pressed) {

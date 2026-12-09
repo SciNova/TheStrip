@@ -23,7 +23,7 @@ def run(cmd):
 
 
 def main():
-	parts = sys.argv[1:] or PART_FILES
+	parts = sys.argv[1:] or list(PART_FILES)
 
 	run(["rsync", "-a", "--delete", "--exclude", "node_modules",
 	     f"{HERE}/", f"{HOST}:{REMOTE_DIR}/"])

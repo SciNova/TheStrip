@@ -56,6 +56,50 @@ app.jinja_loader = ChoiceLoader([app.jinja_loader, DictLoader({
 	'DOCS_EDIT': DOCS_EDIT,
 })])
 
+FILES_MAIN = """{% extends "base.html" %}
+{% block content %}
+<div id="docPage">
+{% if folders or files %}
+<ul>
+	{% for f in folders %}
+	<li><a href="/files/{{ path }}{{ f }}/">{{ f }}/</a></li>
+	{% endfor %}
+	{% for f in files %}
+	<li><a href="/files/{{ path }}{{ f }}">{{ f }}</a></li>
+	{% endfor %}
+</ul>
+{% else %}
+<p>(empty)</p>
+{% endif %}
+</div>
+{% endblock %}"""
+
+FILES_VIEW = """{% extends "base.html" %}
+{% block content %}
+<div id="docPage">
+<pre>{{ text }}</pre>
+<hr>
+<a href="/files/{{ path }}/edit">Edit</a>
+</div>
+{% endblock %}"""
+
+FILES_EDIT = """{% extends "base.html" %}
+{% block content %}
+<div id="docPage">
+<form action="/files/{{ path }}/save" method="post">
+	<textarea name="content" rows="30">{{ text }}</textarea>
+	<br>
+	<button type="submit">Save</button>
+</form>
+</div>
+{% endblock %}"""
+
+app.jinja_loader.loaders[1].mapping.update({
+	'FILES_MAIN': FILES_MAIN,
+	'FILES_VIEW': FILES_VIEW,
+	'FILES_EDIT': FILES_EDIT,
+})
+
 def _docs_path(root, rel):
 	full = os.path.normpath(os.path.join(root, rel))
 	if full != root and not full.startswith(root + os.sep):
@@ -193,11 +237,57 @@ def _register_docs_section(section):
 for _section in DOCS_SECTIONS:
 	_register_docs_section(_section)
 
+FILES_ROOT = os.path.abspath('.')
+
+@app.route('/files/<path:path>/edit')
+def files_edit(path):
+	full = _docs_path(FILES_ROOT, path)
+	if not os.path.isfile(full):
+		abort(404)
+	with open(full, 'r', encoding='utf-8') as f:
+		text = f.read()
+	return render_template('FILES_EDIT', path=path, text=text)
+
+@app.route('/files/<path:path>/save', methods=['POST'])
+def files_save(path):
+	full = _docs_path(FILES_ROOT, path)
+	if not os.path.isfile(full):
+		abort(404)
+	text = request.form.get('content', '').replace('\r\n', '\n')
+	with open(full, 'w', encoding='utf-8') as f:
+		f.write(text)
+	return redirect('/files/' + path)
+
+@app.route('/files/', defaults={'path': ''})
+@app.route('/files/<path:path>', strict_slashes=False)
+def files_main(path):
+	full = _docs_path(FILES_ROOT, path if path else '.')
+	if path == '' or path.endswith('/') or os.path.isdir(full):
+		dir_path = full
+		folders = []
+		files = []
+		for name in sorted(os.listdir(dir_path)):
+			if name.startswith('.'):
+				continue
+			if os.path.isdir(os.path.join(dir_path, name)):
+				folders.append(name)
+			else:
+				files.append(name)
+		return render_template('FILES_MAIN', path=path, folders=folders, files=files)
+	if os.path.isfile(full):
+		try:
+			with open(full, 'r', encoding='utf-8') as f:
+				text = f.read()
+		except UnicodeDecodeError:
+			return send_file(full)
+		return render_template('FILES_VIEW', path=path, text=text)
+	abort(404)
+
 @app.route('/record', methods=['POST'])
 def record():
 	body = request.get_json()
 	game = body['game']
-	filename = f"{game}-{datetime.now().strftime('%Y%m%d%H%M%S')}.json"
+	filename = f"{game}-{datetime.now().strftime('%Y%m%d%H%M%S')}.rec"
 	path = os.path.join('recordings', filename)
 	entries = ',\n'.join(f'  {json.dumps(entry)}' for entry in body['recording'])
 	text = (

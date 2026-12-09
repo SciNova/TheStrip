@@ -3,4 +3,5 @@
 // mpp-ee.scad/c1.scad (the fused product-level meshes) - not a new
 // guess, the real design (grip texture, D-shaft bore to mount on the
 // encoder's own shaft) comes later.
-cylinder(r=20, h=8, center=true, $fn=64);
+// standing on the floor (default cylinder placement: base at z=0).
+cylinder(r=20, h=8, $fn=64);

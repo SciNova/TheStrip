@@ -11,6 +11,9 @@ from graphics import Shape
 from graphics import Alignment
 from graphics import EdgeMode
 
+ALL_COLORS = [Colors.RED, Colors.GREEN, Colors.BLUE, Colors.YELLOW]
+ALL_COMMANDS = [Command.A, Command.B, Command.C, Command.D]
+
 
 class Dot(Shape):
 	EXPLOSION_DIAMETER = 21
@@ -83,6 +86,7 @@ class Bullet(Shape):
 class Snake:
 	def __init__(self, game):
 		self.game = game
+		self.colors = game.colors
 		self.START_DOTS = max(1, game.resolution // 20)
 		self.END_DOTS = max(1, game.resolution // 4)
 		self.START_GAP = max(1, game.resolution // 40)
@@ -102,13 +106,7 @@ class Snake:
 		for _ in range(num_dots):
 			color = None
 			while color is None or color == prev_color:
-				r = random.randint(0, 2)
-				if r == 0:
-					color = Colors.RED
-				elif r == 1:
-					color = Colors.GREEN
-				else:
-					color = Colors.BLUE
+				color = self.colors[random.randint(0, len(self.colors) - 1)]
 			gap = high_gap if random.random() < (gap_float - low_gap) else low_gap
 			self.dots.append(Dot(self.game, color, gap))
 			prev_color = color
@@ -129,9 +127,12 @@ class Stack(Game):
 	START_SPEED = 8.0
 	END_SPEED = 12.0
 	BULLET_SPEED = 60.0
+	COLORS = 3
 
 	def __init__(self, system):
 		super().__init__("Stack", system)
+		self.colors = ALL_COLORS[:self.COLORS]
+		self.commands = ALL_COMMANDS[:self.COLORS]
 		self.snake = Snake(self)
 		self.bullets = []
 		self.snake_position_remainder = 0.0
@@ -226,12 +227,8 @@ class Stack(Game):
 		self.render()
 
 	def handle_input(self, pad_id, event):
-		if event.command == Command.A:
-			self.bullets.append(Bullet(self, Colors.RED))
-			self.audio.play(Sound.SHOOT)
-		elif event.command == Command.B:
-			self.bullets.append(Bullet(self, Colors.GREEN))
-			self.audio.play(Sound.SHOOT)
-		elif event.command == Command.C:
-			self.bullets.append(Bullet(self, Colors.BLUE))
-			self.audio.play(Sound.SHOOT)
+		if event.command not in self.commands:
+			return
+		color = self.colors[self.commands.index(event.command)]
+		self.bullets.append(Bullet(self, color))
+		self.audio.play(Sound.SHOOT)

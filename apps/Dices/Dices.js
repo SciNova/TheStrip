@@ -39,6 +39,23 @@ class Dice extends Square {
 	}
 }
 
+// Largest n (up to cap) whose n faces plus (n-1) inter-die gaps of at
+// least minGap each still fit the strip - edge margins get whatever's
+// left over and have no minimum, since there's no neighboring die at
+// the strip's own ends to confuse a thin gap with a face's dot.
+function computeMaxDice(resolution, faceSize, minGap, cap) {
+	let max = 0;
+	for (let n = 1; n <= cap; n++) {
+		const required = n * faceSize + (n - 1) * minGap;
+		if (resolution >= required) {
+			max = n;
+		} else {
+			break;
+		}
+	}
+	return max;
+}
+
 export class Dices extends Game {
 	static MIN_SPEED = 4.0;
 	static MAX_SPEED = 10.0;
@@ -46,6 +63,8 @@ export class Dices extends Game {
 	static MAX_DURATION = 2.0;
 	static DECELERATION = 6.0;
 	static DICE_FACE_SIZE = 15;
+	static MIN_GAP = 2;
+	static MAX_DICE = 5;
 
 	constructor(system) {
 		super('Dices', system);
@@ -55,15 +74,25 @@ export class Dices extends Game {
 
 	init() {
 		super.init();
-		this.dice1 = new Dice(this);
-		this.dice2 = new Dice(this);
+		this.maxCount = computeMaxDice(this.resolution, Dices.DICE_FACE_SIZE, Dices.MIN_GAP, Dices.MAX_DICE);
+		this.count = this.maxCount > 0 ? 1 : 0;
+
+		this.dice = [];
+		this.speed = [];
+		this.remaining = [];
+		this.lastFace = [];
+		for (let i = 0; i < Dices.MAX_DICE; i++) {
+			const die = new Dice(this);
+			this.dice.push(die);
+			this.speed.push(0.0);
+			this.remaining.push(0.0);
+			this.lastFace.push(Math.floor(die.rotation * 6));
+		}
 		this.stage = Stage.IDLE;
-		this.speed1 = 0.0;
-		this.speed2 = 0.0;
-		this.remaining1 = 0.0;
-		this.remaining2 = 0.0;
-		this.lastFace1 = Math.floor(this.dice1.rotation * 6);
-		this.lastFace2 = Math.floor(this.dice2.rotation * 6);
+	}
+
+	_stopped(i) {
+		return this.speed[i] === 0 && this.remaining[i] <= 0;
 	}
 
 	loop() {
@@ -71,45 +100,31 @@ export class Dices extends Game {
 		const dt = this.system.clock.delta;
 
 		if (this.stage === Stage.ROLLING) {
-			if (this.remaining1 > 0) {
-				this.dice1.rotation = (this.dice1.rotation + this.speed1 * dt) % 1.0;
-				this.remaining1 -= dt;
-			} else if (this.speed1 > 0) {
-				this.speed1 = Math.max(this.speed1 - Dices.DECELERATION * dt, 0);
-				if (this.speed1 === 0) {
-					this.dice1.rotation = Math.round(this.dice1.rotation * 6) / 6.0;
-					this.audio.play(SystemSound.CHECKPOINT);
-				} else {
-					this.dice1.rotation = (this.dice1.rotation + this.speed1 * dt) % 1.0;
+			let allStopped = true;
+			for (let i = 0; i < this.count; i++) {
+				if (this.remaining[i] > 0) {
+					this.dice[i].rotation = (this.dice[i].rotation + this.speed[i] * dt) % 1.0;
+					this.remaining[i] -= dt;
+					allStopped = false;
+				} else if (this.speed[i] > 0) {
+					this.speed[i] = Math.max(this.speed[i] - Dices.DECELERATION * dt, 0);
+					if (this.speed[i] === 0) {
+						this.dice[i].rotation = Math.round(this.dice[i].rotation * 6) / 6.0;
+						this.audio.play(SystemSound.CHECKPOINT);
+					} else {
+						this.dice[i].rotation = (this.dice[i].rotation + this.speed[i] * dt) % 1.0;
+						allStopped = false;
+					}
+				}
+
+				const face = Math.floor(this.dice[i].rotation * 6) % 6;
+				if (face !== this.lastFace[i]) {
+					this.lastFace[i] = face;
+					this.audio.play(SystemSound.TICK);
 				}
 			}
 
-			const face1 = Math.floor(this.dice1.rotation * 6) % 6;
-			if (face1 !== this.lastFace1) {
-				this.lastFace1 = face1;
-				this.audio.play(SystemSound.TICK);
-			}
-
-			if (this.remaining2 > 0) {
-				this.dice2.rotation = (this.dice2.rotation + this.speed2 * dt) % 1.0;
-				this.remaining2 -= dt;
-			} else if (this.speed2 > 0) {
-				this.speed2 = Math.max(this.speed2 - Dices.DECELERATION * dt, 0);
-				if (this.speed2 === 0) {
-					this.dice2.rotation = Math.round(this.dice2.rotation * 6) / 6.0;
-					this.audio.play(SystemSound.CHECKPOINT);
-				} else {
-					this.dice2.rotation = (this.dice2.rotation + this.speed2 * dt) % 1.0;
-				}
-			}
-
-			const face2 = Math.floor(this.dice2.rotation * 6) % 6;
-			if (face2 !== this.lastFace2) {
-				this.lastFace2 = face2;
-				this.audio.play(SystemSound.TICK);
-			}
-
-			if (this.speed1 === 0 && this.remaining1 <= 0 && this.speed2 === 0 && this.remaining2 <= 0) {
+			if (allStopped) {
 				this.stage = Stage.IDLE;
 			}
 		}
@@ -118,32 +133,65 @@ export class Dices extends Game {
 			this.pixels[i] = Color.DARK_GREEN;
 		}
 
-		this.dice1.update();
-		this.dice2.update();
-		const available = Math.max(0, this.resolution - 2 * Dices.DICE_FACE_SIZE);
-		const gap = available / 3;
-		const halfFace = (Dices.DICE_FACE_SIZE - 1) / 2;
-		const position1 = Math.round(gap + halfFace);
-		const position2 = Math.round(this.resolution - 1 - gap - halfFace);
+		if (this.count > 0) {
+			const n = this.count;
+			const faceSize = Dices.DICE_FACE_SIZE;
+			const halfFace = (faceSize - 1) / 2;
+			const baseRequired = n * faceSize + (n - 1) * Dices.MIN_GAP;
+			const slack = Math.max(0, this.resolution - baseRequired);
+			const share = slack / (n + 1);
+			const strideAfterDie = faceSize + Dices.MIN_GAP + share;
 
-		const stopped1 = this.speed1 === 0 && this.remaining1 <= 0;
-		const stopped2 = this.speed2 === 0 && this.remaining2 <= 0;
-		if (stopped1 && !stopped2) {
-			this.dice2.render(position2, EdgeMode.MIRROR);
-			this.dice1.render(position1, EdgeMode.MIRROR);
-		} else {
-			this.dice1.render(position1, EdgeMode.MIRROR);
-			this.dice2.render(position2, EdgeMode.MIRROR);
+			const positions = [];
+			let cursor = share;
+			for (let k = 0; k < n; k++) {
+				positions.push(Math.round(cursor + halfFace));
+				cursor += strideAfterDie;
+			}
+
+			for (let k = 0; k < n; k++) {
+				this.dice[k].update();
+			}
+
+			// Draw still-rolling dice first, stopped ones last, so a
+			// mirrored overflow from a moving neighbor never paints over
+			// an already-settled face.
+			for (let k = 0; k < n; k++) {
+				if (!this._stopped(k)) {
+					this.dice[k].render(positions[k], EdgeMode.MIRROR);
+				}
+			}
+			for (let k = 0; k < n; k++) {
+				if (this._stopped(k)) {
+					this.dice[k].render(positions[k], EdgeMode.MIRROR);
+				}
+			}
 		}
 	}
 
 	handleInput(pad, command) {
-		if (this.stage === Stage.IDLE && Command.isGameCommand(command)) {
-			this.speed1 = Dices.MIN_SPEED + this.system.random() * (Dices.MAX_SPEED - Dices.MIN_SPEED);
-			this.speed2 = Dices.MIN_SPEED + this.system.random() * (Dices.MAX_SPEED - Dices.MIN_SPEED);
-			this.remaining1 = Dices.MIN_DURATION + this.system.random() * (Dices.MAX_DURATION - Dices.MIN_DURATION);
-			this.remaining2 = Dices.MIN_DURATION + this.system.random() * (Dices.MAX_DURATION - Dices.MIN_DURATION);
-			this.stage = Stage.ROLLING;
+		switch (command) {
+			case Command.LEFT_PRESS:
+				if (this.stage === Stage.IDLE && this.maxCount > 0) {
+					this.count = Math.max(1, this.count - 1);
+				}
+				break;
+
+			case Command.RIGHT_PRESS:
+				if (this.stage === Stage.IDLE && this.maxCount > 0) {
+					this.count = Math.min(this.maxCount, this.count + 1);
+				}
+				break;
+
+			default:
+				if (this.stage === Stage.IDLE && Command.isGameCommand(command)) {
+					for (let i = 0; i < this.count; i++) {
+						this.speed[i] = Dices.MIN_SPEED + this.system.random() * (Dices.MAX_SPEED - Dices.MIN_SPEED);
+						this.remaining[i] = Dices.MIN_DURATION + this.system.random() * (Dices.MAX_DURATION - Dices.MIN_DURATION);
+					}
+					this.stage = Stage.ROLLING;
+				}
+				break;
 		}
 	}
 }

@@ -48,37 +48,42 @@ connector_hole_radius = 0.5;
 connector_y = (thickness + cavity_y) / 2;
 connector_span = (connector_pin_count - 1) * connector_pitch;
 
-union() {
-    difference() {
-        translate([thickness, thickness, height - thickness])
-            rounded_box(WIDTH - 2 * thickness, DEPTH - 2 * thickness, thickness, CORNER_RADIUS - thickness);
-
-        for (c = screw_corners) {
-            translate([c[0], c[1], height - thickness - 1])
-                cylinder(r=clearance_radius, h=thickness + 2, $fn=32);
-            translate([c[0], c[1], height - counterbore_depth])
-                cylinder(r=counterbore_radius, h=counterbore_depth + 1, $fn=32);
-        }
-
-        translate([cavity_x, cavity_y, height - thickness - 1])
-            cube([cavity_w, cavity_d, thickness + 2]);
-
-        for (i = [0 : connector_pin_count - 1])
-            translate([WIDTH / 2 - connector_span / 2 + i * connector_pitch, connector_y, height - thickness - 1])
-                cylinder(r=connector_hole_radius, h=thickness + 2, $fn=16);
-    }
-
-    // compartment walls, hanging from the lid down to the floor
-    translate([cavity_x, cavity_y, thickness])
+// standing on the floor: the compartment walls/floor already hang down
+// to z=thickness (not z=0, by design - see cavity_wall_height's own
+// overshoot comment), so that's this piece's true lowest point; lowered
+// by that same offset to rest flat on z=0 as a standalone part.
+translate([0, 0, -thickness])
+    union() {
         difference() {
-            cube([cavity_w, cavity_d, cavity_wall_height]);
-            translate([thickness, thickness, -1])
-                cube([cavity_w - 2 * thickness, cavity_d - 2 * thickness, cavity_wall_height + 2]);
+            translate([thickness, thickness, height - thickness])
+                rounded_box(WIDTH - 2 * thickness, DEPTH - 2 * thickness, thickness, CORNER_RADIUS - thickness);
+
+            for (c = screw_corners) {
+                translate([c[0], c[1], height - thickness - 1])
+                    cylinder(r=clearance_radius, h=thickness + 2, $fn=32);
+                translate([c[0], c[1], height - counterbore_depth])
+                    cylinder(r=counterbore_radius, h=counterbore_depth + 1, $fn=32);
+            }
+
+            translate([cavity_x, cavity_y, height - thickness - 1])
+                cube([cavity_w, cavity_d, thickness + 2]);
+
+            for (i = [0 : connector_pin_count - 1])
+                translate([WIDTH / 2 - connector_span / 2 + i * connector_pitch, connector_y, height - thickness - 1])
+                    cylinder(r=connector_hole_radius, h=thickness + 2, $fn=16);
         }
 
-    // compartment floor - this piece's own, not relying on it resting
-    // flush against the shared bottom's floor - sitting right above that
-    // floor's own thickness
-    translate([cavity_x, cavity_y, thickness])
-        cube([cavity_w, cavity_d, thickness]);
-}
+        // compartment walls, hanging from the lid down to the floor
+        translate([cavity_x, cavity_y, thickness])
+            difference() {
+                cube([cavity_w, cavity_d, cavity_wall_height]);
+                translate([thickness, thickness, -1])
+                    cube([cavity_w - 2 * thickness, cavity_d - 2 * thickness, cavity_wall_height + 2]);
+            }
+
+        // compartment floor - this piece's own, not relying on it resting
+        // flush against the shared bottom's floor - sitting right above that
+        // floor's own thickness
+        translate([cavity_x, cavity_y, thickness])
+            cube([cavity_w, cavity_d, thickness]);
+    }

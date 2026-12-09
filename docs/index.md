@@ -11,8 +11,6 @@
 
 [Marketing](Marketing.md)
 
-[Assets](Assets.md)
-
 [Parts](Parts.md)
 
 [Future](Future.md)
@@ -46,21 +44,47 @@ The RGB Strip is a programmable RGB LED system that functions as an ambient ligh
 
 
 
-## Pads
+## Mini Pads
 
-| SKU | Name | Size (mm) |
-|-----|------|-----------|
-| MP-B | Mini Pad Base | 150 x 50 x 10 |
-| MPP-X | X Mini Pad Panel | 150 x 50 x 9 |
-| MPP-EE | EE Mini Pad Panel | 150 x 50 x 23 |
+A Mini Pad is made of two pieces: a base and a panel. Together they form a handheld wireless game controller for the Strip, with the system buttons (power, Bluetooth, menu navigation, pause) needed to pair and control it.
 
-## Arcade pads
+### Base
 
-| SKU | Name | Size (mm) |
-|-----|------|-----------|
-| AP-F | Arcade Pad with F button | 100 x 100 x 80 |
-| AP-ABC | Arcade Pad with ABC buttons | 300 x 100 x 80 |
-| AP-ABCD | Arcade Pad with ABCD buttons | 400 x 100 x 80 |
+#### MP-B
+
+A base with no onboard battery.
+
+#### MP-B-LI
+
+A base with a built-in rechargeable Li-Ion battery.
+
+#### MP-B-5C
+
+A base that takes a swappable BL-5C battery.
+
+### Panels
+
+#### MPP-X
+
+A game panel: a D-pad, four ABCD action buttons, and two fire buttons.
+
+#### MPP-EE
+
+A panel with two rotary encoders, each with a push button.
+
+## Arcade Pads
+
+### AP-F
+
+An arcade pad with one button.
+
+### AP-ABC
+
+An arcade pad with three buttons: red, green, and blue.
+
+### AP-ABCD
+
+An arcade pad with four buttons: red, green, blue, and yellow.
 
 
 

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="50mm" viewBox="0 0 150 50">
-  <rect x="0" y="0" width="150" height="50" rx="3" ry="3" fill="#1a1a1a" />
-
-  <circle cx="45" cy="25" r="20" fill="#7f8c8d" data-label="EA" data-code="EncoderA" />
-  <circle cx="105" cy="25" r="20" fill="#7f8c8d" data-label="EB" data-code="EncoderB" />
-</svg>

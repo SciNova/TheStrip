@@ -3,21 +3,24 @@ import { GameId } from './Game.js';
 // Every game, already linked in - same as every game header being
 // #include-d into the MCU sketch. Nothing is ever loaded at runtime;
 // System.load() just picks one of these already-resolved classes.
-import { WhiteLight } from '../apps/WhiteLight/WhiteLight.js';
 import { ColorLight } from '../apps/ColorLight/ColorLight.js';
-import { Moodlight } from '../apps/Moodlight/Moodlight.js';
-import { StopWatch } from '../apps/StopWatch/StopWatch.js';
+import { MoodLight } from '../apps/MoodLight/MoodLight.js';
 import { Dices } from '../apps/Dices/Dices.js';
-import { Slots } from '../apps/Slots/Slots.js';
-import { Darts } from '../apps/Darts/Darts.js';
-import { Simon } from '../apps/Simon/Simon.js';
-import { Stack } from '../apps/Stack/Stack.js';
-import { FlappyBird } from '../apps/FlappyBird/FlappyBird.js';
-import { Dino } from '../apps/Dino/Dino.js';
-import { Race } from '../apps/Race/Race.js';
-import { Pacman } from '../apps/Pacman/Pacman.js';
-import { DemoScene } from '../apps/DemoScene/DemoScene.js';
+import { Timer } from '../apps/Timer/Timer.js';
+import { Sign } from '../apps/Sign/Sign.js';
+import { Signaler } from '../apps/Signaler/Signaler.js';
 import { Clock } from '../apps/Clock/Clock.js';
+import { DemoScene } from '../apps/DemoScene/DemoScene.js';
+import { Darts } from '../apps/Darts/Darts.js';
+import { Dino } from '../apps/Dino/Dino.js';
+import { FlappyBird } from '../apps/FlappyBird/FlappyBird.js';
+import { Pacman } from '../apps/Pacman/Pacman.js';
+import { Race } from '../apps/Race/Race.js';
+import { Simon } from '../apps/Simon/Simon.js';
+import { Simon3 } from '../apps/Simon3/Simon3.js';
+import { Slots } from '../apps/Slots/Slots.js';
+import { Stack } from '../apps/Stack/Stack.js';
+import { Stack4 } from '../apps/Stack4/Stack4.js';
 
 import { Bomberman } from '../drafts/Bomberman/Bomberman.js';
 import { Breakout } from '../drafts/Breakout/Breakout.js';
@@ -53,20 +56,25 @@ import { Snake2D } from '../drafts/Snake2D/Snake2D.js';
 import { SpaceInvaders2D } from '../drafts/SpaceInvaders2D/SpaceInvaders2D.js';
 
 const GAMES = {
-	[GameId.WHITE_LIGHT]: WhiteLight,
 	[GameId.COLOR_LIGHT]: ColorLight,
-	[GameId.MOODLIGHT]: Moodlight,
-	[GameId.STOPWATCH]: StopWatch,
+	[GameId.MOODLIGHT]: MoodLight,
 	[GameId.DICES]: Dices,
-	[GameId.SLOTS]: Slots,
-	[GameId.DARTS]: Darts,
-	[GameId.SIMON]: Simon,
-	[GameId.STACK]: Stack,
-	[GameId.FLAPPY_BIRD]: FlappyBird,
-	[GameId.DINO]: Dino,
-	[GameId.RACE]: Race,
-	[GameId.PACMAN]: Pacman,
+	[GameId.TIMER]: Timer,
+	[GameId.SIGN]: Sign,
+	[GameId.SIGNALER]: Signaler,
+	[GameId.CLOCK]: Clock,
 	[GameId.DEMO_SCENE]: DemoScene,
+	[GameId.DARTS]: Darts,
+	[GameId.DINO]: Dino,
+	[GameId.FLAPPY_BIRD]: FlappyBird,
+	[GameId.PACMAN]: Pacman,
+	[GameId.RACE]: Race,
+	[GameId.SIMON]: Simon,
+	[GameId.SIMON3]: Simon3,
+	[GameId.SLOTS]: Slots,
+	[GameId.STACK]: Stack,
+	[GameId.STACK4]: Stack4,
+
 	[GameId.DRAFT_BOMBERMAN]: Bomberman,
 	[GameId.DRAFT_BREAKOUT]: Breakout,
 	[GameId.DRAFT_GOLF]: Golf,
@@ -99,8 +107,6 @@ const GAMES = {
 	[GameId.DRAFT_SHOOTER_2D]: Shooter2D,
 	[GameId.DRAFT_SNAKE_2D]: Snake2D,
 	[GameId.DRAFT_SPACE_INVADERS_2D]: SpaceInvaders2D,
-
-	[GameId.CLOCK]: Clock,
 };
 
 export class Application {

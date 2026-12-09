@@ -230,6 +230,41 @@ nav a {
 
 #docPage a {
 	color: #8b8beb;
+	text-decoration: none;
+}
+
+#docPage h1 {
+	color: #fff;
+}
+
+#docPage h2,
+#docPage h3,
+#docPage h4,
+#docPage h5,
+#docPage h6 {
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+#docPage h2 {
+	background-image: linear-gradient(90deg, #ff6a3d, #ff3d77);
+}
+
+#docPage h3 {
+	background-image: linear-gradient(90deg, #ff9a3d, #ff6a3d);
+}
+
+#docPage h4 {
+	background-image: linear-gradient(90deg, #ffc93d, #ff9a3d);
+}
+
+#docPage h5 {
+	background-image: linear-gradient(90deg, #ffd96a, #ffc93d);
+}
+
+#docPage h6 {
+	background-image: linear-gradient(90deg, #ffe9a3, #ffd96a);
 }
 
 #docPage pre {
@@ -263,11 +298,15 @@ nav a {
 	background: #29273d;
 }
 
-#docPage td img {
+#docPage img {
 	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+#docPage td img {
 	max-width: 60px;
 	max-height: 60px;
-	height: auto;
 }
 
 #docPage code {

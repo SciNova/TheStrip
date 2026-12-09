@@ -11,6 +11,11 @@ BEEP_DURATION = 0.5
 ENTRY_DURATION = 0.8
 INPUT_TIMEOUT = 10.0
 
+ALL_COLORS = [Colors.RED, Colors.GREEN, Colors.BLUE, Colors.YELLOW]
+ALL_DARK_COLORS = [Colors.DARK_RED, Colors.DARK_GREEN, Colors.DARK_BLUE, Colors.DARK_YELLOW]
+ALL_SOUNDS = [Sound.SIMONSAYS2, Sound.SIMONSAYS1, Sound.SIMONSAYS4, Sound.SIMONSAYS3]
+ALL_COMMANDS = [Command.A, Command.B, Command.C, Command.D]
+
 class SimonStage:
 	PLAYBACK = 0
 	INPUT = 1
@@ -20,8 +25,14 @@ class SimonStage:
 	COMPLETE = 5
 
 class Simon(Game):
+	COLORS = 4
+
 	def __init__(self, system):
 		super().__init__("Simon", system)
+		self.colors = ALL_COLORS[:self.COLORS]
+		self.dark_colors = ALL_DARK_COLORS[:self.COLORS]
+		self.sounds = ALL_SOUNDS[:self.COLORS]
+		self.commands = ALL_COMMANDS[:self.COLORS]
 		self.sequence = [0] * TOTAL_LEVELS
 		self.stage = SimonStage.PLAYBACK
 		self.step = 1
@@ -33,40 +44,26 @@ class Simon(Game):
 		if self.time > 0:
 			return
 		for i in range(TOTAL_LEVELS):
-			r = random.randint(0, 3)
-			if r == 0:
-				self.sequence[i] = Colors.RED
-			elif r == 1:
-				self.sequence[i] = Colors.GREEN
-			elif r == 2:
-				self.sequence[i] = Colors.BLUE
-			else:
-				self.sequence[i] = Colors.YELLOW
+			r = random.randint(0, self.COLORS - 1)
+			self.sequence[i] = self.colors[r]
 
 	def _display(self, color):
-		section = self.resolution // 4
-		for i in range(section):
-			self.pixels[i] = Colors.DARK_RED
-			self.pixels[i + section] = Colors.DARK_GREEN
-			self.pixels[i + 2*section] = Colors.DARK_BLUE
-			self.pixels[i + 3*section] = Colors.DARK_YELLOW
+		section = self.resolution // self.COLORS
+		for idx in range(self.COLORS):
+			for i in range(idx * section, (idx + 1) * section):
+				self.pixels[i] = self.dark_colors[idx]
 
 		if color == 0:
 			return
 
-		if color == Colors.RED:
-			start = 0
-		elif color == Colors.GREEN:
-			start = section
-		elif color == Colors.BLUE:
-			start = 2 * section
-		elif color == Colors.YELLOW:
-			start = 3 * section
-		else:
-			return
-
+		idx = self.colors.index(color)
+		start = idx * section
 		for i in range(start, start + section):
 			self.pixels[i] = color
+
+	def _play_color_sound(self, color):
+		idx = self.colors.index(color)
+		self.audio.play(self.sounds[idx])
 
 	def _start_level(self):
 		self.stage = SimonStage.PLAYBACK
@@ -74,16 +71,7 @@ class Simon(Game):
 		self.input_start_time = 0.0
 		self.play_level()
 		self._display(self.sequence[0])
-
-		col = self.sequence[0]
-		if col == Colors.RED:
-			self.audio.play(Sound.SIMONSAYS2)
-		elif col == Colors.GREEN:
-			self.audio.play(Sound.SIMONSAYS1)
-		elif col == Colors.BLUE:
-			self.audio.play(Sound.SIMONSAYS4)
-		elif col == Colors.YELLOW:
-			self.audio.play(Sound.SIMONSAYS3)
+		self._play_color_sound(self.sequence[0])
 
 	def loop(self):
 		super().loop()
@@ -107,14 +95,7 @@ class Simon(Game):
 					self.step = cur_step
 					col = self.sequence[cur_step - 1]
 					self._display(col)
-					if col == Colors.RED:
-						self.audio.play(Sound.SIMONSAYS2)
-					elif col == Colors.GREEN:
-						self.audio.play(Sound.SIMONSAYS1)
-					elif col == Colors.BLUE:
-						self.audio.play(Sound.SIMONSAYS4)
-					elif col == Colors.YELLOW:
-						self.audio.play(Sound.SIMONSAYS3)
+					self._play_color_sound(col)
 			else:
 				self._display(0)
 
@@ -158,25 +139,11 @@ class Simon(Game):
 			return
 		if self.delay_time > 0.0:
 			return
-		if event.command == Command.A:
-			color = Colors.RED
-		elif event.command == Command.B:
-			color = Colors.GREEN
-		elif event.command == Command.C:
-			color = Colors.BLUE
-		elif event.command == Command.D:
-			color = Colors.YELLOW
-		else:
+		if event.command not in self.commands:
 			return
+		color = self.colors[self.commands.index(event.command)]
 		self.input_color = color
 		self._display(color)
-		if color == Colors.RED:
-			self.audio.play(Sound.SIMONSAYS2)
-		elif color == Colors.GREEN:
-			self.audio.play(Sound.SIMONSAYS1)
-		elif color == Colors.BLUE:
-			self.audio.play(Sound.SIMONSAYS4)
-		elif color == Colors.YELLOW:
-			self.audio.play(Sound.SIMONSAYS3)
+		self._play_color_sound(color)
 		self.delay(ENTRY_DURATION)
 		self.stage = SimonStage.RESULT

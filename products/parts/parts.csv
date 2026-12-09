@@ -1,17 +1,26 @@
-SKU,Name
-MP-B-button,Button Cap
-MPP-square-button,Square Button Cap
-MPP-round-button,Round Button Cap
-MPP-encoder,Encoder Knob
-MPP-bottom,Mini Pad Panel Bottom
-MP-B-top,Mini Pad Base Top
-MP-B-bottom,Mini Pad Base Bottom
-MP-B-5C-top,Mini Pad Base (5C) Top
-MPP-X-top,X Mini Pad Panel Top
-MPP-EE-top,EE Mini Pad Panel Top
-AP-F-top,Arcade Pad with F button Top
-AP-F-bottom,Arcade Pad with F button Bottom
-AP-ABC-top,Arcade Pad with ABC buttons Top
-AP-ABC-bottom,Arcade Pad with ABC buttons Bottom
-AP-ABCD-top,Arcade Pad with ABCD buttons Top
-AP-ABCD-bottom,Arcade Pad with ABCD buttons Bottom
+SKU,Name,Color
+MP-B-button,Button Cap,GRAY
+MPP-square-button-white,White Square Button Cap,WHITE
+MPP-square-button-red,Red Square Button Cap,RED
+MPP-square-button-green,Green Square Button Cap,GREEN
+MPP-square-button-blue,Blue Square Button Cap,BLUE
+MPP-square-button-yellow,Yellow Square Button Cap,YELLOW
+MPP-round-button-black,Black Round Button Cap,BLACK
+AP-button,Arcade Button Cap,GRAY
+AP-button-red,Red Arcade Button Cap,RED
+AP-button-green,Green Arcade Button Cap,GREEN
+AP-button-blue,Blue Arcade Button Cap,BLUE
+AP-button-yellow,Yellow Arcade Button Cap,YELLOW
+MPP-encoder,Encoder Knob,GRAY
+MPP-bottom,Mini Pad Panel Bottom,GRAY
+MP-B-top,Mini Pad Base Top,DARK_GRAY
+MP-B-bottom,Mini Pad Base Bottom,DARK_GRAY
+MP-B-5C-top,Mini Pad Base (5C) Top,DARK_GRAY
+MPP-X-top,X Mini Pad Panel Top,GRAY
+MPP-EE-top,EE Mini Pad Panel Top,GRAY
+AP-F-top,Arcade Pad with F button Top,GRAY
+AP-F-bottom,Arcade Pad with F button Bottom,GRAY
+AP-ABC-top,Arcade Pad with ABC buttons Top,GRAY
+AP-ABC-bottom,Arcade Pad with ABC buttons Bottom,GRAY
+AP-ABCD-top,Arcade Pad with ABCD buttons Top,GRAY
+AP-ABCD-bottom,Arcade Pad with ABCD buttons Bottom,GRAY
