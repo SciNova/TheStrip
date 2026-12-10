@@ -185,7 +185,7 @@ export class Pacman extends Game {
 
 	constructor(system) {
 		super('Pacman', system);
-		this.id = Library.PACMAN;
+		this.id = Library.AppID.PACMAN;
 		this.init();
 	}
 

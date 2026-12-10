@@ -1,4 +1,5 @@
 import { Command } from './Command.js';
+import { Library } from './Library.js';
 
 // Same plasma-gradient technique as MoodLight's _plasmaRender/_themeColor,
 // kept to a single dark-blue palette instead of MoodLight's switchable themes.
@@ -52,27 +53,25 @@ export class Menu {
 	constructor(system) {
 		this.system = system;
 		this.phase = 0.0;
-		this.games = [
-			{ name: 'ColorLight', color: 0xCEAA68 },
-			{ name: 'MoodLight', color: 0xA53FA5 },
-			{ name: 'Dices', color: 0x82C2BC },
-			{ name: 'Timer', color: 0x6BD1D1 },
-			{ name: 'Sign', color: 0xB35A00 },
-			{ name: 'Signaler', color: 0xB35A00 },
-			{ name: 'Clock', color: 0x6BD1D1 },
-			{ name: 'DemoScene', color: 0x532053 },
-			{ name: 'Darts', color: 0x942E2E },
-			{ name: 'Dino', color: 0xB48AB3 },
-			{ name: 'FlappyBird', color: 0xE5CCD0 },
-			{ name: 'Pacman', color: 0xEEEE88 },
-			{ name: 'Race', color: 0xC89DC8 },
-			{ name: 'Simon', color: 0x2D602D },
-			{ name: 'Slots', color: 0xBBA570 },
-			{ name: 'Stack', color: 0x111177 },
-			{ name: 'Golf', color: 0x2E7D32 },
-			{ name: 'MemoryMatch', color: 0xC2A14D },
-			{ name: 'Shooters', color: 0x5E8C61 },
-		];
+		this.colors = {
+			[Library.AppID.MOOD_LIGHT]: 0xA53FA5,
+			[Library.AppID.DICES]: 0x82C2BC,
+			[Library.AppID.TIMER]: 0x6BD1D1,
+			[Library.AppID.SIGN]: 0xB35A00,
+			[Library.AppID.SIGNALER]: 0xB35A00,
+			[Library.AppID.DEMO_SCENE]: 0x532053,
+			[Library.AppID.DARTS]: 0x942E2E,
+			[Library.AppID.DINO]: 0xB48AB3,
+			[Library.AppID.FLAPPY_BIRD]: 0xE5CCD0,
+			[Library.AppID.PACMAN]: 0xEEEE88,
+			[Library.AppID.RACE]: 0xC89DC8,
+			[Library.AppID.SIMON]: 0x2D602D,
+			[Library.AppID.SLOTS]: 0xBBA570,
+			[Library.AppID.STACK]: 0x111177,
+			[Library.AppID.GOLF]: 0x2E7D32,
+			[Library.AppID.MEMORY_MATCH]: 0xC2A14D,
+			[Library.AppID.SHOOTERS]: 0x5E8C61,
+		};
 		this.selected = 0;
 		this.slideFrom = 0;
 		this.slideT = 1.0;
@@ -112,7 +111,7 @@ export class Menu {
 			if (localPos < centerOffset || localPos >= centerOffset + ENTRY_WIDTH) {
 				continue;
 			}
-			pixels[i] = this.games[entryIndex].color;
+			pixels[i] = this.colors[this.system.settings.apps[entryIndex]];
 		}
 	}
 
@@ -125,7 +124,12 @@ export class Menu {
 				this.system.audio.playCustom(1000, 'SINUS', 0.05, 0.0, 0.03, 0.0, 0.02);
 			}
 		} else if (command === Command.NEXT_SHORT_PRESS) {
-			if (this.selected < this.games.length - 1) {
+			const apps = this.system.settings.apps;
+			let count = 0;
+			while (count < apps.length && apps[count] !== null) {
+				count++;
+			}
+			if (this.selected < count - 1) {
 				this.slideFrom = this.selected;
 				this.selected += 1;
 				this.slideT = 0.0;

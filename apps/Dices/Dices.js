@@ -69,7 +69,7 @@ export class Dices extends Game {
 
 	constructor(system) {
 		super('Dices', system);
-		this.id = Library.DICES;
+		this.id = Library.AppID.DICES;
 		this.init();
 	}
 

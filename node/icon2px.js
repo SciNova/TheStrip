@@ -1,15 +1,3 @@
-// Replays a game's Icon/icon.rec recording (seed, resolution, [pad,
-// command, time] triples, as produced by that game's Icon/stage.js and
-// terminated with a POWER_SHORT_PRESS at the exact frame to capture) through
-// the real engine, headless, and writes the strip's pixels at that frame as
-// Icon/icon.px - a raw RGB dump, 3 bytes per pixel, same format read by
-// python/px2svg.py.
-//
-// Run with: node node/icon2px.js <GameName>
-// (resolves apps/<GameName>/<GameName>.js, falling back to
-// drafts/<GameName>/<GameName>.js, same lookup every game import already
-// uses by convention)
-
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -17,10 +5,10 @@ import { System, SystemState } from '../core/System.js';
 import { Audio } from '../core/audio/Audio.js';
 
 const DT = 1 / 60;
-const MAX_TICKS = 60 * 60 * 5; // 5 minutes of sim time, as a safety cap
+const MAX_TICKS = 60 * 60 * 5;
 
 async function loadGameClass(name) {
-	for (const base of ['apps', 'drafts']) {
+	for (const base of ['apps', 'apps-extra']) {
 		const dir = join(dirname(fileURLToPath(import.meta.url)), '..', base, name);
 		const file = join(dir, `${name}.js`);
 		if (existsSync(file)) {
@@ -28,7 +16,7 @@ async function loadGameClass(name) {
 			return { GameClass: module[name], dir };
 		}
 	}
-	throw new Error(`no ${name}.js found under apps/${name}/ or drafts/${name}/`);
+	throw new Error(`no ${name}.js found under apps/${name}/ or apps-extra/${name}/`);
 }
 
 function replay(GameClass, recordingData) {

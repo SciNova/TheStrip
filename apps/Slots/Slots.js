@@ -174,7 +174,7 @@ export class Slots extends Game {
 
 	constructor(system) {
 		super('Slots', system);
-		this.id = Library.SLOTS;
+		this.id = Library.AppID.SLOTS;
 		this.init();
 	}
 

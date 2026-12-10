@@ -328,7 +328,7 @@ class BouncingBall {
 export class DemoScene extends Game {
 	constructor(system) {
 		super('DemoScene', system);
-		this.id = Library.DEMO_SCENE;
+		this.id = Library.AppID.DEMO_SCENE;
 
 		this.tracker = new Tracker(this.audio);
 		this.system.load('/modplayer/mods/faggots_universe.mod').then((buffer) => {

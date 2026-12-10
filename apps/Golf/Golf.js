@@ -290,7 +290,7 @@ export class Golf extends Game {
 
 	constructor(system) {
 		super('Golf', system);
-		this.id = Library.DRAFT_GOLF;
+		this.id = Library.AppID.GOLF;
 		this.maxSpeed = Math.sqrt(this.resolution * Ball.GRAVITY);
 		this.buildStage();
 	}

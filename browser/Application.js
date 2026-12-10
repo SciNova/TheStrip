@@ -3,6 +3,8 @@ import { WiredConsoleView, StripView3D } from './WiredConsoleView.js';
 import { SystemState } from '../core/System.js';
 import { Sample } from '../core/audio/Sample.js';
 import { Recorder } from '../core/Recorder.js';
+import { Library } from '../core/Library.js';
+import { Settings } from './Settings.js';
 
 export class Application extends CoreApplication {
 	constructor() {
@@ -33,7 +35,9 @@ export class Application extends CoreApplication {
 			return;
 		}
 
-		this.consoleView = new WiredConsoleView(resolution);
+		const settings = new Settings(Library);
+		await settings.load();
+		this.consoleView = new WiredConsoleView(resolution, settings);
 		this.consoleView.console.system.GAMES = this.GAMES;
 
 		// Audio only ever turns on in response to a real Power button

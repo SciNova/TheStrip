@@ -18,7 +18,7 @@ const MODE_COUNT = Object.keys(SignMode).length;
 export class Sign extends Game {
 	constructor(system) {
 		super('Sign', system);
-		this.id = Library.SIGN;
+		this.id = Library.AppID.SIGN;
 		this.init();
 	}
 

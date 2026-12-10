@@ -15,7 +15,7 @@ export class MemoryMatch extends Game {
 
 	constructor(system) {
 		super('MemoryMatch', system);
-		this.id = Library.DRAFT_MEMORY_MATCH;
+		this.id = Library.AppID.MEMORY_MATCH;
 		this.score = 0;
 		this.buildStage();
 	}

@@ -5,8 +5,8 @@ import { Button, ButtonEvent } from './Button.js';
 import { Command } from './Command.js';
 
 export class WiredConsole {
-	constructor(resolution) {
-		this.system = new System(resolution);
+	constructor(resolution, settings = null) {
+		this.system = new System(resolution, null, settings);
 		this.system.audio = new Audio(this.system);
 		this.pads = [
 			new WiredPad(this, 0),

@@ -82,7 +82,7 @@ export class Dino extends Game {
 
 	constructor(system) {
 		super('Dino', system);
-		this.id = Library.DINO;
+		this.id = Library.AppID.DINO;
 		this.init();
 	}
 

@@ -22,7 +22,7 @@ class Terrain {
 export class FlappyBird extends Game {
 	constructor(system) {
 		super('FlappyBird', system);
-		this.id = Library.FLAPPY_BIRD;
+		this.id = Library.AppID.FLAPPY_BIRD;
 		this.init();
 	}
 

@@ -167,7 +167,7 @@ export class Stack extends Game {
 
 	constructor(system) {
 		super('Stack', system);
-		this.id = Library.STACK;
+		this.id = Library.AppID.STACK;
 		this.init();
 	}
 

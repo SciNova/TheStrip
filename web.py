@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-# Reads library.csv (the source of truth for game ids/names) and regenerates
-# core/Games.js: just the Games enum, as a Jinja template rather than a
-# separate template file.
-# Also updates library.csv descriptions from README.md.
 import csv
 import json
 import os
@@ -15,7 +11,6 @@ import markdown
 
 app = Flask(__name__, template_folder='.')
 
-# Make built-in 'len' available in all templates
 app.jinja_env.globals['len'] = len
 
 DOCS_SECTIONS = ['docs', 'log']
@@ -140,15 +135,11 @@ def _colored_text_image(text, font, colors):
 		x += font.getlength(ch)
 	return img
 
-# Every game's .js lives in its own folder, either under apps/ or under
-# drafts/. '/games/<name>' is just the page URL — unrelated to any of these
-# real folder names — so there's no collision with static file serving to
-# special-case here.
-GAME_SEARCH_DIRS = ['apps/{game}', 'drafts/{game}']
+GAME_SEARCH_DIRS = ['apps/{game}', 'apps-extra/{game}']
 
 @app.route('/')
 def index():
-	apps, games, drafts2d, drafts = [], [], [], []
+	apps, games, extras = [], [], []
 	with open('library.csv', newline='') as f:
 		reader = csv.reader(f)
 		for row in reader:
@@ -160,11 +151,9 @@ def index():
 				apps.append((gid, name))
 			elif gid <= 200:
 				games.append((gid, name))
-			elif gid <= 300:
-				drafts2d.append((gid, name))
 			else:
-				drafts.append((gid, name))
-	return render_template('index.html', apps=apps, games=games, drafts2d=drafts2d, drafts=drafts)
+				extras.append((gid, name))
+	return render_template('index.html', apps=apps, games=games, extras=extras)
 
 @app.route('/customize', methods=['GET', 'POST'])
 def customize():
@@ -188,7 +177,7 @@ def customize():
                 json.dump({'apps': apps}, f)
         return redirect('/customize')
 
-    apps, games, drafts2d, drafts = [], [], [], []
+    apps, games, extras = [], [], []
     with open('library.csv', newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -199,10 +188,8 @@ def customize():
                 apps.append((gid, name, desc))
             elif gid <= 200:
                 games.append((gid, name, desc))
-            elif gid <= 300:
-                drafts2d.append((gid, name, desc))
             else:
-                drafts.append((gid, name, desc))
+                extras.append((gid, name, desc))
 
     selected = None
     if os.path.exists('settings.json'):
@@ -210,7 +197,7 @@ def customize():
             saved = json.load(f)
         selected = [gid for gid in saved.get('apps', []) if gid is not None]
 
-    return render_template('customize.html', apps=apps, games=games, drafts2d=drafts2d, drafts=drafts, selected=selected)
+    return render_template('customize.html', apps=apps, games=games, extras=extras, selected=selected)
 
 @app.route('/products')
 def products():
@@ -376,10 +363,8 @@ def record():
 
 @app.route('/<path:path>')
 def serve_file(path):
-#	try:
 	return send_from_directory('.', path)
-#	except:
-#		abort(404)
 
 if __name__ == '__main__':
-	app.run(debug=True, host='strip.sfx', port=5000)
+	#app.run(debug=True, host='strip.sfx', port=5000)
+	app.run(debug=True, port=5000)

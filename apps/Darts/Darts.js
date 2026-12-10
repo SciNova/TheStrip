@@ -181,7 +181,7 @@ export class Darts extends Game {
 
 	constructor(system) {
 		super('Darts', system);
-		this.id = Library.DARTS;
+		this.id = Library.AppID.DARTS;
 		this.init();
 	}
 

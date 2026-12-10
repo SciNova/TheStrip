@@ -666,7 +666,7 @@ export class Shooters extends Game {
 
 	constructor(system) {
 		super('Shooters', system);
-		this.id = Library.DRAFT_SHOOTERS;
+		this.id = Library.AppID.SHOOTERS;
 		this.player = new Player(this);
 
 		const frog = new Frog(this, -0.1 * this.resolution);

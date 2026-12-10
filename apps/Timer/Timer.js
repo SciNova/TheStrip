@@ -46,7 +46,7 @@ export class Timer extends Game {
 
 	constructor(system) {
 		super('Timer', system);
-		this.id = Library.TIMER;
+		this.id = Library.AppID.TIMER;
 		this.init();
 		this.updateDisplay();
 	}

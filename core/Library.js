@@ -1,49 +1,103 @@
 export class Library {
-	static MOOD_LIGHT = 1;
-	static DICES = 2;
-	static TIMER = 3;
-	static SIGN = 4;
-	static SIGNALER = 5;
-	static STACK = 101;
-	static SIMON = 102;
-	static FLAPPY_BIRD = 103;
-	static DINO = 104;
-	static RACE = 105;
-	static PACMAN = 106;
-	static SLOTS = 107;
-	static DARTS = 108;
-	static SHOOTERS = 109;
-	static GOLF = 110;
-	static MEMORY_MATCH = 111;
-	static DEMO_SCENE = 112;
-	static DRAFT_HIGHWAY_2D = 201;
-	static DRAFT_MAZE_2D = 202;
-	static DRAFT_SHOOTER_2D = 203;
-	static DRAFT_SNAKE_2D = 204;
-	static DRAFT_SPACE_INVADERS_2D = 205;
-	static DRAFT_ASTEROIDS_Z = 65512;
-	static DRAFT_BLACKJACK = 65513;
-	static DRAFT_BOMBERMAN = 65514;
-	static DRAFT_BREAKOUT = 65515;
-	static DRAFT_CARS = 65516;
-	static DRAFT_CENTIPEDE_Z = 65517;
-	static DRAFT_DRAG = 65518;
-	static DRAFT_FISHING = 65519;
-	static DRAFT_FROGGER = 65520;
-	static DRAFT_LUNAR_LANDER = 65521;
-	static DRAFT_MISSILE_COMMAND = 65522;
-	static DRAFT_PACHINKO = 65523;
-	static DRAFT_PINBALL = 65524;
-	static DRAFT_PONG = 65525;
-	static DRAFT_QUICK_DRAW = 65526;
-	static DRAFT_RHYTHM_TAP = 65527;
-	static DRAFT_SHUFFLEBOARD = 65528;
-	static DRAFT_SPRINT = 65529;
-	static DRAFT_SUBMARINE = 65530;
-	static DRAFT_TEST = 65531;
-	static DRAFT_TOWER_DEFENSE = 65532;
-	static DRAFT_TREASURE_HUNT = 65533;
-	static DRAFT_TUG_OF_WAR = 65534;
-	static DRAFT_WHACK_A_MOLE = 65535;
+	static AppID = Object.freeze({
+		MOOD_LIGHT: 1,
+		DICES: 2,
+		TIMER: 3,
+		SIGN: 4,
+		SIGNALER: 5,
+		STACK: 101,
+		SIMON: 102,
+		FLAPPY_BIRD: 103,
+		DINO: 104,
+		RACE: 105,
+		PACMAN: 106,
+		SLOTS: 107,
+		DARTS: 108,
+		SHOOTERS: 109,
+		GOLF: 110,
+		MEMORY_MATCH: 111,
+		DEMO_SCENE: 112,
+		ASTEROIDS_Z: 301,
+		BLACKJACK: 302,
+		BOMBERMAN: 303,
+		BREAKOUT: 304,
+		CARS: 305,
+		CENTIPEDE_Z: 306,
+		DRAG: 307,
+		FISHING: 308,
+		FROGGER: 309,
+		LUNAR_LANDER: 310,
+		MISSILE_COMMAND: 311,
+		PACHINKO: 312,
+		PINBALL: 313,
+		PONG: 314,
+		QUICK_DRAW: 315,
+		RHYTHM_TAP: 316,
+		SHUFFLEBOARD: 317,
+		SPRINT: 318,
+		SUBMARINE: 319,
+		TEST: 320,
+		TOWER_DEFENSE: 321,
+		TREASURE_HUNT: 322,
+		TUG_OF_WAR: 323,
+		WHACK_A_MOLE: 324,
+		HIGHWAY_2D: 325,
+		MAZE_2D: 326,
+		SHOOTER_2D: 327,
+		SNAKE_2D: 328,
+		SPACE_INVADERS_2D: 329,
+	});
 	static COUNT = 17;
+	static apps = [
+		Library.AppID.MOOD_LIGHT,
+		Library.AppID.DICES,
+		Library.AppID.TIMER,
+		Library.AppID.SIGN,
+		Library.AppID.SIGNALER,
+	];
+	static games = [
+		Library.AppID.STACK,
+		Library.AppID.SIMON,
+		Library.AppID.FLAPPY_BIRD,
+		Library.AppID.DINO,
+		Library.AppID.RACE,
+		Library.AppID.PACMAN,
+		Library.AppID.SLOTS,
+		Library.AppID.DARTS,
+		Library.AppID.SHOOTERS,
+		Library.AppID.GOLF,
+		Library.AppID.MEMORY_MATCH,
+		Library.AppID.DEMO_SCENE,
+	];
+	static extra = [
+		Library.AppID.ASTEROIDS_Z,
+		Library.AppID.BLACKJACK,
+		Library.AppID.BOMBERMAN,
+		Library.AppID.BREAKOUT,
+		Library.AppID.CARS,
+		Library.AppID.CENTIPEDE_Z,
+		Library.AppID.DRAG,
+		Library.AppID.FISHING,
+		Library.AppID.FROGGER,
+		Library.AppID.LUNAR_LANDER,
+		Library.AppID.MISSILE_COMMAND,
+		Library.AppID.PACHINKO,
+		Library.AppID.PINBALL,
+		Library.AppID.PONG,
+		Library.AppID.QUICK_DRAW,
+		Library.AppID.RHYTHM_TAP,
+		Library.AppID.SHUFFLEBOARD,
+		Library.AppID.SPRINT,
+		Library.AppID.SUBMARINE,
+		Library.AppID.TEST,
+		Library.AppID.TOWER_DEFENSE,
+		Library.AppID.TREASURE_HUNT,
+		Library.AppID.TUG_OF_WAR,
+		Library.AppID.WHACK_A_MOLE,
+		Library.AppID.HIGHWAY_2D,
+		Library.AppID.MAZE_2D,
+		Library.AppID.SHOOTER_2D,
+		Library.AppID.SNAKE_2D,
+		Library.AppID.SPACE_INVADERS_2D,
+	];
 }

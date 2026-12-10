@@ -9,8 +9,8 @@ import { StripView3D } from './StripView3D.js';
 import { WiredPadView } from './WiredPadView.js';
 
 class WiredConsole extends CoreWiredConsole {
-	constructor(resolution) {
-		super(resolution);
+	constructor(resolution, settings = null) {
+		super(resolution, settings);
 		this.system.load = (path) => fetch(path).then((response) => response.arrayBuffer());
 		this.system.clock = new Clock();
 		this.system.audio = new Audio(this.system);
@@ -57,8 +57,8 @@ class WiredConsoleView {
 	// for the same CPU/GPU, and repainting less often leaves it more room.
 	static VIEW_UPDATE_INTERVAL = 1 / 15;
 
-	constructor(resolution) {
-		this.console = new WiredConsole(resolution);
+	constructor(resolution, settings = null) {
+		this.console = new WiredConsole(resolution, settings);
 
 		const padColumns = document.querySelectorAll('.padColumn');
 		this.padViews = [

@@ -232,7 +232,7 @@ export class Race extends Game {
 
 	constructor(system) {
 		super('Race', system);
-		this.id = Library.RACE;
+		this.id = Library.AppID.RACE;
 		this.init();
 	}
 

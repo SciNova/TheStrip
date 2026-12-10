@@ -97,10 +97,8 @@
 </script>
 
 <div>
-    <h2>2D</h2>
-    {% for gid, name, desc in drafts2d %}<div>{{ desc|safe }}</div>{% endfor %}
-    <h2>Drafts</h2>
-    {% for gid, name, desc in drafts %}<div>{{ desc|safe }}</div>{% endfor %}
+    <h2>Extra</h2>
+    {% for gid, name, desc in extras %}<div>{{ desc|safe }}</div>{% endfor %}
 </div>
 </div>
 {% endblock %}

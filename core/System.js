@@ -4,6 +4,7 @@ import { Strip } from './Strip.js';
 import { Menu } from './Menu.js';
 import { GameState } from './Game.js';
 import { Library } from './Library.js';
+import { Settings } from './Settings.js';
 import { Audio } from './audio/Audio.js';
 
 const MAX_LOG_LINES = 200;
@@ -19,7 +20,7 @@ export const SystemState = Object.freeze({
 const POWER_FADE_DURATION = 0.5;
 
 export class System {
-	constructor(resolution = 120, seed = null) {
+	constructor(resolution = 120, seed = null, settings = null) {
 		this.seed = seed ?? Math.floor(Math.random() * 0x7FFFFFFF);
 		this.clock = new Clock();
 		this.time = 0;
@@ -31,7 +32,8 @@ export class System {
 		this.strip = new Strip(resolution);
 		this.game = null;
 		this.GAMES = null;
-		this.games = new Array(Math.max(...Object.values(Library)) + 1).fill(null);
+		this.games = new Array(Math.max(...Object.values(Library.AppID)) + 1).fill(null);
+		this.settings = settings ?? new Settings(Library);
 		this.menu = new Menu(this);
 		this.uptime = 0.0;
 		this.state = SystemState.OFF;
@@ -191,6 +193,9 @@ export class System {
 		switch (command) {
 			case Command.POWER_SHORT_PRESS:
 				if (this.state === SystemState.OFF) {
+					if (this.game === null && this.settings.apps[1] === null) {
+						this.loadGame(this.settings.apps[0]);
+					}
 					this.fadeTarget = this.game === null ? SystemState.MENU : SystemState.GAME;
 					this.fadeElapsed = 0.0;
 					this.fadeAlpha = 0.0;
@@ -215,6 +220,9 @@ export class System {
 				break;
 
 			case Command.MENU_SHORT_PRESS:
+				if (this.settings.apps[1] === null) {
+					break;
+				}
 				if (this.state === SystemState.GAME) {
 					this.state = SystemState.MENU;
 				} else if (this.state === SystemState.MENU && this.game !== null) {
@@ -237,7 +245,7 @@ export class System {
 
 			case Command.PAUSE_SHORT_PRESS:
 				if (this.state === SystemState.MENU) {
-					this.loadGame(this.menu.selected + 1);
+					this.loadGame(this.settings.apps[this.menu.selected]);
 				} else if (this.state === SystemState.GAME && this.game) {
 					this.togglePause();
 				}

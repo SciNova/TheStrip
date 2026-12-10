@@ -17,6 +17,7 @@
 
 [Log](../log/index.md)
 
+[History](History.md)
 
 The RGB Strip is a programmable RGB LED system that functions as an ambient light, a one-dimensional gaming display, and a reactive output for sensor‑driven applications. It can be controlled by a game controller, a browser, native mobile app, or IR remote.
 

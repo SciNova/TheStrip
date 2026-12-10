@@ -17,7 +17,7 @@ const HORN_CHANNEL = Audio.CHANNELS - 1;
 export class Signaler extends Game {
 	constructor(system) {
 		super('Signaler', system);
-		this.id = Library.SIGNALER;
+		this.id = Library.AppID.SIGNALER;
 		this.init();
 	}
 

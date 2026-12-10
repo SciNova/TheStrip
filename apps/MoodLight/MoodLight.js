@@ -76,7 +76,7 @@ class PlasmaTheme {
 export class MoodLight extends Game {
 	constructor(system) {
 		super('MoodLight', system);
-		this.id = Library.MOOD_LIGHT;
+		this.id = Library.AppID.MOOD_LIGHT;
 		this.init();
 	}
 

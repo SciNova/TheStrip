@@ -16,32 +16,32 @@ id,name,description
 110,Golf,"<h3>Golf</h3> <p>A top-down mini-golf game. Aim and set the power of a putt, then watch the ball roll across the green and into the hole, with each hole getting trickier than the last.</p>"
 111,MemoryMatch,"<h3>MemoryMatch</h3> <p>A memory game of colored cards. Cards flip face up in pairs; matching them clears them, while a mismatch hides them again. Each round adds more pairs to remember.</p>"
 112,DemoScene,"<h3>DemoScene</h3> <p>A tribute to the 90s demoscene.</p> <ul> <li>Next (UP, RIGHT, FIRE, FIRE2, A, B, C, D)</li> <li>Prev: (LEFT, DOWN).</li> </ul> <p>Effects: Fractal Mountain, Starfield Warp, Fireworks, Interference, Aurora Borealis, Digital Rain, Copper Bars, Scanner, Reactive Burst, Bouncing Balls.</p>"
-201,Highway2D,<h3>Highway2D</h3> <p>A highway driving game. Oncoming cars approach down the road and must be dodged.</p>
-202,Maze2D,<h3>Maze2D</h3> <p>A top-down maze game. Navigate a procedurally built maze of walls to find the way out.</p>
-203,Shooter2D,"<h3>Shooter2D</h3> <p>A lane-based shooting game. Aim across a lane and hit targets as they approach, with speed and spawn rate increasing over time.</p>"
-204,Snake2D,<h3>Snake2D</h3> <p>The classic snake game. Steer a growing snake around an open world to eat food without running into its own tail.</p>
-205,SpaceInvaders2D,"<h3>SpaceInvaders2D</h3> <p>A Space Invaders-style game. Rows of descending invaders march side to side and must be shot down before they reach the ground, with more columns and faster descents each level.</p>"
-65512,AsteroidsZ,"<h3>AsteroidsZ</h3> <p>A take on Asteroids. Rocks drift through space and break into smaller, faster pieces when shot, down to nothing, while the player dodges and clears the field.</p>"
-65513,Blackjack,<h3>Blackjack</h3> <p>Classic casino blackjack against a dealer that stands on 17. Draw cards trying to get as close to 21 as possible without going over.</p>
-65514,Bomberman,<h3>Bomberman</h3> <p>A Bomberman-style game. Place bombs with a randomized fuse and blast radius to clear the board.</p>
-65515,Breakout,"<h3>Breakout</h3> <p>The classic brick-breaker. Bounce a ball off a paddle to smash rows of bricks, with tougher bricks taking multiple hits.</p>"
-65516,Cars,"<h3>Cars</h3> <p>A top-down driving game. Steer a car around a scrolling world, dodging obstacles.</p>"
-65517,CentipedeZ,"<h3>CentipedeZ</h3> <p>A Centipede-style game. A segmented chain advances toward the player, getting faster and longer each wave, and must be shot apart.</p>"
-65518,Drag,<h3>Drag</h3> <p>A reaction-based drag race. Aim left or right and react at the right moment to launch off the line.</p>
-65519,Fishing,"<h3>Fishing</h3> <p>A fishing game. Cast a line and wait for a bite, then reel in within a time limit before the fish gets away — bigger fish pull harder and are worth more.</p>"
-65520,Frogger,"<h3>Frogger</h3> <p>A Frogger-style road and river crossing. Hop across lanes of traffic and hazards, timing moves to avoid getting hit, with more lanes and faster hazards each level.</p>"
-65521,LunarLander,<h3>LunarLander</h3> <p>A lunar lander game. Control thrust against gravity to touch down gently on the ground before fuel runs out.</p>
-65522,MissileCommand,<h3>MissileCommand</h3> <p>A Missile Command-style defense game. Incoming missiles fall toward cities and must be intercepted before they land.</p>
-65523,Pachinko,"<h3>Pachinko</h3> <p>A pachinko-style drop game. A ball falls through pegs and lands in a scoring slot, with slots worth different points.</p>"
-65524,Pinball,"<h3>Pinball</h3> <p>A pinball table. Flippers and bumpers keep the ball in play, racking up score before it drains.</p>"
-65525,Pong,"<h3>Pong</h3> <p>The classic two-paddle Pong. Keep the ball in play against an approaching ball that speeds up over time, with a limited number of lives.</p>"
-65526,QuickDraw,"<h3>QuickDraw</h3> <p>A quick-draw reaction duel. Wait for the signal, then react faster than the opponent to win.</p>"
-65527,RhythmTap,"<h3>RhythmTap</h3> <p>A rhythm game with four lanes. Notes approach in time with the music and must be tapped as they arrive, scored as perfect, good, or missed.</p>"
-65528,Shuffleboard,<h3>Shuffleboard</h3> <p>A shuffleboard game. Slide a puck down the board aiming for the highest-scoring zone without overshooting.</p>
-65529,Sprint,<h3>Sprint</h3> <p>A side-scrolling sprint race. Build up speed and jump hurdles while staying ahead of a pursuer that gets faster over time.</p>
-65530,Submarine,<h3>Submarine</h3> <p>A submarine survival game. Dive and surface to manage oxygen while dodging mines that explode after a fuse runs out.</p>
-65531,Test,"<h3>Test</h3> <p>An internal test scene used for trying out visuals and audio during development, not a game.</p>"
-65532,TowerDefense,"<h3>TowerDefense</h3> <p>A simple tower defense game. A fixed tower automatically fires at enemies advancing toward it, which get faster and tougher over time.</p>"
-65533,TreasureHunt,"<h3>TreasureHunt</h3> <p>A metal-detector style treasure hunt. Move a cursor over hidden treasure, using proximity to home in, then dig once close enough.</p>"
-65534,TugOfWar,"<h3>TugOfWar</h3> <p>A tug-of-war game. Pull against a CPU opponent that pulls harder each round, trying to drag the rope to your side.</p>"
-65535,WhackAMole,"<h3>WhackAMole</h3> <p>A whack-a-mole game. Moles light up briefly and must be hit before time runs out, with more moles and faster spawns as the round goes on.</p>"
+301,AsteroidsZ,"<h3>AsteroidsZ</h3> <p>A take on Asteroids. Rocks drift through space and break into smaller, faster pieces when shot, down to nothing, while the player dodges and clears the field.</p>"
+302,Blackjack,<h3>Blackjack</h3> <p>Classic casino blackjack against a dealer that stands on 17. Draw cards trying to get as close to 21 as possible without going over.</p>
+303,Bomberman,<h3>Bomberman</h3> <p>A Bomberman-style game. Place bombs with a randomized fuse and blast radius to clear the board.</p>
+304,Breakout,"<h3>Breakout</h3> <p>The classic brick-breaker. Bounce a ball off a paddle to smash rows of bricks, with tougher bricks taking multiple hits.</p>"
+305,Cars,"<h3>Cars</h3> <p>A top-down driving game. Steer a car around a scrolling world, dodging obstacles.</p>"
+306,CentipedeZ,"<h3>CentipedeZ</h3> <p>A Centipede-style game. A segmented chain advances toward the player, getting faster and longer each wave, and must be shot apart.</p>"
+307,Drag,<h3>Drag</h3> <p>A reaction-based drag race. Aim left or right and react at the right moment to launch off the line.</p>
+308,Fishing,"<h3>Fishing</h3> <p>A fishing game. Cast a line and wait for a bite, then reel in within a time limit before the fish gets away — bigger fish pull harder and are worth more.</p>"
+309,Frogger,"<h3>Frogger</h3> <p>A Frogger-style road and river crossing. Hop across lanes of traffic and hazards, timing moves to avoid getting hit, with more lanes and faster hazards each level.</p>"
+310,LunarLander,<h3>LunarLander</h3> <p>A lunar lander game. Control thrust against gravity to touch down gently on the ground before fuel runs out.</p>
+311,MissileCommand,<h3>MissileCommand</h3> <p>A Missile Command-style defense game. Incoming missiles fall toward cities and must be intercepted before they land.</p>
+312,Pachinko,"<h3>Pachinko</h3> <p>A pachinko-style drop game. A ball falls through pegs and lands in a scoring slot, with slots worth different points.</p>"
+313,Pinball,"<h3>Pinball</h3> <p>A pinball table. Flippers and bumpers keep the ball in play, racking up score before it drains.</p>"
+314,Pong,"<h3>Pong</h3> <p>The classic two-paddle Pong. Keep the ball in play against an approaching ball that speeds up over time, with a limited number of lives.</p>"
+315,QuickDraw,"<h3>QuickDraw</h3> <p>A quick-draw reaction duel. Wait for the signal, then react faster than the opponent to win.</p>"
+316,RhythmTap,"<h3>RhythmTap</h3> <p>A rhythm game with four lanes. Notes approach in time with the music and must be tapped as they arrive, scored as perfect, good, or missed.</p>"
+317,Shuffleboard,<h3>Shuffleboard</h3> <p>A shuffleboard game. Slide a puck down the board aiming for the highest-scoring zone without overshooting.</p>
+318,Sprint,<h3>Sprint</h3> <p>A side-scrolling sprint race. Build up speed and jump hurdles while staying ahead of a pursuer that gets faster over time.</p>
+319,Submarine,<h3>Submarine</h3> <p>A submarine survival game. Dive and surface to manage oxygen while dodging mines that explode after a fuse runs out.</p>
+320,Test,"<h3>Test</h3> <p>An internal test scene used for trying out visuals and audio during development, not a game.</p>"
+321,TowerDefense,"<h3>TowerDefense</h3> <p>A simple tower defense game. A fixed tower automatically fires at enemies advancing toward it, which get faster and tougher over time.</p>"
+322,TreasureHunt,"<h3>TreasureHunt</h3> <p>A metal-detector style treasure hunt. Move a cursor over hidden treasure, using proximity to home in, then dig once close enough.</p>"
+323,TugOfWar,"<h3>TugOfWar</h3> <p>A tug-of-war game. Pull against a CPU opponent that pulls harder each round, trying to drag the rope to your side.</p>"
+324,WhackAMole,"<h3>WhackAMole</h3> <p>A whack-a-mole game. Moles light up briefly and must be hit before time runs out, with more moles and faster spawns as the round goes on.</p>"
+325,Highway2D,<h3>Highway2D</h3> <p>A highway driving game. Oncoming cars approach down the road and must be dodged.</p>
+326,Maze2D,<h3>Maze2D</h3> <p>A top-down maze game. Navigate a procedurally built maze of walls to find the way out.</p>
+327,Shooter2D,"<h3>Shooter2D</h3> <p>A lane-based shooting game. Aim across a lane and hit targets as they approach, with speed and spawn rate increasing over time.</p>"
+328,Snake2D,<h3>Snake2D</h3> <p>The classic snake game. Steer a growing snake around an open world to eat food without running into its own tail.</p>
+329,SpaceInvaders2D,"<h3>SpaceInvaders2D</h3> <p>A Space Invaders-style game. Rows of descending invaders march side to side and must be shot down before they reach the ground, with more columns and faster descents each level.</p>"

@@ -17,13 +17,8 @@
 	<a onclick="loadGame({{ gid }})">{{ name }}</a>
 	{% endfor %}
 
-	<h3>2D</h3>
-	{% for gid, name in drafts2d %}
-	<a onclick="loadGame({{ gid }})">{{ name }}</a>
-	{% endfor %}
-
-	<h3>Drafts</h3>
-	{% for gid, name in drafts %}
+	<h3>Extra</h3>
+	{% for gid, name in extras %}
 	<a onclick="loadGame({{ gid }})">{{ name }}</a>
 	{% endfor %}
 </nav>

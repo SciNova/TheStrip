@@ -62,7 +62,7 @@ const RANK_SEGMENTS = [
 export class Simon extends Game {
 	constructor(system) {
 		super('Simon', system);
-		this.id = Library.SIMON;
+		this.id = Library.AppID.SIMON;
 		this.init();
 	}
 
