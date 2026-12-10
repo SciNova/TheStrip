@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 import { System } from '../../core/System.js';
@@ -14,7 +15,7 @@ const MIN_BRIGHTNESS = 0.2;
 export class Test extends Game {
 	constructor(system) {
 		super('Test', system);
-		this.id = GameId.DRAFT_TEST;
+		this.id = Library.DRAFT_TEST;
 		this.faggotsTracker = new Tracker(this.audio);
 		this.faggotsPlaying = false;
 		this.thumbknackTracker = new Tracker(this.audio);

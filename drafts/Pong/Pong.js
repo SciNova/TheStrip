@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -16,7 +17,7 @@ export class Pong extends Game {
 
 	constructor(system) {
 		super('Pong', system);
-		this.id = GameId.DRAFT_PONG;
+		this.id = Library.DRAFT_PONG;
 		this.stage = PongStage.PLAYING;
 		this.paddlePos = this.resolution / 2.0;
 		this.paddleDir = 0;

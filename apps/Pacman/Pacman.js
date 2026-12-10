@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 
@@ -184,7 +185,7 @@ export class Pacman extends Game {
 
 	constructor(system) {
 		super('Pacman', system);
-		this.id = GameId.PACMAN;
+		this.id = Library.PACMAN;
 		this.init();
 	}
 

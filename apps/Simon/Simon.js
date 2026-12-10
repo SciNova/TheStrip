@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 import { Note, Scale } from '../../core/audio/Note.js';
@@ -20,13 +21,13 @@ const TONE_CHANNEL = Audio.CHANNELS - 1;
 const FAIL_NOTE = Note.C2;
 const FAIL_DURATION = 0.4;
 
-const COLORS = 4;
-const COLOR_LIST = [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW].slice(0, COLORS);
-const DARK_COLOR_LIST = [Color.DARK_RED, Color.DARK_GREEN, Color.DARK_BLUE, Color.DARK_YELLOW].slice(0, COLORS);
-const PRESS_LIST = [Command.A_PRESS, Command.B_PRESS, Command.C_PRESS, Command.D_PRESS].slice(0, COLORS);
-const RELEASE_LIST = [Command.A_RELEASE, Command.B_RELEASE, Command.C_RELEASE, Command.D_RELEASE].slice(0, COLORS);
+const COLOR_LIST = [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW];
+const DARK_COLOR_LIST = [Color.DARK_RED, Color.DARK_GREEN, Color.DARK_BLUE, Color.DARK_YELLOW];
+const PRESS_LIST = [Command.A_PRESS, Command.B_PRESS, Command.C_PRESS, Command.D_PRESS];
+const RELEASE_LIST = [Command.A_RELEASE, Command.B_RELEASE, Command.C_RELEASE, Command.D_RELEASE];
 
 const SimonStage = Object.freeze({
+	SELECT: 'SELECT',
 	PROGRESS: 'PROGRESS',
 	PLAYBACK: 'PLAYBACK',
 	INPUT: 'INPUT',
@@ -61,7 +62,7 @@ const RANK_SEGMENTS = [
 export class Simon extends Game {
 	constructor(system) {
 		super('Simon', system);
-		this.id = GameId.SIMON;
+		this.id = Library.SIMON;
 		this.init();
 	}
 
@@ -72,12 +73,14 @@ export class Simon extends Game {
 		this.progressBar.blend = true;
 		this.level = 1;
 		this.rank = 1;
-		this.stage = SimonStage.PLAYBACK;
 		this.step = 1;
 		this.inputStartTime = 0.0;
 		this.inputColor = 0;
 		this.noteSetIndex = 0;
-		this._startLevel();
+		this.colors = 4;
+		this.selected = 0;
+		this.built = false;
+		this.stage = SimonStage.SELECT;
 	}
 
 	get entryDuration() {
@@ -93,15 +96,19 @@ export class Simon extends Game {
 	}
 
 	buildStage() {
-		if (this.time > 0) {
+		if (this.built) {
 			return;
 		}
+		if (this.stage === SimonStage.SELECT) {
+			return;
+		}
+		this.built = true;
 		let runColor = null;
 		let runLength = 0;
 		for (let i = 0; i < TOTAL_LEVELS; i++) {
 			let color;
 			do {
-				color = COLOR_LIST[Math.floor(this.system.random() * COLORS)];
+				color = COLOR_LIST[Math.floor(this.system.random() * this.colors)];
 			} while (color === runColor && runLength >= MAX_REPEAT);
 			if (color === runColor) {
 				runLength += 1;
@@ -114,8 +121,8 @@ export class Simon extends Game {
 	}
 
 	_display(color) {
-		const section = Math.floor(this.resolution / COLORS);
-		for (let idx = 0; idx < COLORS; idx++) {
+		const section = Math.floor(this.resolution / this.colors);
+		for (let idx = 0; idx < this.colors; idx++) {
 			for (let i = idx * section; i < (idx + 1) * section; i++) {
 				this.pixels[i] = DARK_COLOR_LIST[idx];
 			}
@@ -135,6 +142,30 @@ export class Simon extends Game {
 		}
 	}
 
+	_renderSelect() {
+		const unit = Math.floor(this.resolution / 7);
+		const leftPad = Math.floor((this.resolution - 7 * unit) / 2);
+		for (let i = 0; i < this.resolution; i++) {
+			this.pixels[i] = 0x000000;
+		}
+		this._drawSelectEntry(leftPad + 1 * unit, 2 * unit, 4, this.selected === 0);
+		this._drawSelectEntry(leftPad + 4 * unit, 2 * unit, 3, this.selected === 1);
+	}
+
+	_drawSelectEntry(x, w, count, selected) {
+		const base = Math.floor(w / count);
+		const rem = w - base * count;
+		let cx = x;
+		for (let i = 0; i < count; i++) {
+			const cw = base + (i < rem ? 1 : 0);
+			const c = selected ? COLOR_LIST[i] : DARK_COLOR_LIST[i];
+			for (let px = cx; px < cx + cw; px++) {
+				this.pixels[px] = c;
+			}
+			cx += cw;
+		}
+	}
+
 	_startLevel() {
 		this.stage = SimonStage.PROGRESS;
 		this.inputStartTime = 0.0;
@@ -147,6 +178,11 @@ export class Simon extends Game {
 	loop() {
 		super.loop();
 		if (this.delayTime > 0.0) {
+			return;
+		}
+
+		if (this.stage === SimonStage.SELECT) {
+			this._renderSelect();
 			return;
 		}
 
@@ -205,6 +241,20 @@ export class Simon extends Game {
 		}
 		if (command === Command.NEXT_SHORT_PRESS) {
 			this.noteSetIndex = (this.noteSetIndex + 1) % Scales.length;
+			return;
+		}
+
+		if (this.stage === SimonStage.SELECT) {
+			if (command === Command.A_PRESS || command === Command.B_PRESS ||
+			    command === Command.LEFT_PRESS || command === Command.RIGHT_PRESS ||
+			    command === Command.UP_PRESS || command === Command.DOWN_PRESS) {
+				this.selected = 1 - this.selected;
+			} else if (command === Command.C_PRESS || command === Command.D_PRESS ||
+			           command === Command.FIRE_PRESS || command === Command.FIRE2_PRESS) {
+				this.colors = this.selected === 0 ? 4 : 3;
+				this.stage = SimonStage.PROGRESS;
+				this._startLevel();
+			}
 			return;
 		}
 

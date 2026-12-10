@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 
@@ -17,7 +18,7 @@ const MODE_COUNT = Object.keys(SignMode).length;
 export class Sign extends Game {
 	constructor(system) {
 		super('Sign', system);
-		this.id = GameId.SIGN;
+		this.id = Library.SIGN;
 		this.init();
 	}
 

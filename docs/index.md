@@ -1,7 +1,7 @@
 # The Strip
 
 
-[Games](Library.md)
+[Library](Library.md)
 
 [User Manual](UserManual.md)
 
@@ -109,3 +109,21 @@ An arcade pad with four buttons: red, green, blue, and yellow.
 * Independent Units: Each gaming system operates autonomously.
 * Scalability: Multiple complete systems can be deployed side‑by‑side, bowling‑lane style, with Arcade Pads.
 * Example (10‑lane setup): 10× Strip4M, 20× Arcade Pads.
+
+
+## Strip mobile app
+
+Optional BLE companion with three screens: **Pad**, **Customize**, and **Update**.
+
+### Pad
+
+The same buttons as a physical pad, tapped on screen.
+
+### Customize
+
+Chooses which apps and games appear in the strip's menu.
+
+### Update
+
+Updates the strip's firmware.
+

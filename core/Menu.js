@@ -67,10 +67,11 @@ export class Menu {
 			{ name: 'Pacman', color: 0xEEEE88 },
 			{ name: 'Race', color: 0xC89DC8 },
 			{ name: 'Simon', color: 0x2D602D },
-			{ name: 'Simon3', color: 0x2D602D },
 			{ name: 'Slots', color: 0xBBA570 },
 			{ name: 'Stack', color: 0x111177 },
-			{ name: 'Stack4', color: 0x111177 },
+			{ name: 'Golf', color: 0x2E7D32 },
+			{ name: 'MemoryMatch', color: 0xC2A14D },
+			{ name: 'Shooters', color: 0x5E8C61 },
 		];
 		this.selected = 0;
 		this.slideFrom = 0;

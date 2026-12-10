@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -23,7 +24,7 @@ export class CentipedeZ extends Game {
 
 	constructor(system) {
 		super('CentipedeZ', system);
-		this.id = GameId.DRAFT_CENTIPEDE_Z;
+		this.id = Library.DRAFT_CENTIPEDE_Z;
 		this.wave = 0;
 		this.score = 0;
 		this.lives = CentipedeZ.MAX_LIVES;

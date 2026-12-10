@@ -2,7 +2,8 @@ import { Command } from './Command.js';
 import { Clock } from './Clock.js';
 import { Strip } from './Strip.js';
 import { Menu } from './Menu.js';
-import { GameId, GameState } from './Game.js';
+import { GameState } from './Game.js';
+import { Library } from './Library.js';
 import { Audio } from './audio/Audio.js';
 
 const MAX_LOG_LINES = 200;
@@ -30,7 +31,7 @@ export class System {
 		this.strip = new Strip(resolution);
 		this.game = null;
 		this.GAMES = null;
-		this.games = new Array(Math.max(...Object.values(GameId)) + 1).fill(null);
+		this.games = new Array(Math.max(...Object.values(Library)) + 1).fill(null);
 		this.menu = new Menu(this);
 		this.uptime = 0.0;
 		this.state = SystemState.OFF;

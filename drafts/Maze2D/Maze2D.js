@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -34,7 +35,7 @@ export class Maze2D extends Game {
 
 	constructor(system) {
 		super('Maze2D', system);
-		this.id = GameId.DRAFT_MAZE_2D;
+		this.id = Library.DRAFT_MAZE_2D;
 		this.level = 0;
 		this.gridSize = Maze2D.MIN_GRID;
 		this._buildMaze();

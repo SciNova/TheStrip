@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { GameState } from '../../core/Game.js';
@@ -8,9 +9,13 @@ import { Shape } from '../../core/graphics/Shape.js';
 import { Alignment } from '../../core/graphics/Alignment.js';
 import { EdgeMode } from '../../core/graphics/EdgeMode.js';
 
-const COLORS = 3;
-const COLOR_LIST = [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW].slice(0, COLORS);
-const COMMAND_LIST = [Command.A, Command.B, Command.C, Command.D].slice(0, COLORS);
+const COLOR_LIST = [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW];
+const DARK_COLOR_LIST = [Color.DARK_RED, Color.DARK_GREEN, Color.DARK_BLUE, Color.DARK_YELLOW];
+
+const StackStage = Object.freeze({
+	SELECT: 'SELECT',
+	PLAYING: 'PLAYING',
+});
 
 class Dot extends Shape {
 	static EXPLOSION_DIAMETER = 21;
@@ -133,7 +138,7 @@ class Snake {
 		for (let n = 0; n < numDots; n++) {
 			let color = null;
 			while (color === null || color === prevColor) {
-				color = COLOR_LIST[Math.floor(this.game.system.random() * COLORS)];
+				color = COLOR_LIST[Math.floor(this.game.system.random() * this.game.colors)];
 			}
 			const gap = this.game.system.random() < (gapFloat - lowGap) ? highGap : lowGap;
 			this.dots.push(new Dot(this.game, color, gap));
@@ -162,7 +167,7 @@ export class Stack extends Game {
 
 	constructor(system) {
 		super('Stack', system);
-		this.id = GameId.STACK;
+		this.id = Library.STACK;
 		this.init();
 	}
 
@@ -171,6 +176,9 @@ export class Stack extends Game {
 		this.snake = new Snake(this);
 		this.bullets = [];
 		this.snakePositionRemainder = 0.0;
+		this.colors = 3;
+		this.selected = 0;
+		this.stage = StackStage.SELECT;
 		const note = Scale.MAJOR[Math.floor(this.system.random() * Scale.MAJOR.length)];
 		this.audio.playNote(note, undefined, 1.0);
 	}
@@ -185,9 +193,36 @@ export class Stack extends Game {
 	}
 
 	buildStage() {
+		if (this.stage === StackStage.SELECT) {
+			return;
+		}
 		this.snake.build(this.level);
 		this.snakePositionRemainder = 0.0;
 		this.bullets = [];
+	}
+
+	_renderSelect() {
+		const unit = Math.floor(this.resolution / 7);
+		const leftPad = Math.floor((this.resolution - 7 * unit) / 2);
+		for (let i = 0; i < this.resolution; i++) {
+			this.pixels[i] = 0x000000;
+		}
+		this._drawSelectEntry(leftPad + 1 * unit, 2 * unit, 3, this.selected === 0);
+		this._drawSelectEntry(leftPad + 4 * unit, 2 * unit, 4, this.selected === 1);
+	}
+
+	_drawSelectEntry(x, w, count, selected) {
+		const base = Math.floor(w / count);
+		const rem = w - base * count;
+		let cx = x;
+		for (let i = 0; i < count; i++) {
+			const cw = base + (i < rem ? 1 : 0);
+			const c = selected ? COLOR_LIST[i] : DARK_COLOR_LIST[i];
+			for (let px = cx; px < cx + cw; px++) {
+				this.pixels[px] = c;
+			}
+			cx += cw;
+		}
 	}
 
 	render() {
@@ -209,6 +244,11 @@ export class Stack extends Game {
 		super.loop();
 
 		if (this.delayTime > 0.0) {
+			return;
+		}
+
+		if (this.stage === StackStage.SELECT) {
+			this._renderSelect();
 			return;
 		}
 
@@ -299,10 +339,36 @@ export class Stack extends Game {
 	}
 
 	handleInput(pad, command) {
-		const index = COMMAND_LIST.indexOf(command);
-		if (index === -1) {
+		if (this.stage === StackStage.SELECT) {
+			if (command === Command.A || command === Command.B ||
+			    command === Command.LEFT || command === Command.RIGHT ||
+			    command === Command.UP || command === Command.DOWN) {
+				this.selected = 1 - this.selected;
+			} else if (command === Command.C || command === Command.D ||
+			           command === Command.FIRE || command === Command.FIRE2) {
+				this.colors = this.selected === 0 ? 3 : 4;
+				this.stage = StackStage.PLAYING;
+			}
 			return;
 		}
+
+		let index;
+		if (command === Command.A) {
+			index = 0;
+		} else if (command === Command.B) {
+			index = 1;
+		} else if (command === Command.C) {
+			index = 2;
+		} else if (command === Command.D) {
+			index = 3;
+		} else {
+			return;
+		}
+
+		if (index >= this.colors) {
+			return;
+		}
+
 		this.bullets.push(new Bullet(this, COLOR_LIST[index]));
 		this.audio.play(SystemSound.SHOOT);
 	}

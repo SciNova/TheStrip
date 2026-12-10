@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="docPage">
+<h2>Customize</h2>
+
+<form id="saveForm" method="post" action="/customize">
+	<input type="hidden" name="apps" id="appsInput">
+	<button type="submit">Save to NVRAM</button>
+	<button type="submit" id="resetBtn">Reset</button>
+</form>
+
+<ul id="selectedList"></ul>
+
+<script>
+	const CUSTOMIZE_ITEMS = [
+	{% for gid, name, desc in apps + games %}
+		{ gid: {{ gid }}, name: {{ name|tojson }}, desc: {{ desc|tojson }} },
+	{% endfor %}
+	];
+	const SELECTED_ORDER = {{ selected|tojson }};
+
+	const selectedList = document.getElementById('selectedList');
+	const saveForm = document.getElementById('saveForm');
+	const appsInput = document.getElementById('appsInput');
+	const TOTAL = CUSTOMIZE_ITEMS.length;
+
+	function makeRow({ gid, name, desc }, checked) {
+		const li = document.createElement('li');
+		li.dataset.gid = gid;
+		li.innerHTML = `<input type="checkbox" class="selectToggle" ${checked ? 'checked' : ''}><button type="button" class="moveUp">&#9650;</button><button type="button" class="moveDown">&#9660;</button><span class="name">${name}</span><div class="desc" style="display:none">${desc}</div>`;
+		return li;
+	}
+
+	function updateButtons() {
+		const rows = [...selectedList.children];
+		const checkedCount = rows.filter(r => r.querySelector('.selectToggle').checked).length;
+		rows.forEach((r, i) => {
+			r.querySelector('.moveUp').disabled = i === 0;
+			r.querySelector('.moveDown').disabled = i === rows.length - 1;
+			const t = r.querySelector('.selectToggle');
+			t.disabled = t.checked && checkedCount === 1;
+		});
+	}
+
+	function handleClick(e) {
+		const row = e.target.closest('li');
+		if (!row) return;
+		if (e.target.classList.contains('moveUp')) {
+			const p = row.previousElementSibling;
+			if (p) row.parentNode.insertBefore(row, p);
+			updateButtons();
+		} else if (e.target.classList.contains('moveDown')) {
+			const n = row.nextElementSibling;
+			if (n) row.parentNode.insertBefore(n, row);
+			updateButtons();
+		} else if (e.target.classList.contains('name')) {
+			const d = row.querySelector('.desc');
+			d.style.display = d.style.display === 'none' ? '' : 'none';
+		}
+	}
+
+	function handleChange(e) {
+		if (!e.target.classList.contains('selectToggle')) return;
+		updateButtons();
+	}
+
+	let orderedItems = CUSTOMIZE_ITEMS;
+	let isSelected = () => true;
+	if (SELECTED_ORDER) {
+		const itemsByGid = new Map(CUSTOMIZE_ITEMS.map(item => [item.gid, item]));
+		const selectedGids = new Set(SELECTED_ORDER);
+		const selectedItems = SELECTED_ORDER.map(gid => itemsByGid.get(gid)).filter(Boolean);
+		const unselectedItems = CUSTOMIZE_ITEMS.filter(item => !selectedGids.has(item.gid));
+		orderedItems = selectedItems.concat(unselectedItems);
+		isSelected = (item) => selectedGids.has(item.gid);
+	}
+
+	for (const item of orderedItems) selectedList.appendChild(makeRow(item, isSelected(item)));
+	updateButtons();
+
+	selectedList.addEventListener('click', handleClick);
+	selectedList.addEventListener('change', handleChange);
+
+	window.getSelectedIds = () => [...selectedList.children].filter(li => li.querySelector('.selectToggle').checked).map(li => parseInt(li.dataset.gid, 10));
+
+	saveForm.addEventListener('submit', (e) => {
+		if (e.submitter && e.submitter.id === 'resetBtn') {
+			appsInput.value = JSON.stringify(CUSTOMIZE_ITEMS.map(item => item.gid));
+			return;
+		}
+		const ids = window.getSelectedIds();
+		const arr = new Array(TOTAL).fill(null);
+		ids.forEach((id, i) => arr[i] = id);
+		appsInput.value = JSON.stringify(arr);
+	});
+</script>
+
+<div>
+    <h2>2D</h2>
+    {% for gid, name, desc in drafts2d %}<div>{{ desc|safe }}</div>{% endfor %}
+    <h2>Drafts</h2>
+    {% for gid, name, desc in drafts %}<div>{{ desc|safe }}</div>{% endfor %}
+</div>
+</div>
+{% endblock %}

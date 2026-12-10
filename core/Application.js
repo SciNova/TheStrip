@@ -1,15 +1,13 @@
-import { GameId } from './Game.js';
+import { Library } from './Library.js';
 
 // Every game, already linked in - same as every game header being
 // #include-d into the MCU sketch. Nothing is ever loaded at runtime;
 // System.load() just picks one of these already-resolved classes.
-import { ColorLight } from '../apps/ColorLight/ColorLight.js';
 import { MoodLight } from '../apps/MoodLight/MoodLight.js';
 import { Dices } from '../apps/Dices/Dices.js';
 import { Timer } from '../apps/Timer/Timer.js';
 import { Sign } from '../apps/Sign/Sign.js';
 import { Signaler } from '../apps/Signaler/Signaler.js';
-import { Clock } from '../apps/Clock/Clock.js';
 import { DemoScene } from '../apps/DemoScene/DemoScene.js';
 import { Darts } from '../apps/Darts/Darts.js';
 import { Dino } from '../apps/Dino/Dino.js';
@@ -17,16 +15,14 @@ import { FlappyBird } from '../apps/FlappyBird/FlappyBird.js';
 import { Pacman } from '../apps/Pacman/Pacman.js';
 import { Race } from '../apps/Race/Race.js';
 import { Simon } from '../apps/Simon/Simon.js';
-import { Simon3 } from '../apps/Simon3/Simon3.js';
 import { Slots } from '../apps/Slots/Slots.js';
 import { Stack } from '../apps/Stack/Stack.js';
-import { Stack4 } from '../apps/Stack4/Stack4.js';
+import { Golf } from '../apps/Golf/Golf.js';
+import { MemoryMatch } from '../apps/MemoryMatch/MemoryMatch.js';
+import { Shooters } from '../apps/Shooters/Shooters.js';
 
 import { Bomberman } from '../drafts/Bomberman/Bomberman.js';
 import { Breakout } from '../drafts/Breakout/Breakout.js';
-import { Golf } from '../drafts/Golf/Golf.js';
-import { MemoryMatch } from '../drafts/MemoryMatch/MemoryMatch.js';
-import { Shooters } from '../drafts/Shooters/Shooters.js';
 import { Test } from '../drafts/Test/Test.js';
 import { AsteroidsZ } from '../drafts/AsteroidsZ/AsteroidsZ.js';
 import { Blackjack } from '../drafts/Blackjack/Blackjack.js';
@@ -56,57 +52,53 @@ import { Snake2D } from '../drafts/Snake2D/Snake2D.js';
 import { SpaceInvaders2D } from '../drafts/SpaceInvaders2D/SpaceInvaders2D.js';
 
 const GAMES = {
-	[GameId.COLOR_LIGHT]: ColorLight,
-	[GameId.MOODLIGHT]: MoodLight,
-	[GameId.DICES]: Dices,
-	[GameId.TIMER]: Timer,
-	[GameId.SIGN]: Sign,
-	[GameId.SIGNALER]: Signaler,
-	[GameId.CLOCK]: Clock,
-	[GameId.DEMO_SCENE]: DemoScene,
-	[GameId.DARTS]: Darts,
-	[GameId.DINO]: Dino,
-	[GameId.FLAPPY_BIRD]: FlappyBird,
-	[GameId.PACMAN]: Pacman,
-	[GameId.RACE]: Race,
-	[GameId.SIMON]: Simon,
-	[GameId.SIMON3]: Simon3,
-	[GameId.SLOTS]: Slots,
-	[GameId.STACK]: Stack,
-	[GameId.STACK4]: Stack4,
+	[Library.MOOD_LIGHT]: MoodLight,
+	[Library.DICES]: Dices,
+	[Library.TIMER]: Timer,
+	[Library.SIGN]: Sign,
+	[Library.SIGNALER]: Signaler,
+	[Library.DEMO_SCENE]: DemoScene,
+	[Library.DARTS]: Darts,
+	[Library.DINO]: Dino,
+	[Library.FLAPPY_BIRD]: FlappyBird,
+	[Library.PACMAN]: Pacman,
+	[Library.RACE]: Race,
+	[Library.SIMON]: Simon,
+	[Library.SLOTS]: Slots,
+	[Library.STACK]: Stack,
+	[Library.GOLF]: Golf,
+	[Library.MEMORY_MATCH]: MemoryMatch,
+	[Library.SHOOTERS]: Shooters,
 
-	[GameId.DRAFT_BOMBERMAN]: Bomberman,
-	[GameId.DRAFT_BREAKOUT]: Breakout,
-	[GameId.DRAFT_GOLF]: Golf,
-	[GameId.DRAFT_MEMORY_MATCH]: MemoryMatch,
-	[GameId.DRAFT_SHOOTERS]: Shooters,
-	[GameId.DRAFT_TEST]: Test,
-	[GameId.DRAFT_ASTEROIDS_Z]: AsteroidsZ,
-	[GameId.DRAFT_BLACKJACK]: Blackjack,
-	[GameId.DRAFT_CARS]: Cars,
-	[GameId.DRAFT_CENTIPEDE_Z]: CentipedeZ,
-	[GameId.DRAFT_DRAG]: Drag,
-	[GameId.DRAFT_FISHING]: Fishing,
-	[GameId.DRAFT_FROGGER]: Frogger,
-	[GameId.DRAFT_LUNAR_LANDER]: LunarLander,
-	[GameId.DRAFT_MISSILE_COMMAND]: MissileCommand,
-	[GameId.DRAFT_PACHINKO]: Pachinko,
-	[GameId.DRAFT_PINBALL]: Pinball,
-	[GameId.DRAFT_PONG]: Pong,
-	[GameId.DRAFT_QUICK_DRAW]: QuickDraw,
-	[GameId.DRAFT_RHYTHM_TAP]: RhythmTap,
-	[GameId.DRAFT_SHUFFLEBOARD]: Shuffleboard,
-	[GameId.DRAFT_SPRINT]: Sprint,
-	[GameId.DRAFT_SUBMARINE]: Submarine,
-	[GameId.DRAFT_TOWER_DEFENSE]: TowerDefense,
-	[GameId.DRAFT_TREASURE_HUNT]: TreasureHunt,
-	[GameId.DRAFT_TUG_OF_WAR]: TugOfWar,
-	[GameId.DRAFT_WHACK_A_MOLE]: WhackAMole,
-	[GameId.DRAFT_HIGHWAY_2D]: Highway2D,
-	[GameId.DRAFT_MAZE_2D]: Maze2D,
-	[GameId.DRAFT_SHOOTER_2D]: Shooter2D,
-	[GameId.DRAFT_SNAKE_2D]: Snake2D,
-	[GameId.DRAFT_SPACE_INVADERS_2D]: SpaceInvaders2D,
+	[Library.DRAFT_BOMBERMAN]: Bomberman,
+	[Library.DRAFT_BREAKOUT]: Breakout,
+	[Library.DRAFT_TEST]: Test,
+	[Library.DRAFT_ASTEROIDS_Z]: AsteroidsZ,
+	[Library.DRAFT_BLACKJACK]: Blackjack,
+	[Library.DRAFT_CARS]: Cars,
+	[Library.DRAFT_CENTIPEDE_Z]: CentipedeZ,
+	[Library.DRAFT_DRAG]: Drag,
+	[Library.DRAFT_FISHING]: Fishing,
+	[Library.DRAFT_FROGGER]: Frogger,
+	[Library.DRAFT_LUNAR_LANDER]: LunarLander,
+	[Library.DRAFT_MISSILE_COMMAND]: MissileCommand,
+	[Library.DRAFT_PACHINKO]: Pachinko,
+	[Library.DRAFT_PINBALL]: Pinball,
+	[Library.DRAFT_PONG]: Pong,
+	[Library.DRAFT_QUICK_DRAW]: QuickDraw,
+	[Library.DRAFT_RHYTHM_TAP]: RhythmTap,
+	[Library.DRAFT_SHUFFLEBOARD]: Shuffleboard,
+	[Library.DRAFT_SPRINT]: Sprint,
+	[Library.DRAFT_SUBMARINE]: Submarine,
+	[Library.DRAFT_TOWER_DEFENSE]: TowerDefense,
+	[Library.DRAFT_TREASURE_HUNT]: TreasureHunt,
+	[Library.DRAFT_TUG_OF_WAR]: TugOfWar,
+	[Library.DRAFT_WHACK_A_MOLE]: WhackAMole,
+	[Library.DRAFT_HIGHWAY_2D]: Highway2D,
+	[Library.DRAFT_MAZE_2D]: Maze2D,
+	[Library.DRAFT_SHOOTER_2D]: Shooter2D,
+	[Library.DRAFT_SNAKE_2D]: Snake2D,
+	[Library.DRAFT_SPACE_INVADERS_2D]: SpaceInvaders2D,
 };
 
 export class Application {

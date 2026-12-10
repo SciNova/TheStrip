@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 
@@ -180,7 +181,7 @@ export class Darts extends Game {
 
 	constructor(system) {
 		super('Darts', system);
-		this.id = GameId.DARTS;
+		this.id = Library.DARTS;
 		this.init();
 	}
 

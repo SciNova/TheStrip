@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound, SystemSample } from '../../core/audio/SystemSound.js';
@@ -173,7 +174,7 @@ export class Slots extends Game {
 
 	constructor(system) {
 		super('Slots', system);
-		this.id = GameId.SLOTS;
+		this.id = Library.SLOTS;
 		this.init();
 	}
 

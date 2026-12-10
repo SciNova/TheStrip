@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 import { Square } from '../../core/graphics/Square.js';
@@ -45,7 +46,7 @@ export class Timer extends Game {
 
 	constructor(system) {
 		super('Timer', system);
-		this.id = GameId.TIMER;
+		this.id = Library.TIMER;
 		this.init();
 		this.updateDisplay();
 	}

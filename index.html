@@ -5,66 +5,27 @@
 	<a href="/docs/">Documentation</a>
 	<a href="/files/">Files</a>
 	<a href="/products">Products</a>
+	<a href="/customize">Customize</a>
 
 	<h3>Apps</h3>
-	<a onclick="loadGame(GameId.COLOR_LIGHT)">ColorLight</a>
-	<a onclick="loadGame(GameId.MOODLIGHT)">MoodLight</a>
-	<a onclick="loadGame(GameId.DICES)">Dices</a>
-	<a onclick="loadGame(GameId.TIMER)">Timer</a>
-	<a onclick="loadGame(GameId.SIGN)">Sign</a>
-	<a onclick="loadGame(GameId.SIGNALER)">Signaler</a>
-	<a onclick="loadGame(GameId.CLOCK)">Clock</a>
+	{% for gid, name in apps %}
+	<a onclick="loadGame({{ gid }})">{{ name }}</a>
+	{% endfor %}
 
 	<h3>Games</h3>
-	<a onclick="loadGame(GameId.DEMO_SCENE)">DemoScene</a>
-	<a onclick="loadGame(GameId.DARTS)">Darts</a>
-	<a onclick="loadGame(GameId.DINO)">Dino</a>
-	<a onclick="loadGame(GameId.FLAPPY_BIRD)">FlappyBird</a>
-	<a onclick="loadGame(GameId.PACMAN)">Pacman</a>
-	<a onclick="loadGame(GameId.RACE)">Race</a>
-	<a onclick="loadGame(GameId.SIMON)">Simon</a>
-	<a onclick="loadGame(GameId.SIMON3)">Simon3</a>
-	<a onclick="loadGame(GameId.SLOTS)">Slots</a>
-	<a onclick="loadGame(GameId.STACK)">Stack</a>
-	<a onclick="loadGame(GameId.STACK4)">Stack4</a>
-
-	<h3>Devel</h3>
-	<a onclick="loadGame(GameId.DRAFT_BOMBERMAN)">Bomberman</a>
-	<a onclick="loadGame(GameId.DRAFT_BREAKOUT)">Breakout</a>
-	<a onclick="loadGame(GameId.DRAFT_GOLF)">Golf</a>
-	<a onclick="loadGame(GameId.DRAFT_MEMORY_MATCH)">MemoryMatch</a>
-	<a onclick="loadGame(GameId.DRAFT_SHOOTERS)">Shooters</a>
-	<a onclick="loadGame(GameId.DRAFT_TEST)">Test</a>
-
-	<h3>Drafts</h3>
-	<a onclick="loadGame(GameId.DRAFT_ASTEROIDS_Z)">AsteroidsZ</a>
-	<a onclick="loadGame(GameId.DRAFT_BLACKJACK)">Blackjack</a>
-	<a onclick="loadGame(GameId.DRAFT_CARS)">Cars</a>
-	<a onclick="loadGame(GameId.DRAFT_CENTIPEDE_Z)">CentipedeZ</a>
-	<a onclick="loadGame(GameId.DRAFT_DRAG)">Drag</a>
-	<a onclick="loadGame(GameId.DRAFT_FISHING)">Fishing</a>
-	<a onclick="loadGame(GameId.DRAFT_FROGGER)">Frogger</a>
-	<a onclick="loadGame(GameId.DRAFT_LUNAR_LANDER)">LunarLander</a>
-	<a onclick="loadGame(GameId.DRAFT_MISSILE_COMMAND)">MissileCommand</a>
-	<a onclick="loadGame(GameId.DRAFT_PACHINKO)">Pachinko</a>
-	<a onclick="loadGame(GameId.DRAFT_PINBALL)">Pinball</a>
-	<a onclick="loadGame(GameId.DRAFT_PONG)">Pong</a>
-	<a onclick="loadGame(GameId.DRAFT_QUICK_DRAW)">QuickDraw</a>
-	<a onclick="loadGame(GameId.DRAFT_RHYTHM_TAP)">RhythmTap</a>
-	<a onclick="loadGame(GameId.DRAFT_SHUFFLEBOARD)">Shuffleboard</a>
-	<a onclick="loadGame(GameId.DRAFT_SPRINT)">Sprint</a>
-	<a onclick="loadGame(GameId.DRAFT_SUBMARINE)">Submarine</a>
-	<a onclick="loadGame(GameId.DRAFT_TOWER_DEFENSE)">TowerDefense</a>
-	<a onclick="loadGame(GameId.DRAFT_TREASURE_HUNT)">TreasureHunt</a>
-	<a onclick="loadGame(GameId.DRAFT_TUG_OF_WAR)">TugOfWar</a>
-	<a onclick="loadGame(GameId.DRAFT_WHACK_A_MOLE)">WhackAMole</a>
+	{% for gid, name in games %}
+	<a onclick="loadGame({{ gid }})">{{ name }}</a>
+	{% endfor %}
 
 	<h3>2D</h3>
-	<a onclick="loadGame(GameId.DRAFT_HIGHWAY_2D)">Highway2D</a>
-	<a onclick="loadGame(GameId.DRAFT_MAZE_2D)">Maze2D</a>
-	<a onclick="loadGame(GameId.DRAFT_SHOOTER_2D)">Shooter2D</a>
-	<a onclick="loadGame(GameId.DRAFT_SNAKE_2D)">Snake2D</a>
-	<a onclick="loadGame(GameId.DRAFT_SPACE_INVADERS_2D)">SpaceInvaders2D</a>
+	{% for gid, name in drafts2d %}
+	<a onclick="loadGame({{ gid }})">{{ name }}</a>
+	{% endfor %}
+
+	<h3>Drafts</h3>
+	{% for gid, name in drafts %}
+	<a onclick="loadGame({{ gid }})">{{ name }}</a>
+	{% endfor %}
 </nav>
 
 <div id="app">
@@ -80,7 +41,7 @@
 				<button data-sys="2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
 				<button data-sys="3"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
 				<button data-sys="4"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-				<button data-sys="5"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
+				<button data-sys="5"><svg xmlns="http://www.w3.org/2000svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
 			</span>
 		</div>
 		<div id="pad"></div>
@@ -94,8 +55,8 @@
 			<span class="systemGroup">
 				<button data-sys="2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
 				<button data-sys="3"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-				<button data-sys="4"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-				<button data-sys="5"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
+				<button data-sys="4"><svg xmlns="http://www.w3.org/2000svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+				<button data-sys="5"><svg xmlns="http://www.w3.org/2000svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
 			</span>
 		</div>
 		<div id="pad2"></div>
@@ -119,9 +80,9 @@
 
 <script type="module">
 	import { Application } from '/browser/Application.js';
-	import { GameId } from '/core/Game.js';
+	import { Library } from '/core/Library.js';
 
-	window.GameId = GameId;
+	window.Library = Library;
 
 	const app = new Application();
 

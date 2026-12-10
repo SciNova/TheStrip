@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 
@@ -88,7 +89,7 @@ class Pointer {
 export class Drag extends Game {
 	constructor(system) {
 		super('Drag', system);
-		this.id = GameId.DRAFT_DRAG;
+		this.id = Library.DRAFT_DRAG;
 
 		const colors = [Color.CADET_BLUE, Color.DARK_SEA_GREEN, Color.INDIAN_RED, Color.MEDIUM_PURPLE];
 		const BLOCK_COUNT = 4;

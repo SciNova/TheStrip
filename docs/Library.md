@@ -2,23 +2,16 @@
 
 ## Apps
 
-### ColorLight
+### MoodLight
 
-A dual white/color mode lamp with smooth fades.
+An ambient lamp with white, color, and plasma modes.
 
 - Toggle (FIRE, A, B, C, D)
 - Level (UP/DOWN)
 - Mode (FIRE2)
-- Temperature (RIGHT/LEFT)
+- Temperature, hue, or speed (RIGHT/LEFT)
 
-### MoodLight
-
-An ambient plasma lamp with themes.
-
-- Theme (FIRE, FIRE2, A, B, C, D)
-- Speed (UP/DOWN, RIGHT/LEFT)
-
-Themes: sky, mature, fireplace
+Modes: white, color, sky, nature, fireplace
 
 ### Dices
 
@@ -92,11 +85,7 @@ Two players race side by side, going back and forth across the full length, each
 
 The classic Simon. Each level adds one more color to a growing sequence that plays back as lights and tones; the player repeats it by pressing the matching colors in order. A wrong press restarts the level; the progress bar climbs through bronze, silver, and gold thirds as levels go up.
 
-### Simon3
-
-![Simon3 icon](../apps/Simon3/Icon/icon.svg)
-
-A simpler 3-color Simon, otherwise identical.
+Plays in 4 colors by default, or 3 for an easier game. The choice is made on the start screen before each game.
 
 ### Slots
 
@@ -110,9 +99,7 @@ The player defends against an approaching line of colored pixels (snake) that dr
 
 When a bullet of the correct color is fired, the leading dot is removed and the snake shortens. If the bullet's color doesn't match the leading dot, it instead becomes a new dot added to the front of the snake, lengthening it and bringing it closer to the player. The snake's drift speed and number of dots increase with each level, while the gaps between dots decrease.
 
-### Stack4
-
-A harder 4-color Stack, otherwise identical.
+Plays in 3 colors by default, or 4 for a harder game. The choice is made on the start screen before each game.
 
 ## Drafts
 

@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Command } from '../../core/Command.js';
 import { Color } from '../../core/Color.js';
 import { Audio } from '../../core/audio/Audio.js';
@@ -16,7 +17,7 @@ const HORN_CHANNEL = Audio.CHANNELS - 1;
 export class Signaler extends Game {
 	constructor(system) {
 		super('Signaler', system);
-		this.id = GameId.SIGNALER;
+		this.id = Library.SIGNALER;
 		this.init();
 	}
 

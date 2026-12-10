@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+# Reads library.csv (the source of truth for game ids/names) and regenerates
+# core/Games.js: just the Games enum, as a Jinja template rather than a
+# separate template file.
+# Also updates library.csv descriptions from README.md.
+import csv
 import json
 import os
 from datetime import datetime
@@ -7,7 +13,10 @@ from jinja2 import ChoiceLoader, DictLoader
 from PIL import Image, ImageDraw, ImageFont
 import markdown
 
-app = Flask(__name__, template_folder='.', static_folder='.', static_url_path='')
+app = Flask(__name__, template_folder='.')
+
+# Make built-in 'len' available in all templates
+app.jinja_env.globals['len'] = len
 
 DOCS_SECTIONS = ['docs', 'log']
 DOCS_MD_EXTENSIONS = ['extra', 'toc']
@@ -139,7 +148,69 @@ GAME_SEARCH_DIRS = ['apps/{game}', 'drafts/{game}']
 
 @app.route('/')
 def index():
-	return render_template('index.html')
+	apps, games, drafts2d, drafts = [], [], [], []
+	with open('library.csv', newline='') as f:
+		reader = csv.reader(f)
+		for row in reader:
+			if row[0] == 'id':
+				continue
+			gid = int(row[0])
+			name = row[1]
+			if gid <= 100:
+				apps.append((gid, name))
+			elif gid <= 200:
+				games.append((gid, name))
+			elif gid <= 300:
+				drafts2d.append((gid, name))
+			else:
+				drafts.append((gid, name))
+	return render_template('index.html', apps=apps, games=games, drafts2d=drafts2d, drafts=drafts)
+
+@app.route('/customize', methods=['GET', 'POST'])
+def customize():
+    if request.method == 'POST':
+        apps = json.loads(request.form['apps'])
+        selected = [gid for gid in apps if gid is not None]
+
+        default_order = []
+        with open('library.csv', newline='', encoding='utf-8') as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                gid = int(row['id'])
+                if gid <= 200:
+                    default_order.append(gid)
+
+        if selected == default_order:
+            if os.path.exists('settings.json'):
+                os.remove('settings.json')
+        else:
+            with open('settings.json', 'w') as f:
+                json.dump({'apps': apps}, f)
+        return redirect('/customize')
+
+    apps, games, drafts2d, drafts = [], [], [], []
+    with open('library.csv', newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            gid = int(row['id'])
+            name = row['name']
+            desc = row['description']
+            if gid <= 100:
+                apps.append((gid, name, desc))
+            elif gid <= 200:
+                games.append((gid, name, desc))
+            elif gid <= 300:
+                drafts2d.append((gid, name, desc))
+            else:
+                drafts.append((gid, name, desc))
+
+    selected = None
+    if os.path.exists('settings.json'):
+        with open('settings.json', encoding='utf-8') as f:
+            saved = json.load(f)
+        selected = [gid for gid in saved.get('apps', []) if gid is not None]
+
+    return render_template('customize.html', apps=apps, games=games, drafts2d=drafts2d, drafts=drafts, selected=selected)
 
 @app.route('/products')
 def products():
@@ -311,4 +382,4 @@ def serve_file(path):
 #		abort(404)
 
 if __name__ == '__main__':
-	app.run(debug=True, host='0.0.0.0', port=5000)
+	app.run(debug=True, host='strip.sfx', port=5000)

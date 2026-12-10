@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { System } from '../../core/System.js';
 import { Command } from '../../core/Command.js';
@@ -327,7 +328,7 @@ class BouncingBall {
 export class DemoScene extends Game {
 	constructor(system) {
 		super('DemoScene', system);
-		this.id = GameId.DEMO_SCENE;
+		this.id = Library.DEMO_SCENE;
 
 		this.tracker = new Tracker(this.audio);
 		this.system.load('/modplayer/mods/faggots_universe.mod').then((buffer) => {

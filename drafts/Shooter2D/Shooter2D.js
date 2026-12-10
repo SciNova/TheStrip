@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -25,7 +26,7 @@ export class Shooter2D extends Game {
 
 	constructor(system) {
 		super('Shooter2D', system);
-		this.id = GameId.DRAFT_SHOOTER_2D;
+		this.id = Library.DRAFT_SHOOTER_2D;
 		this._resetGame();
 	}
 

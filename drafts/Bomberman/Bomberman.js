@@ -1,4 +1,5 @@
-import { Game, GameId } from '../../core/Game.js';
+import { Game } from '../../core/Game.js';
+import { Library } from '../../core/Library.js';
 import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
@@ -170,7 +171,7 @@ export class Bomberman extends Game {
 
 	constructor(system) {
 		super('Bomberman', system);
-		this.id = GameId.DRAFT_BOMBERMAN;
+		this.id = Library.DRAFT_BOMBERMAN;
 		this._resetGame();
 	}
 
