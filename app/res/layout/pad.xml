@@ -1,0 +1,67 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical">
+
+	<include layout="@layout/nav" />
+
+	<!-- Fixed system bar: always present, independent of the active game's panel -->
+	<LinearLayout
+		android:id="@+id/system_bar"
+		android:layout_width="match_parent"
+		android:layout_height="56dp"
+		android:orientation="horizontal">
+
+		<Button
+			android:id="@+id/button_power"
+			style="@style/SystemButton"
+			android:text="Power" />
+
+		<Button
+			android:id="@+id/button_menu"
+			style="@style/SystemButton"
+			android:text="Menu" />
+
+		<Button
+			android:id="@+id/button_play_pause"
+			style="@style/SystemButton"
+			android:text="Play/Pause" />
+
+		<Button
+			android:id="@+id/button_bt_ble"
+			style="@style/SystemButton"
+			android:text="BT/BLE" />
+
+		<Button
+			android:id="@+id/button_orientation"
+			style="@style/SystemButton"
+			android:text="Rotate" />
+
+		<Button
+			android:id="@+id/button_panel_prev"
+			style="@style/SystemButton"
+			android:text="-" />
+
+		<Button
+			android:id="@+id/button_panel_next"
+			style="@style/SystemButton"
+			android:text="+" />
+
+		<TextView
+			android:id="@+id/status_text"
+			android:layout_width="0dp"
+			android:layout_height="match_parent"
+			android:layout_weight="2"
+			android:gravity="center"
+			android:text="Not connected" />
+
+	</LinearLayout>
+
+	<!-- Swappable bottom panel: contents replaced per the strip's panel configuration -->
+	<FrameLayout
+		android:id="@+id/panel_container"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1" />
+
+</LinearLayout>

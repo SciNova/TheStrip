@@ -1,0 +1,38 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="120dp"
+	android:layout_height="70dp"
+	android:background="@drawable/panel">
+
+	<View
+		android:id="@+id/a"
+		android:layout_width="24dp"
+		android:layout_height="24dp"
+		android:layout_marginStart="3dp"
+		android:layout_marginTop="23dp"
+		android:background="@drawable/a" />
+
+	<View
+		android:id="@+id/b"
+		android:layout_width="24dp"
+		android:layout_height="24dp"
+		android:layout_marginStart="33dp"
+		android:layout_marginTop="23dp"
+		android:background="@drawable/b" />
+
+	<View
+		android:id="@+id/c"
+		android:layout_width="24dp"
+		android:layout_height="24dp"
+		android:layout_marginStart="63dp"
+		android:layout_marginTop="23dp"
+		android:background="@drawable/c" />
+
+	<View
+		android:id="@+id/d"
+		android:layout_width="24dp"
+		android:layout_height="24dp"
+		android:layout_marginStart="93dp"
+		android:layout_marginTop="23dp"
+		android:background="@drawable/d" />
+
+</FrameLayout>

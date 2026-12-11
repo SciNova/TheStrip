@@ -1,0 +1,22 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="120dp"
+	android:layout_height="70dp"
+	android:background="@drawable/panel">
+
+	<View
+		android:id="@+id/left"
+		android:layout_width="52.5dp"
+		android:layout_height="52.5dp"
+		android:layout_marginStart="5dp"
+		android:layout_marginTop="8.75dp"
+		android:background="@drawable/left" />
+
+	<View
+		android:id="@+id/right"
+		android:layout_width="52.5dp"
+		android:layout_height="52.5dp"
+		android:layout_marginStart="62.5dp"
+		android:layout_marginTop="8.75dp"
+		android:background="@drawable/right" />
+
+</FrameLayout>

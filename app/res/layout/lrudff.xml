@@ -1,0 +1,54 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="120dp"
+	android:layout_height="70dp"
+	android:background="@drawable/panel">
+
+	<View
+		android:id="@+id/left"
+		android:layout_width="18dp"
+		android:layout_height="18dp"
+		android:layout_marginStart="4dp"
+		android:layout_marginTop="23dp"
+		android:background="@drawable/left" />
+
+	<View
+		android:id="@+id/right"
+		android:layout_width="18dp"
+		android:layout_height="18dp"
+		android:layout_marginStart="42dp"
+		android:layout_marginTop="23dp"
+		android:background="@drawable/right" />
+
+	<View
+		android:id="@+id/up"
+		android:layout_width="18dp"
+		android:layout_height="18dp"
+		android:layout_marginStart="23dp"
+		android:layout_marginTop="4dp"
+		android:background="@drawable/up" />
+
+	<View
+		android:id="@+id/down"
+		android:layout_width="18dp"
+		android:layout_height="18dp"
+		android:layout_marginStart="23dp"
+		android:layout_marginTop="42dp"
+		android:background="@drawable/down" />
+
+	<View
+		android:id="@+id/fire"
+		android:layout_width="28dp"
+		android:layout_height="28dp"
+		android:layout_marginStart="78dp"
+		android:layout_marginTop="8dp"
+		android:background="@drawable/fire" />
+
+	<View
+		android:id="@+id/fire2"
+		android:layout_width="28dp"
+		android:layout_height="28dp"
+		android:layout_marginStart="78dp"
+		android:layout_marginTop="34dp"
+		android:background="@drawable/fire2" />
+
+</FrameLayout>

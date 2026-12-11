@@ -37,7 +37,7 @@ export class WiredPadView {
 		systemRow.style.width = svg ? `${svg.getBoundingClientRect().width}px` : '';
 	}
 
-	swapPanel() {
+	nextPanel() {
 		const models = Object.values(PcbPanelModel);
 		const currentName = this.panel ? this.panel.model : PcbPanelModel.NONE;
 		const idx = models.indexOf(currentName);
@@ -47,6 +47,21 @@ export class WiredPadView {
 			this.panel = null;
 		} else {
 			const PanelClass = PANEL_CLASSES[next];
+			this.panel = new PanelClass();
+		}
+		this.update();
+	}
+
+	prevPanel() {
+		const models = Object.values(PcbPanelModel);
+		const currentName = this.panel ? this.panel.model : PcbPanelModel.NONE;
+		const idx = models.indexOf(currentName);
+		const prev = models[(idx - 1 + models.length) % models.length];
+
+		if (prev === PcbPanelModel.NONE) {
+			this.panel = null;
+		} else {
+			const PanelClass = PANEL_CLASSES[prev];
 			this.panel = new PanelClass();
 		}
 		this.update();

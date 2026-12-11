@@ -194,10 +194,15 @@ class WiredConsoleView {
 	}
 
 	handleKeyDown(e) {
-		if (e.key === '+')
-			this.swapPanel(0);
-		if (e.key === '-')
-			this.swapPanel(1);
+		if (e.key === '+' || e.key === '-') {
+			const index = e.ctrlKey ? 1 : 0;
+			if (e.ctrlKey)
+				e.preventDefault();
+			if (e.key === '+')
+				this.nextPanel(index);
+			else
+				this.prevPanel(index);
+		}
 		if (e.key.toLowerCase() === 'v')
 			this.toggle3D();
 		if (e.key.toLowerCase() === 'c')
@@ -274,9 +279,16 @@ class WiredConsoleView {
 		this.attachPanelHandlers(index);
 	}
 
-	async swapPanel(index) {
+	async nextPanel(index) {
 		this.detachPanelHandlers(index);
-		this.padViews[index].swapPanel();
+		this.padViews[index].nextPanel();
+		await this.padViews[index].render();
+		this.attachPanelHandlers(index);
+	}
+
+	async prevPanel(index) {
+		this.detachPanelHandlers(index);
+		this.padViews[index].prevPanel();
 		await this.padViews[index].render();
 		this.attachPanelHandlers(index);
 	}

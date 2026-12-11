@@ -1,0 +1,287 @@
+{
+	"COUNT": 17,
+	"apps": [
+		1,
+		2,
+		3,
+		4,
+		5
+	],
+	"games": [
+		101,
+		102,
+		103,
+		104,
+		105,
+		106,
+		107,
+		108,
+		109,
+		110,
+		111,
+		112
+	],
+	"extra": [
+		301,
+		302,
+		303,
+		304,
+		305,
+		306,
+		307,
+		308,
+		309,
+		310,
+		311,
+		312,
+		313,
+		314,
+		315,
+		316,
+		317,
+		318,
+		319,
+		320,
+		321,
+		322,
+		323,
+		324,
+		325,
+		326,
+		327,
+		328,
+		329
+	],
+	"library": [
+		{
+			"id": 1,
+			"name": "MoodLight",
+			"description": "<h3>MoodLight</h3> <p>An ambient lamp with white, color, and plasma modes.</p> <ul> <li>Toggle (FIRE, A, B, C, D)</li> <li>Level (UP/DOWN)</li> <li>Mode (FIRE2)</li> <li>Temperature, hue, or speed (RIGHT/LEFT)</li> </ul> <p>Modes: white, color, sky, nature, fireplace</p>"
+		},
+		{
+			"id": 2,
+			"name": "Dices",
+			"description": "<h3>Dices</h3> <p>1 to 5 rolling dice, as many as fit at the strip's resolution with a real gap between them.</p> <ul> <li>Change dice count (LEFT/RIGHT)</li> <li>Roll (any other button)</li> </ul>"
+		},
+		{
+			"id": 3,
+			"name": "Timer",
+			"description": "<h3>Timer</h3> <p>A countdown timer: two dice show the minutes, a progress bar drains alongside as time runs out, then it beeps and returns to setup with the same value loaded.</p> <ul> <li>Adjust minutes (LEFT/RIGHT: ones, UP/DOWN: tens)</li> <li>Start/pause/resume (FIRE)</li> </ul>"
+		},
+		{
+			"id": 4,
+			"name": "Sign",
+			"description": "<h3>Sign</h3> <p>A general-purpose warning/attention sign: 5 modes browsed with the arrows - Left/Right (full-strip chasing snake), Hazard (two snakes from the center outward), Stop (solid red), Go (solid green).</p> <ul> <li>Browse modes (LEFT/RIGHT, UP/DOWN, clamped at the ends)</li> </ul>"
+		},
+		{
+			"id": 5,
+			"name": "Signaler",
+			"description": "<h3>Signaler</h3> <p>A vehicle rear light: amber turn signals and hazards as an outward-chasing snake, brake/position light in the center, and reverse lights that carve two white segments out of the center bar.</p> <ul> <li>Turn signal (LEFT/RIGHT, press again to cancel)</li> <li>Hazards (FIRE2, press again to cancel)</li> <li>Brake (DOWN, held)</li> <li>Reverse (UP, toggle)</li> <li>Horn (FIRE, held)</li> </ul>"
+		},
+		{
+			"id": 101,
+			"name": "Stack",
+			"description": "<h3>Stack</h3> <p>The player defends against an approaching line of colored pixels (snake) that drifts steadily toward the player's fixed position at one end of the strip. The snake is composed of a sequence of red, green, and blue dots separated by gaps.</p> <p>When a bullet of the correct color is fired, the leading dot is removed and the snake shortens. If the bullet's color doesn't match the leading dot, it instead becomes a new dot added to the front of the snake, lengthening it and bringing it closer to the player. The snake's drift speed and number of dots increase with each level, while the gaps between dots decrease.</p> <p>Plays in 3 colors by default, or 4 for a harder game. The choice is made on the start screen before each game.</p>"
+		},
+		{
+			"id": 102,
+			"name": "Simon",
+			"description": "<h3>Simon</h3> <p>Simon is the classic 1978 electronic memory game. A sequence of colored notes plays — red, green, blue, yellow — and the player repeats it back, in order. Each round the sequence grows by one note, up to 21, at increasing speed. A wrong note, or waiting too long, just replays the current level.</p> <h4>Medals</h4> <p>The goal is to collect medals — bronze, silver, and finally gold. Each medal needs 7 levels completed, and completing the gold medal level finishes the game.</p> <h4>Themes and Scales</h4> <p>There are different themes: Happy Simon (major scale), the default, then Sad Simon (minor scale), Arabic Simon (double harmonic major scale), Chinese Simon (major pentatonic scale), and Scary Simon (augmented scale). The next theme is selected pressing the C and D buttons together, and the previous theme with A and B, only while the progress bar displays, before the sequence plays.</p> <h4>Colors</h4> <p>Plays in 4 colors by default, or 3 for an easier game. The choice is made on the start screen before each game.</p> <h4>Progress</h4> <p>A progress bar, shown before each sequence plays, tracks the progress through medals. Completing all of a medal's levels earns that medal, and plays the cheering crowd.</p> <h4>Versions</h4> <ul> <li>1.2 — added medals and a progress bar.</li> <li>1.1 — added switchable themes (Happy, Sad, Arabic, Chinese, Scary Simon).</li> <li>1.0 — initial version.</li> </ul>"
+		},
+		{
+			"id": 103,
+			"name": "FlappyBird",
+			"description": "<h3>FlappyBird</h3> <p>A bird falls under gravity and flaps upward, needing to pass through a gap in terrain closing in from both sides, which narrows and grows more erratic over time.</p>"
+		},
+		{
+			"id": 104,
+			"name": "Dino",
+			"description": "<h3>Dino</h3> <p>The Chrome dinosaur runner. An endless runner where oncoming obstacles of varying height must be jumped over.</p>"
+		},
+		{
+			"id": 105,
+			"name": "Race",
+			"description": "<h3>Race</h3> <p><img alt=\"Race icon\" src=\"apps/Race/Icon/icon.svg\" /></p> <p>Two players race side by side, going back and forth across the full length, each full pass counting as a lap. Whoever completes the required number of laps first wins.</p>"
+		},
+		{
+			"id": 106,
+			"name": "Pacman",
+			"description": "<h3>Pacman</h3> <p>The classic Pac-Man. The player eats pellets while hunted by four ghosts, each with its own chase style; a magic pellet turns the hunt around, letting the ghosts be eaten instead.</p> <p>Ghosts: Blinky, Pinky, Inky, Clyde.</p>"
+		},
+		{
+			"id": 107,
+			"name": "Slots",
+			"description": "<h3>Slots</h3> <p>A three-reel fruit machine. Spinning settles each reel on a random symbol, and three matching symbols across the centre is a win.</p> <p>Symbols: Apple, Banana, Grape, Orange, Cherry, Lemon, Watermelon, Blackberry, Strawberry.</p>"
+		},
+		{
+			"id": 108,
+			"name": "Darts",
+			"description": "<h3>Darts</h3> <p>A timing game modeled on real darts. A needle sweeps back and forth across a dartboard of concentric rings; starting the sweep and then stopping it throws a dart wherever the needle currently is, scoring according to which ring it lands in. It gets progressively harder as play goes on.</p>"
+		},
+		{
+			"id": 109,
+			"name": "Shooters",
+			"description": "<h3>Shooters</h3> <p>A carnival shooting-gallery game. Aim left or right and fire at targets — frogs, cats, rats, monkeys, and crows — as they pop up and move across the gallery.</p>"
+		},
+		{
+			"id": 110,
+			"name": "Golf",
+			"description": "<h3>Golf</h3> <p>A top-down mini-golf game. Aim and set the power of a putt, then watch the ball roll across the green and into the hole, with each hole getting trickier than the last.</p>"
+		},
+		{
+			"id": 111,
+			"name": "MemoryMatch",
+			"description": "<h3>MemoryMatch</h3> <p>A memory game of colored cards. Cards flip face up in pairs; matching them clears them, while a mismatch hides them again. Each round adds more pairs to remember.</p>"
+		},
+		{
+			"id": 112,
+			"name": "DemoScene",
+			"description": "<h3>DemoScene</h3> <p>A tribute to the 90s demoscene.</p> <ul> <li>Next (UP, RIGHT, FIRE, FIRE2, A, B, C, D)</li> <li>Prev: (LEFT, DOWN).</li> </ul> <p>Effects: Fractal Mountain, Starfield Warp, Fireworks, Interference, Aurora Borealis, Digital Rain, Copper Bars, Scanner, Reactive Burst, Bouncing Balls.</p>"
+		},
+		{
+			"id": 301,
+			"name": "AsteroidsZ",
+			"description": "<h3>AsteroidsZ</h3> <p>A take on Asteroids. Rocks drift through space and break into smaller, faster pieces when shot, down to nothing, while the player dodges and clears the field.</p>"
+		},
+		{
+			"id": 302,
+			"name": "Blackjack",
+			"description": "<h3>Blackjack</h3> <p>Classic casino blackjack against a dealer that stands on 17. Draw cards trying to get as close to 21 as possible without going over.</p>"
+		},
+		{
+			"id": 303,
+			"name": "Bomberman",
+			"description": "<h3>Bomberman</h3> <p>A Bomberman-style game. Place bombs with a randomized fuse and blast radius to clear the board.</p>"
+		},
+		{
+			"id": 304,
+			"name": "Breakout",
+			"description": "<h3>Breakout</h3> <p>The classic brick-breaker. Bounce a ball off a paddle to smash rows of bricks, with tougher bricks taking multiple hits.</p>"
+		},
+		{
+			"id": 305,
+			"name": "Cars",
+			"description": "<h3>Cars</h3> <p>A top-down driving game. Steer a car around a scrolling world, dodging obstacles.</p>"
+		},
+		{
+			"id": 306,
+			"name": "CentipedeZ",
+			"description": "<h3>CentipedeZ</h3> <p>A Centipede-style game. A segmented chain advances toward the player, getting faster and longer each wave, and must be shot apart.</p>"
+		},
+		{
+			"id": 307,
+			"name": "Drag",
+			"description": "<h3>Drag</h3> <p>A reaction-based drag race. Aim left or right and react at the right moment to launch off the line.</p>"
+		},
+		{
+			"id": 308,
+			"name": "Fishing",
+			"description": "<h3>Fishing</h3> <p>A fishing game. Cast a line and wait for a bite, then reel in within a time limit before the fish gets away — bigger fish pull harder and are worth more.</p>"
+		},
+		{
+			"id": 309,
+			"name": "Frogger",
+			"description": "<h3>Frogger</h3> <p>A Frogger-style road and river crossing. Hop across lanes of traffic and hazards, timing moves to avoid getting hit, with more lanes and faster hazards each level.</p>"
+		},
+		{
+			"id": 310,
+			"name": "LunarLander",
+			"description": "<h3>LunarLander</h3> <p>A lunar lander game. Control thrust against gravity to touch down gently on the ground before fuel runs out.</p>"
+		},
+		{
+			"id": 311,
+			"name": "MissileCommand",
+			"description": "<h3>MissileCommand</h3> <p>A Missile Command-style defense game. Incoming missiles fall toward cities and must be intercepted before they land.</p>"
+		},
+		{
+			"id": 312,
+			"name": "Pachinko",
+			"description": "<h3>Pachinko</h3> <p>A pachinko-style drop game. A ball falls through pegs and lands in a scoring slot, with slots worth different points.</p>"
+		},
+		{
+			"id": 313,
+			"name": "Pinball",
+			"description": "<h3>Pinball</h3> <p>A pinball table. Flippers and bumpers keep the ball in play, racking up score before it drains.</p>"
+		},
+		{
+			"id": 314,
+			"name": "Pong",
+			"description": "<h3>Pong</h3> <p>The classic two-paddle Pong. Keep the ball in play against an approaching ball that speeds up over time, with a limited number of lives.</p>"
+		},
+		{
+			"id": 315,
+			"name": "QuickDraw",
+			"description": "<h3>QuickDraw</h3> <p>A quick-draw reaction duel. Wait for the signal, then react faster than the opponent to win.</p>"
+		},
+		{
+			"id": 316,
+			"name": "RhythmTap",
+			"description": "<h3>RhythmTap</h3> <p>A rhythm game with four lanes. Notes approach in time with the music and must be tapped as they arrive, scored as perfect, good, or missed.</p>"
+		},
+		{
+			"id": 317,
+			"name": "Shuffleboard",
+			"description": "<h3>Shuffleboard</h3> <p>A shuffleboard game. Slide a puck down the board aiming for the highest-scoring zone without overshooting.</p>"
+		},
+		{
+			"id": 318,
+			"name": "Sprint",
+			"description": "<h3>Sprint</h3> <p>A side-scrolling sprint race. Build up speed and jump hurdles while staying ahead of a pursuer that gets faster over time.</p>"
+		},
+		{
+			"id": 319,
+			"name": "Submarine",
+			"description": "<h3>Submarine</h3> <p>A submarine survival game. Dive and surface to manage oxygen while dodging mines that explode after a fuse runs out.</p>"
+		},
+		{
+			"id": 320,
+			"name": "Test",
+			"description": "<h3>Test</h3> <p>An internal test scene used for trying out visuals and audio during development, not a game.</p>"
+		},
+		{
+			"id": 321,
+			"name": "TowerDefense",
+			"description": "<h3>TowerDefense</h3> <p>A simple tower defense game. A fixed tower automatically fires at enemies advancing toward it, which get faster and tougher over time.</p>"
+		},
+		{
+			"id": 322,
+			"name": "TreasureHunt",
+			"description": "<h3>TreasureHunt</h3> <p>A metal-detector style treasure hunt. Move a cursor over hidden treasure, using proximity to home in, then dig once close enough.</p>"
+		},
+		{
+			"id": 323,
+			"name": "TugOfWar",
+			"description": "<h3>TugOfWar</h3> <p>A tug-of-war game. Pull against a CPU opponent that pulls harder each round, trying to drag the rope to your side.</p>"
+		},
+		{
+			"id": 324,
+			"name": "WhackAMole",
+			"description": "<h3>WhackAMole</h3> <p>A whack-a-mole game. Moles light up briefly and must be hit before time runs out, with more moles and faster spawns as the round goes on.</p>"
+		},
+		{
+			"id": 325,
+			"name": "Highway2D",
+			"description": "<h3>Highway2D</h3> <p>A highway driving game. Oncoming cars approach down the road and must be dodged.</p>"
+		},
+		{
+			"id": 326,
+			"name": "Maze2D",
+			"description": "<h3>Maze2D</h3> <p>A top-down maze game. Navigate a procedurally built maze of walls to find the way out.</p>"
+		},
+		{
+			"id": 327,
+			"name": "Shooter2D",
+			"description": "<h3>Shooter2D</h3> <p>A lane-based shooting game. Aim across a lane and hit targets as they approach, with speed and spawn rate increasing over time.</p>"
+		},
+		{
+			"id": 328,
+			"name": "Snake2D",
+			"description": "<h3>Snake2D</h3> <p>The classic snake game. Steer a growing snake around an open world to eat food without running into its own tail.</p>"
+		},
+		{
+			"id": 329,
+			"name": "SpaceInvaders2D",
+			"description": "<h3>SpaceInvaders2D</h3> <p>A Space Invaders-style game. Rows of descending invaders march side to side and must be shot down before they reach the ground, with more columns and faster descents each level.</p>"
+		}
+	]
+}

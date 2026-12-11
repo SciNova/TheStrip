@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div id="docPage">
 <h2>Customize</h2>
 
 <form id="saveForm" method="post" action="/customize">
@@ -99,6 +98,5 @@
 <div>
     <h2>Extra</h2>
     {% for gid, name, desc in extras %}<div>{{ desc|safe }}</div>{% endfor %}
-</div>
 </div>
 {% endblock %}

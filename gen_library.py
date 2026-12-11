@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import csv
+import json
 import re
 import os
 import markdown
@@ -8,6 +9,7 @@ from jinja2 import Template
 
 CSV_PATH = 'library.csv'
 OUTPUT_PATH = 'core/Library.js'
+JSON_PATH = 'library.json'
 
 TEMPLATE = Template("""\
 export class Library {
@@ -90,6 +92,10 @@ def write_csv(rows, fieldnames):
 			writer.writerow(out_row)
 
 
+def repo_relative_urls(html):
+	return re.sub(r'((?:src|href)=")/(?!/)', r'\1', html)
+
+
 def partition_rows(rows):
 	apps, games, extras = [], [], []
 	for row in rows:
@@ -120,7 +126,21 @@ def main():
 	with open(OUTPUT_PATH, 'w') as f:
 		f.write(out)
 
-	print(f"Updated descriptions in {CSV_PATH}, generated {OUTPUT_PATH}")
+	library = {
+		'COUNT': count,
+		'apps': [row['id'] for row in apps],
+		'games': [row['id'] for row in games],
+		'extra': [row['id'] for row in extras],
+		'library': [
+			{'id': row['id'], 'name': row['name'], 'description': repo_relative_urls(row['description'])}
+			for row in apps + games + extras
+		],
+	}
+	with open(JSON_PATH, 'w') as f:
+		json.dump(library, f, indent='\t', ensure_ascii=False)
+		f.write('\n')
+
+	print(f"Updated descriptions in {CSV_PATH}, generated {OUTPUT_PATH} and {JSON_PATH}")
 
 
 if __name__ == '__main__':

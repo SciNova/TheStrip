@@ -18,7 +18,6 @@ DOCS_MD_EXTENSIONS = ['extra', 'toc']
 
 DOCS_MAIN = """{% extends "base.html" %}
 {% block content %}
-<div id="docPage">
 {% if folders or files %}
 <ul>
 	{% for f in folders %}
@@ -31,27 +30,22 @@ DOCS_MAIN = """{% extends "base.html" %}
 {% else %}
 <p>(empty)</p>
 {% endif %}
-</div>
 {% endblock %}"""
 
 DOCS_DOC = """{% extends "base.html" %}
 {% block content %}
-<div id="docPage">
 {{ html|safe }}
 <hr>
 <a href="/{{ section }}/{{ path }}/edit">Edit</a>
-</div>
 {% endblock %}"""
 
 DOCS_EDIT = """{% extends "base.html" %}
 {% block content %}
-<div id="docPage">
 <form action="/{{ section }}/{{ path }}/save" method="post">
 	<textarea name="content" rows="30">{{ text }}</textarea>
 	<br>
 	<button type="submit">Save</button>
 </form>
-</div>
 {% endblock %}"""
 
 app.jinja_loader = ChoiceLoader([app.jinja_loader, DictLoader({
@@ -62,7 +56,6 @@ app.jinja_loader = ChoiceLoader([app.jinja_loader, DictLoader({
 
 FILES_MAIN = """{% extends "base.html" %}
 {% block content %}
-<div id="docPage">
 {% if folders or files %}
 <ul>
 	{% for f in folders %}
@@ -75,27 +68,22 @@ FILES_MAIN = """{% extends "base.html" %}
 {% else %}
 <p>(empty)</p>
 {% endif %}
-</div>
 {% endblock %}"""
 
 FILES_VIEW = """{% extends "base.html" %}
 {% block content %}
-<div id="docPage">
 <pre>{{ text }}</pre>
 <hr>
 <a href="/files/{{ path }}/edit">Edit</a>
-</div>
 {% endblock %}"""
 
 FILES_EDIT = """{% extends "base.html" %}
 {% block content %}
-<div id="docPage">
 <form action="/files/{{ path }}/save" method="post">
 	<textarea name="content" rows="30">{{ text }}</textarea>
 	<br>
 	<button type="submit">Save</button>
 </form>
-</div>
 {% endblock %}"""
 
 app.jinja_loader.loaders[1].mapping.update({

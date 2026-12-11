@@ -2,14 +2,14 @@ import { Command } from '../core/Command.js';
 
 export const PcbPanelModel = Object.freeze({
 	NONE: 'NONE',
-	ABCD: 'ABCD',
+	LRUDFF: 'LRUDFF',
 	ABC: 'ABC',
+	ABCD: 'ABCD',
 	F: 'F',
 	UD: 'UD',
 	LR: 'LR',
 	LRF: 'LRF',
 	UDF: 'UDF',
-	LRUDFF: 'LRUDFF',
 });
 
 class Panel {

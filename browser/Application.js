@@ -56,7 +56,9 @@ export class Application extends CoreApplication {
 
 		const menuToggle = document.getElementById('menuToggle');
 		const panelSwapHome = document.getElementById('panelSwapHome');
+		const panelSwapHomePrev = document.getElementById('panelSwapHomePrev');
 		const panelSwapGuest = document.getElementById('panelSwapGuest');
+		const panelSwapGuestNext = document.getElementById('panelSwapGuestNext');
 		const debugToggle = document.getElementById('debugToggle');
 		const recordToggle = document.getElementById('recordToggle');
 		const nav = document.getElementById('nav');
@@ -65,12 +67,20 @@ export class Application extends CoreApplication {
 			nav.classList.toggle('open');
 		});
 
+		panelSwapHomePrev.addEventListener('click', () => {
+			this.consoleView.prevPanel(0);
+		});
+
 		panelSwapHome.addEventListener('click', () => {
-			this.consoleView.swapPanel(0);
+			this.consoleView.nextPanel(0);
 		});
 
 		panelSwapGuest.addEventListener('click', () => {
-			this.consoleView.swapPanel(1);
+			this.consoleView.prevPanel(1);
+		});
+
+		panelSwapGuestNext.addEventListener('click', () => {
+			this.consoleView.nextPanel(1);
 		});
 
 		debugToggle.addEventListener('click', () => {

@@ -14,6 +14,17 @@ html, body {
 	background: #15141f;
 }
 
+main:has(#app) {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	line-height: normal;
+}
+
 #app {
 	flex: 1 1 auto;
 	min-height: 0;
@@ -218,7 +229,7 @@ nav a {
 	word-break: break-all;
 }
 
-#docPage {
+main {
 	width: 100%;
 	max-width: 800px;
 	min-width: 0;
@@ -228,46 +239,46 @@ nav a {
 	box-sizing: border-box;
 }
 
-#docPage a {
+a {
 	color: #8b8beb;
 	text-decoration: none;
 }
 
-#docPage h1 {
+h1 {
 	color: #fff;
 }
 
-#docPage h2,
-#docPage h3,
-#docPage h4,
-#docPage h5,
-#docPage h6 {
+h2,
+h3,
+h4,
+h5,
+h6 {
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
 }
 
-#docPage h2 {
+h2 {
 	background-image: linear-gradient(90deg, #ff6a3d, #ff3d77);
 }
 
-#docPage h3 {
+h3 {
 	background-image: linear-gradient(90deg, #ff9a3d, #ff6a3d);
 }
 
-#docPage h4 {
+h4 {
 	background-image: linear-gradient(90deg, #ffc93d, #ff9a3d);
 }
 
-#docPage h5 {
+h5 {
 	background-image: linear-gradient(90deg, #ffd96a, #ffc93d);
 }
 
-#docPage h6 {
+h6 {
 	background-image: linear-gradient(90deg, #ffe9a3, #ffd96a);
 }
 
-#docPage pre {
+pre {
 	background: #29273d;
 	padding: 1em;
 	max-width: 100%;
@@ -275,47 +286,47 @@ nav a {
 	border-radius: 6px;
 }
 
-#docPage p {
+p {
 	max-width: 100%;
 	overflow-x: auto;
 }
 
-#docPage table {
+table {
 	display: block;
 	max-width: 100%;
 	overflow-x: auto;
 	border-collapse: collapse;
 }
 
-#docPage th,
-#docPage td {
+th,
+td {
 	border: 1px solid #29273d;
 	padding: 0.4em 0.8em;
 	text-align: left;
 }
 
-#docPage th {
+th {
 	background: #29273d;
 }
 
-#docPage img {
+img {
 	display: block;
 	max-width: 100%;
 	height: auto;
 }
 
-#docPage td img {
+td img {
 	max-width: 60px;
 	max-height: 60px;
 }
 
-#docPage code {
+code {
 	background: #29273d;
 	padding: 0.1em 0.3em;
 	border-radius: 3px;
 }
 
-#docPage textarea {
+textarea {
 	width: 100%;
 	box-sizing: border-box;
 	font-family: monospace;
@@ -327,7 +338,7 @@ nav a {
 	padding: 0.5em;
 }
 
-#docPage button {
+button {
 	background: #29273d;
 	color: white;
 	border: none;
@@ -337,6 +348,6 @@ nav a {
 	cursor: pointer;
 }
 
-#docPage ul {
+ul {
 	line-height: 2;
 }
