@@ -1,6 +1,7 @@
 #include "kernal.hpp"
 
 #include <math.h>
+#include <stdlib.h>
 
 #include "application.hpp"
 #include "input.hpp"
@@ -9,12 +10,14 @@ extern uint32_t GETTIME();
 
 Kernal kernal;
 
-void Kernal::init() {
+void Kernal::init(uint32_t seed) {
 	this->tck = GETTIME();
 	this->time = this->tck;
 	this->refresh = this->tck;
 	this->uptime.seconds = 0;
 	this->uptime.microseconds = 0;
+	this->seed = seed ? seed : this->tck;
+	srand(this->seed);
 	application.init();
 #ifdef HAS_WIRED_PADS
 	hostPad.init();
@@ -76,7 +79,7 @@ void Kernal::command(Command command) {
 			}
 			break;
 		case Command::POWER_HOLD:
-			this->init();
+			this->init(this->seed);
 			break;
 		case Command::PAUSE_PRESS:
 			if (this->state == SystemState::APP) {
@@ -91,4 +94,8 @@ void Kernal::command(Command command) {
 		default:
 			break;
 	}
+}
+
+float Kernal::rnd() {
+	return (float)rand() / RAND_MAX;
 }

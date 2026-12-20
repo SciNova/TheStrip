@@ -43,10 +43,12 @@ public:
 	bool paused = false;
 	Pixel pixels[RESOLUTION] = {};
 	uint32_t resolution = RESOLUTION;
+	uint32_t seed = 0;
 
-	void init();
+	void init(uint32_t seed);
 	void loop();
 	void command(Command command);
+	float rnd();
 };
 
 extern Kernal kernal;

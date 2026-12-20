@@ -32,11 +32,31 @@ enum PadButton {
 };
 
 struct Pad {
-	Button buttons[20];
+	uint32_t pins_in;
+	Button button_a;
+	Button button_b;
+	Button button_c;
+	Button button_d;
+	Button button_x;
+	Button button_y;
+	Button button_z;
+	Button button_w;
+	Button fire_button;
+	Button fire2_button;
+	Button up_button;
+	Button down_button;
+	Button left_button;
+	Button right_button;
+	Button power_button;
+	Button menu_button;
+	Button play_pause_button;
+	Button bt_ble_button;
+	Button next_button;
+	Button prev_button;
 };
 
-extern struct Pad hostPad;
-extern struct Pad guestPad;
+extern struct Pad host_pad;
+extern struct Pad guest_pad;
 
 void pad_init(struct Pad *pad);
 void pad_loop(struct Pad *pad);
@@ -49,8 +69,8 @@ struct BlePad {
 	uint8_t dummy;
 };
 
-extern struct BlePad hostBlePad;
-extern struct BlePad guestBlePad;
+extern struct BlePad host_ble_pad;
+extern struct BlePad guest_ble_pad;
 
 #endif
 
@@ -60,7 +80,7 @@ struct IrRemote {
 	uint8_t dummy;
 };
 
-extern struct IrRemote irRemote;
+extern struct IrRemote ir_remote;
 
 #endif
 
@@ -70,7 +90,7 @@ struct CanbusConverter {
 	uint8_t dummy;
 };
 
-extern struct CanbusConverter canbusConverter;
+extern struct CanbusConverter canbus_converter;
 
 #endif
 

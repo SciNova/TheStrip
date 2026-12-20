@@ -6,7 +6,7 @@
 struct Application {
 	uint32_t time;
 	uint32_t delta;
-	uint32_t delayTime;
+	uint32_t delay_time;
 	float phase;
 };
 

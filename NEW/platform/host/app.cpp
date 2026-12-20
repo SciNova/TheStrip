@@ -9,7 +9,7 @@ uint32_t GETTIME() {
 }
 
 void setup() {
-	kernal.init();
+	kernal.init(0);
 }
 
 void loop() {

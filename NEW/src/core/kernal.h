@@ -37,12 +37,14 @@ struct Kernal {
 	bool paused;
 	Pixel pixels[RESOLUTION];
 	uint32_t resolution;
+	uint32_t seed;
 };
 
 extern struct Kernal kernal;
 
-void kernal_init();
+void kernal_init(uint32_t seed);
 void kernal_loop();
 void kernal_command(uint8_t command);
+float kernal_rnd();
 
 #endif

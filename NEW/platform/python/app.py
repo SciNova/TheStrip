@@ -14,7 +14,7 @@ def GETTIME():
 kernal.GETTIME = GETTIME
 
 def setup():
-	kernal.kernal.init()
+	kernal.kernal.init(0)
 
 
 def loop():

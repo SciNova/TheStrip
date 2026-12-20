@@ -45,7 +45,7 @@ static void plasma_gradient(float t, float *r, float *g, float *b) {
 void application_init() {
 	application.time = 0;
 	application.delta = 0;
-	application.delayTime = 0;
+	application.delay_time = 0;
 	application.phase = 0.0f;
 }
 

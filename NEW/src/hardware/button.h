@@ -22,7 +22,7 @@ enum ButtonEvent {
 
 typedef struct {
 	enum ButtonState state;
-	uint32_t pressTimestamp;
+	uint32_t press_timestamp;
 	bool held;
 } Button;
 

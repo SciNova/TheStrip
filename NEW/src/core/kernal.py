@@ -1,4 +1,5 @@
 import math
+import random
 
 from common import FPS, SAMPLERATE
 from application import application
@@ -36,16 +37,22 @@ class Kernal:
 		self.paused = False
 		self.pixels = [Pixel() for _ in range(RESOLUTION)]
 		self.resolution = RESOLUTION
+		self.seed = 0
 
-	def init(self):
+	def init(self, seed):
 		self._tck = GETTIME()
 		self.time = self._tck
 		self._refresh = self._tck
 		self.uptime_seconds = 0
 		self.uptime_microseconds = 0
+		self.seed = seed if seed else self._tck
+		random.seed(self.seed)
 		application.init()
 		self.state = SystemState.APP
 		self.paused = False
+
+	def rnd(self):
+		return random.random()
 
 	def loop(self):
 		now = GETTIME()
@@ -88,7 +95,7 @@ class Kernal:
 			elif self.state == SystemState.APP:
 				self.state = SystemState.OFF
 		elif command == Command.POWER_HOLD:
-			self.init()
+			self.init(self.seed)
 		elif command == Command.PAUSE_PRESS:
 			if self.state == SystemState.APP:
 				self.paused = not self.paused

@@ -1,4 +1,5 @@
 import { SAMPLERATE, PI } from './common.js';
+import { kernal } from '../core/kernal.js';
 
 const FREQUENCY_RANGE = 1.0;
 
@@ -38,7 +39,7 @@ export class VCO {
 				this.audio_out = 2 * fraction - 1;
 				break;
 			case WaveformType.NOISE:
-				this.audio_out = Math.random() * 2 - 1;
+				this.audio_out = kernal.rnd() * 2 - 1;
 				break;
 		}
 	}

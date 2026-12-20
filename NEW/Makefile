@@ -37,7 +37,7 @@ $(BUILD)/input.o: $(SRC)/hardware/input.c $(SRC)/hardware/input.h $(SRC)/hardwar
 	mkdir -p $(BUILD)
 	gcc -Wall -Wextra $(INC) -c $(SRC)/hardware/input.c -o $@
 
-$(BUILD)/vco.o: $(SRC)/audio/vco.c $(SRC)/audio/vco.h $(SRC)/core/common.h
+$(BUILD)/vco.o: $(SRC)/audio/vco.c $(SRC)/audio/vco.h $(SRC)/core/common.h $(SRC)/core/kernal.h
 	mkdir -p $(BUILD)
 	gcc -Wall -Wextra $(INC) -c $(SRC)/audio/vco.c -o $@
 
@@ -77,7 +77,7 @@ $(BUILD_CPP)/input.o: $(SRC)/hardware/input.cpp $(SRC)/hardware/input.hpp $(SRC)
 	mkdir -p $(BUILD_CPP)
 	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/hardware/input.cpp -o $@
 
-$(BUILD_CPP)/vco.o: $(SRC)/audio/vco.cpp $(SRC)/audio/vco.hpp $(SRC)/core/common.hpp
+$(BUILD_CPP)/vco.o: $(SRC)/audio/vco.cpp $(SRC)/audio/vco.hpp $(SRC)/core/common.hpp $(SRC)/core/kernal.hpp
 	mkdir -p $(BUILD_CPP)
 	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/audio/vco.cpp -o $@
 

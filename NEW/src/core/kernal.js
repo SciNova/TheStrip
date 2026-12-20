@@ -33,16 +33,26 @@ export class Kernal {
 	paused = false;
 	pixels = Array.from({ length: Kernal.RESOLUTION }, () => new Pixel());
 	resolution = Kernal.RESOLUTION;
+	seed = 0;
 
-	init() {
+	init(seed) {
 		this.#tck = GETTIME();
 		this.time = this.#tck;
 		this.#refresh = this.#tck;
 		this.uptime.seconds = 0;
 		this.uptime.microseconds = 0;
+		this.seed = seed ? seed : this.#tck;
 		application.init();
 		this.state = SystemState.APP;
 		this.paused = false;
+	}
+
+	rnd() {
+		this.seed |= 0;
+		this.seed = (this.seed + 0x6D2B79F5) | 0;
+		let t = Math.imul(this.seed ^ (this.seed >>> 15), 1 | this.seed);
+		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 	}
 
 	loop() {
@@ -97,7 +107,7 @@ export class Kernal {
 				}
 				break;
 			case Command.POWER_HOLD:
-				this.init();
+				this.init(this.seed);
 				break;
 			case Command.PAUSE_PRESS:
 				if (this.state === SystemState.APP) {

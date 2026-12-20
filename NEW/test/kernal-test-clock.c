@@ -13,7 +13,7 @@ int main() {
 	// kernal_init sets tck_, time and refresh_ to the current time, uptime zero
 	kernal = (struct Kernal){0};
 	fake_time = 12345;
-	kernal_init();
+	kernal_init(0);
 	assert(kernal.tck_ == 12345);
 	assert(kernal.time == 12345);
 	assert(kernal.refresh_ == 12345);
@@ -22,7 +22,7 @@ int main() {
 	// a delta that lands uptime.microseconds at exactly 1000000 carries one full second, remainder zero
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init();
+	kernal_init(0);
 	kernal.uptime.microseconds = 999999;
 	fake_time = 1;
 	kernal_loop();
@@ -31,7 +31,7 @@ int main() {
 	// a delta that overshoots 1000000 carries one second and keeps the remainder
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init();
+	kernal_init(0);
 	kernal.uptime.microseconds = 999999;
 	fake_time = 2;
 	kernal_loop();
@@ -52,7 +52,7 @@ int main() {
 	// uptime does not advance while OFF
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init();
+	kernal_init(0);
 	kernal.state = SYSTEM_STATE_OFF;
 	fake_time = 5000000;
 	kernal_loop();
@@ -60,7 +60,7 @@ int main() {
 	// refresh_ does not move before a full FPS_INTERVAL has elapsed
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init();
+	kernal_init(0);
 	fake_time = FPS_INTERVAL - 1;
 	kernal_loop();
 	assert(kernal.refresh_ == 0);
@@ -71,14 +71,14 @@ int main() {
 	// a jump of several FPS_INTERVALs snaps refresh_ straight to tck_, no catch-up steps
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init();
+	kernal_init(0);
 	fake_time = FPS_INTERVAL * 5 + 777;
 	kernal_loop();
 	assert(kernal.refresh_ == fake_time);
 	// one real second of elapsed time produces exactly SAMPLERATE stops, each 22 or 23 microseconds apart
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init();
+	kernal_init(0);
 	uint32_t previous = kernal.time;
 	uint32_t stops = 0;
 	for (uint32_t t = 1; t <= 1000000; t++) {
@@ -95,7 +95,7 @@ int main() {
 	// a stop already found must not be found again when no further real time has elapsed
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init();
+	kernal_init(0);
 	fake_time = 30;
 	kernal_loop();
 	uint32_t first_stop = kernal.time;
@@ -121,7 +121,7 @@ int main() {
 	// kernal_loop drains every due stop in one call and is left with less than one interval of headroom
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init();
+	kernal_init(0);
 	fake_time = 100000;
 	kernal_loop();
 	assert(kernal.time <= kernal.tck_);

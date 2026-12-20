@@ -2,8 +2,13 @@
 
 #include <assert.h>
 #include <math.h>
+#include <stdint.h>
 
 #define EPSILON 0.0001f
+
+uint32_t GETTIME() {
+	return 0;
+}
 
 int main() {
 	// value always stays within [-1, 1), for any frequency, control, and amount

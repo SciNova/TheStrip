@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include <stdio.h>
 
+uint32_t GETTIME() {
+	return 0;
+}
+
 #define TWO_PI_D 6.283185307179586
 #define DURATION 1.0
 #define STEP_HZ 0.1

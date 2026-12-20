@@ -25,7 +25,7 @@ export class View {
 		document.addEventListener('keyup', (event) => this.pressed[event.key.toLowerCase()] = false);
 	}
 
-	update() {
+	loop() {
 		let result = this.power.process(!!this.pressed['p']);
 		if (result === ButtonEvent.RELEASE) this.kernal.command(Command.POWER_RELEASE);
 		else if (result === ButtonEvent.HOLD) this.kernal.command(Command.POWER_HOLD);
@@ -36,7 +36,9 @@ export class View {
 
 		result = this.pause.process(!!this.pressed['enter']);
 		if (result === ButtonEvent.PRESS) this.kernal.command(Command.PAUSE_PRESS);
+	}
 
+	render() {
 		const uptime = this.kernal.uptime.seconds + this.kernal.uptime.microseconds / 1000000;
 		this.debugDom.textContent =
 			`kernal.uptime: ${uptime.toFixed(3)}\n` +

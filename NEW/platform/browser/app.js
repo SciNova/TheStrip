@@ -8,7 +8,7 @@ let view;
 
 async function setup() {
 	view = new View(kernal, application, document.getElementById('debug'), document.getElementById('strip'));
-	kernal.init();
+	kernal.init(0);
 	requestAnimationFrame(loop);
 
 	const ctx = new AudioContext();
@@ -20,7 +20,8 @@ async function setup() {
 
 function loop() {
 	kernal.loop();
-	view.update();
+	view.loop();
+	view.render();
 	requestAnimationFrame(loop);
 }
 

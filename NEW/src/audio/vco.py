@@ -1,7 +1,7 @@
 import math
-import random
 
 from common import SAMPLERATE, PI
+from kernal import kernal
 
 FREQUENCY_RANGE = 1.0
 
@@ -38,4 +38,4 @@ class VCO:
 		elif self.waveform == WaveformType.SAWTOOTH:
 			self.audio_out = 2 * fraction - 1
 		elif self.waveform == WaveformType.NOISE:
-			self.audio_out = random.random() * 2 - 1
+			self.audio_out = kernal.rnd() * 2 - 1

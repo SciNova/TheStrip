@@ -1,7 +1,8 @@
 #include "vco.h"
 
 #include <math.h>
-#include <stdlib.h>
+
+#include "kernal.h"
 
 void vco_render(VCO *vco) {
 	float freq = vco->frequency * powf(2.0f, vco->control * vco->amount * FREQUENCY_RANGE);
@@ -23,7 +24,7 @@ void vco_render(VCO *vco) {
 			vco->audio_out = 2 * fraction - 1.0f;
 			break;
 		case WAVEFORM_NOISE:
-			vco->audio_out = (float)rand() / RAND_MAX * 2 - 1;
+			vco->audio_out = kernal_rnd() * 2 - 1;
 			break;
 	}
 }
