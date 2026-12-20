@@ -1,0 +1,31 @@
+#include "kernal.h"
+
+#include <emscripten.h>
+
+uint32_t GETTIME() {
+	return (uint32_t)(uint64_t)(emscripten_get_now() * 1000);
+}
+
+void setup() {
+	kernal_init();
+}
+
+void loop() {
+	kernal_loop();
+}
+
+int main() {
+	setup();
+	emscripten_set_main_loop(loop, 0, 1);
+	return 0;
+}
+
+EMSCRIPTEN_KEEPALIVE
+uint8_t *get_pixels() {
+	return (uint8_t *)kernal.pixels;
+}
+
+EMSCRIPTEN_KEEPALIVE
+uint32_t get_resolution() {
+	return kernal.resolution;
+}
