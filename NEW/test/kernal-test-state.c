@@ -1,6 +1,5 @@
-#include "../src/core/kernal.h"
-#include "../src/core/application.h"
-#include "../src/core/command.h"
+#include "../kernal/kernal.h"
+#include "../kernal/command.h"
 
 #include <assert.h>
 #include <stdint.h>
@@ -11,20 +10,23 @@ uint32_t GETTIME() {
 	return fake_time;
 }
 
+void RENDER() {
+}
+
 int main() {
 	// kernal_init sets state to APP
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	assert(kernal.state == SYSTEM_STATE_APP);
 	// kernal_init zeroes application
 	application = (struct Application){100, 50, 25};
-	kernal_init(0);
+	kernal_init();
 	assert(application.time == 0 && application.delta == 0 && application.delay_time == 0);
 	// in APP mode, kernal_loop advances application's time and delta
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	fake_time = 30;
 	kernal_loop();
 	assert(application.time == 30);
@@ -32,7 +34,7 @@ int main() {
 	// in OFF mode, kernal_loop advances application
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	kernal.state = SYSTEM_STATE_OFF;
 	fake_time = 50;
 	kernal_loop();
@@ -40,7 +42,7 @@ int main() {
 	// delay_time counts down normally while the elapsed delta is smaller than it
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	application.delay_time = 100;
 	fake_time = 30;
 	kernal_loop();
@@ -48,7 +50,7 @@ int main() {
 	// delay_time clamps to exactly 0, rather than wrapping, when the elapsed delta is larger than it
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	application.delay_time = 10;
 	fake_time = 50;
 	kernal_loop();
@@ -56,7 +58,7 @@ int main() {
 	// delay_time already at 0 stays at 0
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	application.delay_time = 0;
 	fake_time = 30;
 	kernal_loop();
@@ -65,12 +67,12 @@ int main() {
 	kernal = (struct Kernal){0};
 	fake_time = 0;
 	kernal.paused = true;
-	kernal_init(0);
+	kernal_init();
 	assert(kernal.paused == false);
 	// while paused in APP mode, kernal_loop skips the whole application block: no time/delta/delay_time advance, no app_loop
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	kernal.paused = true;
 	application.delay_time = 100;
 	fake_time = 30;
@@ -80,7 +82,7 @@ int main() {
 	// delta is overwritten each loop, not accumulated
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	fake_time = 30;
 	kernal_loop();
 	assert(application.delta == 30);
@@ -100,7 +102,7 @@ int main() {
 	// POWER_LONG_PRESS restarts the kernal, even while OFF
 	kernal = (struct Kernal){0};
 	fake_time = 12345;
-	kernal_init(0);
+	kernal_init();
 	kernal.state = SYSTEM_STATE_OFF;
 	kernal.paused = true;
 	kernal.uptime.seconds = 77;
@@ -117,7 +119,7 @@ int main() {
 	// PAUSE_PRESS toggles paused while in APP mode
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	kernal_command(COMMAND_PLAY_PAUSE_PRESS);
 	assert(kernal.paused == true);
 	kernal_command(COMMAND_PLAY_PAUSE_PRESS);
@@ -125,21 +127,21 @@ int main() {
 	// PAUSE_PRESS does nothing in OFF mode
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	kernal.state = SYSTEM_STATE_OFF;
 	kernal_command(COMMAND_PLAY_PAUSE_PRESS);
 	assert(kernal.paused == false);
 	// PAUSE_PRESS does nothing in MENU mode
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	kernal.state = SYSTEM_STATE_MENU;
 	kernal_command(COMMAND_PLAY_PAUSE_PRESS);
 	assert(kernal.paused == false);
 	// MENU_LONG_PRESS restarts just the application while in APP mode
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	application.time = 999;
 	application.delay_time = 50;
 	kernal_command(COMMAND_MENU_LONG_PRESS);
@@ -148,7 +150,7 @@ int main() {
 	// MENU_LONG_PRESS does nothing outside APP mode
 	kernal = (struct Kernal){0};
 	fake_time = 0;
-	kernal_init(0);
+	kernal_init();
 	kernal.state = SYSTEM_STATE_OFF;
 	application.time = 999;
 	kernal_command(COMMAND_MENU_LONG_PRESS);

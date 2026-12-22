@@ -1,4 +1,4 @@
-#include "../src/hardware/sd.h"
+#include "../platform/host/sd.h"
 
 #include <assert.h>
 #include <string.h>

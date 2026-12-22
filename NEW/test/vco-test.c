@@ -1,4 +1,4 @@
-#include "../src/audio/vco.h"
+#include "../kernal/vco.h"
 
 #include <assert.h>
 #include <math.h>
@@ -7,6 +7,10 @@
 #define EPSILON 0.0001f
 
 uint32_t GETTIME() {
+	return 0;
+}
+
+float RANDOM() {
 	return 0;
 }
 

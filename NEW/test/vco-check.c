@@ -1,10 +1,14 @@
-#include "../src/audio/vco.h"
+#include "../kernal/vco.h"
 
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 
 uint32_t GETTIME() {
+	return 0;
+}
+
+float RANDOM() {
 	return 0;
 }
 

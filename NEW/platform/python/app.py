@@ -1,26 +1,57 @@
-import os
-import sys
+import random
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'core'))
-
-import kernal
+from kernal import kernal
+from application import application
+from MoodLight import MoodLight
 
 
 def GETTIME():
-	return (time.monotonic_ns() // 1000) & 0xFFFFFFFF
+	return time.monotonic_ns() // 1000 & 0xFFFFFFFF
 
 
-kernal.GETTIME = GETTIME
-
-def setup():
-	kernal.kernal.init(0)
+def RANDOM():
+	return random.random()
 
 
-def loop():
-	kernal.kernal.loop()
+def SEED(value):
+	pass
 
 
-setup()
+def RENDER():
+	pass
+
+
+import builtins
+builtins.GETTIME = GETTIME
+builtins.RANDOM = RANDOM
+builtins.SEED = SEED
+builtins.RENDER = RENDER
+
+game = None
+
+
+def app_init():
+	global game
+	game = MoodLight()
+	game.pixels = kernal.pixels
+
+
+def app_loop():
+	game.time = application.time
+	game.delta = application.delta
+	game.loop()
+
+
+def app_command(command):
+	game.command(command)
+
+
+application.init = app_init
+application.loop = app_loop
+application.command = app_command
+
+kernal.init()
+
 while True:
-	loop()
+	kernal.loop()

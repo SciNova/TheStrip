@@ -1,15 +1,35 @@
-import { kernal } from '../../src/core/kernal.js';
+import { kernal } from '../../kernal/js/kernal.js';
+import { application } from '../../kernal/js/application.js';
+import { MoodLight } from '../../apps/MoodLight/MoodLight.js';
 
-globalThis.GETTIME = () => Number(BigInt.asUintN(32, process.hrtime.bigint() / 1000n));
+globalThis.GETTIME = () => Number(process.hrtime.bigint() / 1000n) >>> 0;
+globalThis.RANDOM = () => Math.random();
+globalThis.SEED = () => {};
+globalThis.RENDER = () => {};
 
-function setup() {
-	kernal.init(0);
+let game = null;
+
+function appInit() {
+	game = new MoodLight();
+	game.pixels = kernal.pixels;
 }
 
-function loop() {
+function appLoop() {
+	game.time = application.time;
+	game.delta = application.delta;
+	game.loop();
+}
+
+function appCommand(command) {
+	game.command(command);
+}
+
+application.init = appInit;
+application.loop = appLoop;
+application.command = appCommand;
+
+kernal.init();
+
+for (;;) {
 	kernal.loop();
 }
-
-setup();
-for (;;)
-	loop();

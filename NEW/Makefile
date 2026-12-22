@@ -1,146 +1,62 @@
-BUILD = build
-BUILD_CPP = $(BUILD)/cpp
-SRC = src
-PLATFORM = platform
-INC = -I. -I$(SRC) -I$(SRC)/core -I$(SRC)/audio -I$(SRC)/hardware -DHAS_WIRED_PADS
-DEVLAB = $(HOME)/DevLab/DevLab.py
-CONTAINER = DEBIAN-13
+.PHONY: all kernal apps host host++ wasm wasm++ esp32 esp32++ uno uno++ stm32 test runtest runcheck clean
 
-.PHONY: core library test check host wasm clean
+all: kernal apps host host++ wasm wasm++ esp32 esp32++ uno uno++ test
 
-core: $(BUILD)/core.a $(BUILD_CPP)/core.a
+kernal:
+	$(MAKE) -C kernal
 
-$(BUILD)/core.a: $(BUILD)/kernal.o $(BUILD)/application.o $(BUILD)/button.o $(BUILD)/input.o $(BUILD)/vco.o $(BUILD)/vca.o $(BUILD)/vcf.o $(BUILD)/adsr.o
-	ar rcs $@ $^
+apps:
+	$(MAKE) -C apps
 
-$(BUILD_CPP)/core.a: $(BUILD_CPP)/kernal.o $(BUILD_CPP)/application.o $(BUILD_CPP)/button.o $(BUILD_CPP)/input.o $(BUILD_CPP)/vco.o $(BUILD_CPP)/vca.o $(BUILD_CPP)/vcf.o $(BUILD_CPP)/adsr.o
-	ar rcs $@ $^
+host:
+	$(MAKE) -C platform/host
 
-library: $(BUILD)/library.a
+host++:
+	$(MAKE) -C platform/host++
 
-$(BUILD)/library.a: $(BUILD)/library.o
-	ar rcs $@ $^
+wasm:
+	$(MAKE) -C platform/wasm
 
-$(BUILD)/kernal.o: $(SRC)/core/kernal.c $(SRC)/core/kernal.h $(SRC)/core/application.h $(SRC)/core/command.h $(SRC)/hardware/input.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -c $(SRC)/core/kernal.c -o $@
+wasm++:
+	$(MAKE) -C platform/wasm++
 
-$(BUILD)/application.o: $(SRC)/core/application.c $(SRC)/core/application.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -c $(SRC)/core/application.c -o $@
+esp32:
+	$(MAKE) -C platform/mcu/esp32
 
-$(BUILD)/button.o: $(SRC)/hardware/button.c $(SRC)/hardware/button.h $(SRC)/core/kernal.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -c $(SRC)/hardware/button.c -o $@
+esp32++:
+	$(MAKE) -C platform/mcu/esp32++
 
-$(BUILD)/input.o: $(SRC)/hardware/input.c $(SRC)/hardware/input.h $(SRC)/hardware/button.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -c $(SRC)/hardware/input.c -o $@
+uno:
+	$(MAKE) -C platform/mcu/uno
 
-$(BUILD)/vco.o: $(SRC)/audio/vco.c $(SRC)/audio/vco.h $(SRC)/core/common.h $(SRC)/core/kernal.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -c $(SRC)/audio/vco.c -o $@
+uno++:
+	$(MAKE) -C platform/mcu/uno++
 
-$(BUILD)/vca.o: $(SRC)/audio/vca.c $(SRC)/audio/vca.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -c $(SRC)/audio/vca.c -o $@
+stm32:
+	$(MAKE) -C platform/mcu/stm32
 
-$(BUILD)/vcf.o: $(SRC)/audio/vcf.c $(SRC)/audio/vcf.h $(SRC)/core/common.h $(SRC)/audio/vco.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -c $(SRC)/audio/vcf.c -o $@
+test:
+	$(MAKE) -C test
 
-$(BUILD)/adsr.o: $(SRC)/audio/adsr.c $(SRC)/audio/adsr.h $(SRC)/core/kernal.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -c $(SRC)/audio/adsr.c -o $@
+runtest: test
+	build/test/vco-test
+	build/test/kernal-test-clock
+	build/test/kernal-test-state
+	build/test/sd-test
 
-$(BUILD)/library/CROWD_CHEERING.h $(BUILD)/library/CROWD_BOOING.h: $(SRC)/library/CROWD_CHEERING.wav $(SRC)/library/CROWD_BOOING.wav $(SRC)/library/wav2data.py
-	mkdir -p $(BUILD)/library
-	cd $(BUILD)/library && python3 $(CURDIR)/$(SRC)/library/wav2data.py $(CURDIR)/$(SRC)/library/CROWD_CHEERING.wav $(CURDIR)/$(SRC)/library/CROWD_BOOING.wav
-
-$(BUILD)/library.o: $(SRC)/library/library.c $(SRC)/library/library.h $(BUILD)/library/CROWD_CHEERING.h $(BUILD)/library/CROWD_BOOING.h
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) -I$(BUILD) -c $(SRC)/library/library.c -o $@
-
-$(BUILD_CPP)/kernal.o: $(SRC)/core/kernal.cpp $(SRC)/core/kernal.hpp $(SRC)/core/common.hpp $(SRC)/core/application.hpp $(SRC)/core/command.hpp $(SRC)/hardware/input.hpp
-	mkdir -p $(BUILD_CPP)
-	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/core/kernal.cpp -o $@
-
-$(BUILD_CPP)/application.o: $(SRC)/core/application.cpp $(SRC)/core/application.hpp
-	mkdir -p $(BUILD_CPP)
-	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/core/application.cpp -o $@
-
-$(BUILD_CPP)/button.o: $(SRC)/hardware/button.cpp $(SRC)/hardware/button.hpp $(SRC)/core/kernal.hpp
-	mkdir -p $(BUILD_CPP)
-	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/hardware/button.cpp -o $@
-
-$(BUILD_CPP)/input.o: $(SRC)/hardware/input.cpp $(SRC)/hardware/input.hpp $(SRC)/hardware/button.hpp
-	mkdir -p $(BUILD_CPP)
-	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/hardware/input.cpp -o $@
-
-$(BUILD_CPP)/vco.o: $(SRC)/audio/vco.cpp $(SRC)/audio/vco.hpp $(SRC)/core/common.hpp $(SRC)/core/kernal.hpp
-	mkdir -p $(BUILD_CPP)
-	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/audio/vco.cpp -o $@
-
-$(BUILD_CPP)/vca.o: $(SRC)/audio/vca.cpp $(SRC)/audio/vca.hpp
-	mkdir -p $(BUILD_CPP)
-	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/audio/vca.cpp -o $@
-
-$(BUILD_CPP)/vcf.o: $(SRC)/audio/vcf.cpp $(SRC)/audio/vcf.hpp $(SRC)/core/common.hpp $(SRC)/audio/vco.hpp
-	mkdir -p $(BUILD_CPP)
-	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/audio/vcf.cpp -o $@
-
-$(BUILD_CPP)/adsr.o: $(SRC)/audio/adsr.cpp $(SRC)/audio/adsr.hpp $(SRC)/core/kernal.hpp
-	mkdir -p $(BUILD_CPP)
-	g++ -std=c++17 -Wall -Wextra $(INC) -c $(SRC)/audio/adsr.cpp -o $@
-
-test: $(BUILD)/vco-test $(BUILD)/kernal-test-clock $(BUILD)/kernal-test-state $(BUILD)/sd-test
-	$(BUILD)/vco-test
-	$(BUILD)/kernal-test-clock
-	$(BUILD)/kernal-test-state
-	$(BUILD)/sd-test
-
-check: $(BUILD)/vco-check
-	$(BUILD)/vco-check
-
-$(BUILD)/vco-test: test/vco-test.c $(BUILD)/core.a
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) test/vco-test.c $(BUILD)/core.a -lm -o $@
-
-$(BUILD)/vco-check: test/vco-check.c $(BUILD)/core.a
-	mkdir -p $(BUILD)
-	gcc -O3 -Wall -Wextra $(INC) test/vco-check.c $(BUILD)/core.a -lm -o $@
-
-$(BUILD)/kernal-test-clock: test/kernal-test-clock.c $(BUILD)/core.a
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) test/kernal-test-clock.c $(BUILD)/core.a -lm -o $@
-
-$(BUILD)/kernal-test-state: test/kernal-test-state.c $(BUILD)/core.a
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) test/kernal-test-state.c $(BUILD)/core.a -lm -o $@
-
-$(BUILD)/sd-test: test/sd-test.c $(SRC)/hardware/sd.h $(PLATFORM)/host/sd.c
-	mkdir -p $(BUILD)
-	gcc -Wall -Wextra $(INC) test/sd-test.c $(PLATFORM)/host/sd.c -o $@
-
-host: $(BUILD)/host/app $(BUILD)/host/cpp/app
-
-$(BUILD)/host/app: $(PLATFORM)/host/app.c $(BUILD)/core.a $(BUILD)/library.a
-	mkdir -p $(BUILD)/host
-	gcc -Wall -Wextra $(INC) $(PLATFORM)/host/app.c $(BUILD)/core.a $(BUILD)/library.a -lm -o $@
-
-$(BUILD)/host/cpp/app: $(PLATFORM)/host/app.cpp $(BUILD_CPP)/core.a $(BUILD)/library.a
-	mkdir -p $(BUILD)/host/cpp
-	g++ -std=c++17 -Wall -Wextra $(INC) $(PLATFORM)/host/app.cpp $(BUILD_CPP)/core.a $(BUILD)/library.a -lm -o $@
-
-wasm: $(BUILD)/wasm/app.js $(BUILD)/wasm/cpp/app.js
-
-$(BUILD)/wasm/app.js: $(PLATFORM)/wasm/app.c $(SRC)/core/kernal.c $(SRC)/core/application.c $(SRC)/hardware/input.c $(SRC)/audio/vco.c $(SRC)/audio/vca.c $(SRC)/audio/vcf.c $(SRC)/audio/adsr.c $(SRC)/library/library.c $(SRC)/core/kernal.h $(SRC)/core/application.h $(SRC)/core/command.h $(SRC)/core/common.h $(SRC)/hardware/input.h $(SRC)/library/library.h $(BUILD)/library/CROWD_CHEERING.h $(BUILD)/library/CROWD_BOOING.h
-	mkdir -p $(BUILD)/wasm
-	python3 $(DEVLAB) $(CONTAINER) login "source /root/emsdk/emsdk_env.sh && cd /host/STRIP/TheStrip/NEW && emcc $(PLATFORM)/wasm/app.c $(SRC)/core/kernal.c $(SRC)/core/application.c $(SRC)/hardware/input.c $(SRC)/audio/vco.c $(SRC)/audio/vca.c $(SRC)/audio/vcf.c $(SRC)/audio/adsr.c $(SRC)/library/library.c $(INC) -I$(BUILD) -s EXPORTED_RUNTIME_METHODS=['ccall','HEAPU8'] -o $(BUILD)/wasm/app.js"
-
-$(BUILD)/wasm/cpp/app.js: $(PLATFORM)/wasm/app.cpp $(SRC)/core/kernal.cpp $(SRC)/core/application.cpp $(SRC)/hardware/input.cpp $(SRC)/audio/vco.cpp $(SRC)/audio/vca.cpp $(SRC)/audio/vcf.cpp $(SRC)/audio/adsr.cpp $(SRC)/library/library.c $(SRC)/core/kernal.hpp $(SRC)/core/application.hpp $(SRC)/core/command.hpp $(SRC)/core/common.hpp $(SRC)/hardware/input.hpp $(SRC)/library/library.h $(BUILD)/library/CROWD_CHEERING.h $(BUILD)/library/CROWD_BOOING.h
-	mkdir -p $(BUILD)/wasm/cpp
-	python3 $(DEVLAB) $(CONTAINER) login "source /root/emsdk/emsdk_env.sh && cd /host/STRIP/TheStrip/NEW && emcc $(SRC)/library/library.c $(INC) -I$(BUILD) -c -o $(BUILD)/wasm/cpp/library.o && em++ -std=c++17 $(PLATFORM)/wasm/app.cpp $(SRC)/core/kernal.cpp $(SRC)/core/application.cpp $(SRC)/hardware/input.cpp $(SRC)/audio/vco.cpp $(SRC)/audio/vca.cpp $(SRC)/audio/vcf.cpp $(SRC)/audio/adsr.cpp $(BUILD)/wasm/cpp/library.o $(INC) -I$(BUILD) -s EXPORTED_RUNTIME_METHODS=['ccall','HEAPU8'] -o $(BUILD)/wasm/cpp/app.js"
+runcheck: test
+	build/test/vco-check
 
 clean:
-	rm -rf $(BUILD)
+	$(MAKE) -C kernal clean
+	$(MAKE) -C apps clean
+	$(MAKE) -C platform/host clean
+	$(MAKE) -C platform/host++ clean
+	$(MAKE) -C platform/wasm clean
+	$(MAKE) -C platform/wasm++ clean
+	$(MAKE) -C platform/mcu/esp32 clean
+	$(MAKE) -C platform/mcu/esp32++ clean
+	$(MAKE) -C platform/mcu/uno clean
+	$(MAKE) -C platform/mcu/uno++ clean
+	$(MAKE) -C platform/mcu/stm32 clean
+	$(MAKE) -C test clean

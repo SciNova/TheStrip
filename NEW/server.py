@@ -18,9 +18,9 @@ def wasm():
 	return render_template('wasm.html')
 
 
-@app.route('/wasm-cpp')
+@app.route('/wasm++')
 def wasm_cpp():
-	return render_template('wasm-cpp.html')
+	return render_template('wasm++.html')
 
 
 @app.route('/<path:filename>')
