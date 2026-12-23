@@ -1,3 +1,6 @@
+import { kernal, Kernal } from './kernal.js';
+import { Bleep } from '../../programs/Bleep.js';
+
 const RESOLUTION = 120;
 
 export class Executable {
@@ -19,6 +22,17 @@ export class Executable {
 	clear() {
 		for (let i = 0; i < this.resolution; i++) {
 			this.pixels[i] = 0;
+		}
+	}
+
+	play(sound, blop) {
+		if (typeof sound === 'number') {
+			if (kernal.bleeps)
+				this.play(kernal.bleeps[sound], kernal.blops ? kernal.blops[sound] : null);
+		} else if (sound instanceof Bleep) {
+			if (kernal.theme === Kernal.Theme.MODERN && blop)
+				this.play(blop);
+		} else if (kernal.theme === Kernal.Theme.MODERN && sound) {
 		}
 	}
 

@@ -13,6 +13,10 @@ class Kernal:
 		LAUNCHER = 1
 		PROGRAM = 2
 
+	class Theme:
+		RETRO = 0
+		MODERN = 1
+
 	def __init__(self):
 		self._tck = 0
 		self._refresh = 0
@@ -25,6 +29,9 @@ class Kernal:
 		self.pixels = [0] * RESOLUTION
 		self.resolution = RESOLUTION
 		self.program = None
+		self.theme = Kernal.Theme.MODERN
+		self.bleeps = None
+		self.blops = None
 
 	def init(self):
 		self._tck = GETTIME()

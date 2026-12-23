@@ -17,10 +17,10 @@ BUILD = $(ROOT)/build/host
 
 all: $(BUILD)/app
 
-$(ROOT)/build/kernal/kernal.a:
+$(ROOT)/build/kernal.a:
 	$(MAKE) -C $(KERNAL)
 
-$(ROOT)/build/programs/MoodLight.a:
+$(ROOT)/build/programs.a:
 	$(MAKE) -C $(PROGRAMS)
 
 $(BUILD)/app.o: app.cpp
@@ -31,8 +31,8 @@ $(BUILD)/sd.o: sd.c
 	mkdir -p $(BUILD)
 	$(CC) $(CFLAGS) -c sd.c -o $@
 
-$(BUILD)/app: $(BUILD)/app.o $(BUILD)/sd.o $(ROOT)/build/programs/MoodLight.a $(ROOT)/build/kernal/kernal.a
-	$(CXX) $(CXXFLAGS) $(BUILD)/app.o $(BUILD)/sd.o $(ROOT)/build/programs/MoodLight.a $(ROOT)/build/kernal/kernal.a -o $@
+$(BUILD)/app: $(BUILD)/app.o $(BUILD)/sd.o $(ROOT)/build/programs.a $(ROOT)/build/kernal.a
+	$(CXX) $(CXXFLAGS) $(BUILD)/app.o $(BUILD)/sd.o $(ROOT)/build/programs.a $(ROOT)/build/kernal.a -o $@
 
 clean:
 	rm -rf $(BUILD)

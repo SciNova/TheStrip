@@ -1,0 +1,11 @@
+class Sound:
+	SUCCESS = 0
+	FAILURE = 1
+	HIT = 2
+	MISS = 3
+	SPAWN = 4
+	WARNING = 5
+	SHOOT = 6
+	EXPLOSION = 7
+	TICK = 8
+	CHECKPOINT = 9

@@ -11,10 +11,6 @@ extern "C" {
 extern uint32_t GETTIME();
 extern float RANDOM();
 extern void SEED(uint32_t value);
-extern float MIN(float x, float y);
-extern float MAX(float x, float y);
-extern float ABS(float x);
-extern float ROUND(float x);
 extern void RENDER();
 #ifdef HAS_WIRED_PADS
 extern void READ_BUTTONS();
@@ -38,6 +34,11 @@ public:
 		PROGRAM,
 	};
 
+	enum class Theme {
+		RETRO,
+		MODERN,
+	};
+
 	static constexpr float SAMPLERATE_INTERVAL = 1000000.0f / SAMPLERATE;
 	static constexpr float FPS_INTERVAL = 1000000.0f / FPS;
 
@@ -48,6 +49,9 @@ public:
 	bool paused = false;
 	uint32_t pixels[RESOLUTION] = {};
 	uint32_t resolution = RESOLUTION;
+	Theme theme = Theme::MODERN;
+	const Bleep *bleeps = nullptr;
+	const Blop *blops = nullptr;
 
 	void init();
 	void loop();

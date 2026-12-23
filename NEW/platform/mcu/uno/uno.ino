@@ -1,9 +1,12 @@
 #include <Arduino.h>
-#include <math.h>
+#undef min
+#undef max
+#undef abs
+#undef round
 #include <new>
 
-#include "c/kernal.h"
-#include "c/input.h"
+#include "kernal.h"
+#include "input.h"
 #include "MoodLight.h"
 
 extern "C" {
@@ -23,22 +26,6 @@ float RANDOM() {
 
 void SEED(uint32_t value) {
 	randomSeed(value);
-}
-
-float MIN(float x, float y) {
-	return x < y ? x : y;
-}
-
-float MAX(float x, float y) {
-	return x > y ? x : y;
-}
-
-float ABS(float x) {
-	return fabsf(x);
-}
-
-float ROUND(float x) {
-	return roundf(x);
 }
 
 void RENDER() {
@@ -69,11 +56,11 @@ extern "C" {
 
 void setup() {
 	programInit();
-	kernal_init();
+	kernal.init();
 }
 
 void loop() {
-	kernal_loop();
+	kernal.loop();
 }
 
 }

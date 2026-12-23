@@ -1,6 +1,8 @@
 import math
 
 from config import RESOLUTION
+from kernal import kernal, Kernal
+from Bleep import Bleep
 
 
 class Executable:
@@ -22,6 +24,16 @@ class Executable:
 	def clear(self):
 		for i in range(self.resolution):
 			self.pixels[i] = 0
+
+	def play(self, sound, blop=None):
+		if isinstance(sound, int):
+			if kernal.bleeps:
+				self.play(kernal.bleeps[sound], kernal.blops[sound] if kernal.blops else None)
+		elif isinstance(sound, Bleep):
+			if kernal.theme == Kernal.Theme.MODERN and blop:
+				self.play(blop)
+		elif kernal.theme == Kernal.Theme.MODERN and sound:
+			pass
 
 	def seed(self, x):
 		SEED(x)
@@ -52,7 +64,8 @@ class Executable:
 		return math.trunc(x)
 
 	def round(self, x):
-		return round(x)
+		whole = math.floor(x)
+		return whole + 1 if x - whole >= 0.5 else whole
 
 	def mod(self, x, y):
 		return math.fmod(x, y)

@@ -2,12 +2,10 @@
 
 #include <math.h>
 
+#include "../programs/Bleep.h"
+#include "../programs/Blop.h"
 #include "config.h"
-
-extern "C" {
-extern float RANDOM();
-extern void SEED(uint32_t value);
-}
+#include "kernal.h"
 
 Executable::Executable() {
 	create = nullptr;
@@ -16,7 +14,7 @@ Executable::Executable() {
 	command = nullptr;
 	time = 0;
 	delta = 0;
-	delay_time = 0;
+	delayTime = 0;
 	pixels = nullptr;
 	resolution = RESOLUTION;
 }
@@ -25,6 +23,28 @@ void Executable::clear() {
 	for (uint32_t i = 0; i < resolution; i++) {
 		pixels[i] = 0;
 	}
+}
+
+void Executable::play(Sound sound) {
+	if (!kernal.bleeps)
+		return;
+	const Blop *blop = kernal.blops ? &kernal.blops[(int)sound] : nullptr;
+	play(kernal.bleeps[(int)sound], blop);
+}
+
+void Executable::play(const Bleep &bleep, const Blop *blop) {
+	if (kernal.theme == Kernal::Theme::MODERN && blop && blop->size)
+		play(blop);
+	else
+		play(bleep);
+}
+
+void Executable::play(const Bleep &bleep) {
+}
+
+void Executable::play(const Blop *blop) {
+	if (kernal.theme != Kernal::Theme::MODERN || !blop)
+		return;
 }
 
 void Executable::seed(float x) {
@@ -54,6 +74,10 @@ uint32_t Executable::hsvToRgb(float h, float s, float v) {
 	return ((uint32_t)(r * 255.0f) << 16) | ((uint32_t)(g * 255.0f) << 8) | (uint32_t)(b * 255.0f);
 }
 
+float Executable::abs(float x) {
+	return fabsf(x);
+}
+
 float Executable::floor(float x) {
 	return floorf(x);
 }
@@ -66,8 +90,21 @@ float Executable::trunc(float x) {
 	return truncf(x);
 }
 
+float Executable::round(float x) {
+	float whole = floorf(x);
+	return x - whole >= 0.5f ? whole + 1.0f : whole;
+}
+
 float Executable::mod(float x, float y) {
 	return fmodf(x, y);
+}
+
+float Executable::min(float x, float y) {
+	return x < y ? x : y;
+}
+
+float Executable::max(float x, float y) {
+	return x > y ? x : y;
 }
 
 float Executable::hypot(float x, float y) {
@@ -114,6 +151,20 @@ float Executable::tanh(float x) {
 	return tanhf(x);
 }
 
+#ifndef __AVR__
+float Executable::asinh(float x) {
+	return asinhf(x);
+}
+
+float Executable::acosh(float x) {
+	return acoshf(x);
+}
+
+float Executable::atanh(float x) {
+	return atanhf(x);
+}
+#endif
+
 float Executable::exp(float x) {
 	return expf(x);
 }
@@ -121,6 +172,12 @@ float Executable::exp(float x) {
 float Executable::log(float x) {
 	return logf(x);
 }
+
+#ifndef __AVR__
+float Executable::log2(float x) {
+	return log2f(x);
+}
+#endif
 
 float Executable::log10(float x) {
 	return log10f(x);

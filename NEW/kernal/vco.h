@@ -10,6 +10,9 @@ enum class WaveformType {
 	SQUARE,
 	SAWTOOTH,
 	NOISE,
+	WASTOOTH,
+	NISUS,
+	SUARQE,
 };
 
 class VCO {
@@ -24,6 +27,7 @@ public:
 
 private:
 	float phase = 0;
+	float noise = 0;
 };
 
 #endif

@@ -34,9 +34,9 @@ int main() {
 	// kernal.init zeroes the program
 	test_program.time = 100;
 	test_program.delta = 50;
-	test_program.delay_time = 25;
+	test_program.delayTime = 25;
 	kernal.init();
-	assert(program->time == 0 && program->delta == 0 && program->delay_time == 0);
+	assert(program->time == 0 && program->delta == 0 && program->delayTime == 0);
 	// in APP mode, kernal.loop advances the program's time and delta
 	kernal = Kernal();
 	fake_time = 0;
@@ -53,46 +53,46 @@ int main() {
 	fake_time = 50;
 	kernal.loop();
 	assert(program->time == 0 && program->delta == 0);
-	// delay_time counts down normally while the elapsed delta is smaller than it
+	// delayTime counts down normally while the elapsed delta is smaller than it
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.init();
-	program->delay_time = 100;
+	program->delayTime = 100;
 	fake_time = 30;
 	kernal.loop();
-	assert(program->delay_time == 70);
-	// delay_time clamps to exactly 0, rather than wrapping, when the elapsed delta is larger than it
+	assert(program->delayTime == 70);
+	// delayTime clamps to exactly 0, rather than wrapping, when the elapsed delta is larger than it
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.init();
-	program->delay_time = 10;
+	program->delayTime = 10;
 	fake_time = 50;
 	kernal.loop();
-	assert(program->delay_time == 0);
-	// delay_time already at 0 stays at 0
+	assert(program->delayTime == 0);
+	// delayTime already at 0 stays at 0
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.init();
-	program->delay_time = 0;
+	program->delayTime = 0;
 	fake_time = 30;
 	kernal.loop();
-	assert(program->delay_time == 0);
+	assert(program->delayTime == 0);
 	// kernal.init resets paused to false
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.paused = true;
 	kernal.init();
 	assert(kernal.paused == false);
-	// while paused in APP mode, kernal.loop skips the whole program block: no time/delta/delay_time advance, no program loop
+	// while paused in APP mode, kernal.loop skips the whole program block: no time/delta/delayTime advance, no program loop
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.init();
 	kernal.paused = true;
-	program->delay_time = 100;
+	program->delayTime = 100;
 	fake_time = 30;
 	kernal.loop();
 	assert(program->time == 0 && program->delta == 0);
-	assert(program->delay_time == 100);
+	assert(program->delayTime == 100);
 	// delta is overwritten each loop, not accumulated
 	kernal = Kernal();
 	fake_time = 0;
@@ -157,9 +157,9 @@ int main() {
 	fake_time = 0;
 	kernal.init();
 	program->time = 999;
-	program->delay_time = 50;
+	program->delayTime = 50;
 	kernal.command(Command::MENU_LONG_PRESS);
-	assert(program->time == 0 && program->delay_time == 0);
+	assert(program->time == 0 && program->delayTime == 0);
 	assert(kernal.state == Kernal::State::PROGRAM);
 	// MENU_LONG_PRESS does nothing outside APP mode
 	kernal = Kernal();

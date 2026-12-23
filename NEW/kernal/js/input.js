@@ -54,59 +54,59 @@ export class Pad {
 
 		event = this.buttonA.process(!!((this.pinsIn >> PadButton.A) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.A_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.A_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.A_RELEASE);
 
 		event = this.buttonB.process(!!((this.pinsIn >> PadButton.B) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.B_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.B_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.B_RELEASE);
 
 		event = this.buttonC.process(!!((this.pinsIn >> PadButton.C) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.C_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.C_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.C_RELEASE);
 
 		event = this.buttonD.process(!!((this.pinsIn >> PadButton.D) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.D_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.D_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.D_RELEASE);
 
 		event = this.buttonX.process(!!((this.pinsIn >> PadButton.X) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.X_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.X_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.X_RELEASE);
 
 		event = this.buttonY.process(!!((this.pinsIn >> PadButton.Y) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.Y_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.Y_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.Y_RELEASE);
 
 		event = this.buttonZ.process(!!((this.pinsIn >> PadButton.Z) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.Z_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.Z_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.Z_RELEASE);
 
 		event = this.buttonW.process(!!((this.pinsIn >> PadButton.W) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.W_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.W_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.W_RELEASE);
 
 		event = this.fireButton.process(!!((this.pinsIn >> PadButton.FIRE) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.FIRE_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.FIRE_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.FIRE_RELEASE);
 
 		event = this.fire2Button.process(!!((this.pinsIn >> PadButton.FIRE2) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.FIRE2_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.FIRE2_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.FIRE2_RELEASE);
 
 		event = this.upButton.process(!!((this.pinsIn >> PadButton.UP) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.UP_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.UP_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.UP_RELEASE);
 
 		event = this.downButton.process(!!((this.pinsIn >> PadButton.DOWN) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.DOWN_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.DOWN_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.DOWN_RELEASE);
 
 		event = this.leftButton.process(!!((this.pinsIn >> PadButton.LEFT) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.LEFT_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.LEFT_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.LEFT_RELEASE);
 
 		event = this.rightButton.process(!!((this.pinsIn >> PadButton.RIGHT) & 1));
 		if (event === ButtonEvent.PRESS) kernal.command(Command.RIGHT_PRESS);
-		else if (event === ButtonEvent.RELEASE) kernal.command(Command.RIGHT_RELEASE);
+		else if (event === ButtonEvent.RELEASE || event === ButtonEvent.HOLDRELEASE) kernal.command(Command.RIGHT_RELEASE);
 
 		event = this.powerButton.process(!!((this.pinsIn >> PadButton.POWER) & 1));
 		if (event === ButtonEvent.RELEASE) kernal.command(Command.POWER_SHORT_PRESS);

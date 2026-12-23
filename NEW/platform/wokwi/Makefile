@@ -34,6 +34,8 @@ HDRS = \
 	$(KERNAL)/vcf.h \
 	$(KERNAL)/vco.h \
 	$(PROGRAMS)/Program.h \
+	$(PROGRAMS)/Bleep.h \
+	$(PROGRAMS)/Blop.h \
 	$(KERNAL)/Executable.h \
 	$(PROGRAMS)/MoodLight/MoodLight.h
 

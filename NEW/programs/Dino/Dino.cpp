@@ -47,7 +47,7 @@ void Dino::Obstacle::render(Dino &game, int position) {
 	}
 
 	int center = game.resolution / 2;
-	int shadowSize = abs(position - center) * size / center;
+	int shadowSize = game.abs(position - center) * size / center;
 	int shadowStart = position < center ? start + size : start - shadowSize;
 	for (int i = shadowStart; i < shadowStart + shadowSize; i++) {
 		if (i >= 0 && i < (int)game.resolution)

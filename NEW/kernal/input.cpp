@@ -16,59 +16,59 @@ void Pad::loop() {
 
 	event = buttonA.process((pinsIn >> BUTTON_A) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::A_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::A_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::A_RELEASE);
 
 	event = buttonB.process((pinsIn >> BUTTON_B) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::B_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::B_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::B_RELEASE);
 
 	event = buttonC.process((pinsIn >> BUTTON_C) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::C_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::C_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::C_RELEASE);
 
 	event = buttonD.process((pinsIn >> BUTTON_D) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::D_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::D_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::D_RELEASE);
 
 	event = buttonX.process((pinsIn >> BUTTON_X) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::X_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::X_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::X_RELEASE);
 
 	event = buttonY.process((pinsIn >> BUTTON_Y) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::Y_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::Y_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::Y_RELEASE);
 
 	event = buttonZ.process((pinsIn >> BUTTON_Z) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::Z_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::Z_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::Z_RELEASE);
 
 	event = buttonW.process((pinsIn >> BUTTON_W) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::W_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::W_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::W_RELEASE);
 
 	event = fireButton.process((pinsIn >> BUTTON_FIRE) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::FIRE_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::FIRE_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::FIRE_RELEASE);
 
 	event = fire2Button.process((pinsIn >> BUTTON_FIRE2) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::FIRE2_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::FIRE2_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::FIRE2_RELEASE);
 
 	event = upButton.process((pinsIn >> BUTTON_UP) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::UP_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::UP_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::UP_RELEASE);
 
 	event = downButton.process((pinsIn >> BUTTON_DOWN) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::DOWN_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::DOWN_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::DOWN_RELEASE);
 
 	event = leftButton.process((pinsIn >> BUTTON_LEFT) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::LEFT_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::LEFT_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::LEFT_RELEASE);
 
 	event = rightButton.process((pinsIn >> BUTTON_RIGHT) & 1);
 	if (event == ButtonEvent::PRESS) kernal.command(Command::RIGHT_PRESS);
-	else if (event == ButtonEvent::RELEASE) kernal.command(Command::RIGHT_RELEASE);
+	else if (event == ButtonEvent::RELEASE || event == ButtonEvent::HOLDRELEASE) kernal.command(Command::RIGHT_RELEASE);
 
 	event = powerButton.process((pinsIn >> BUTTON_POWER) & 1);
 	if (event == ButtonEvent::RELEASE) kernal.command(Command::POWER_SHORT_PRESS);

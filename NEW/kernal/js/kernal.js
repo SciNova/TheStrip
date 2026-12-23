@@ -8,6 +8,11 @@ export class Kernal {
 		static PROGRAM = 2;
 	};
 
+	static Theme = class {
+		static RETRO = 0;
+		static MODERN = 1;
+	};
+
 	static RESOLUTION = RESOLUTION;
 	static SAMPLERATE_INTERVAL = 1000000 / SAMPLERATE;
 	static FPS_INTERVAL = 1000000 / FPS;
@@ -26,6 +31,9 @@ export class Kernal {
 	pixels = new Array(RESOLUTION).fill(0);
 	resolution = RESOLUTION;
 	program = null;
+	theme = Kernal.Theme.MODERN;
+	bleeps = null;
+	blops = null;
 
 	init() {
 		this.#tck = GETTIME();

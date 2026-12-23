@@ -18,7 +18,7 @@ void Kernal::init() {
 			program->destroy();
 		program->time = 0;
 		program->delta = 0;
-		program->delay_time = 0;
+		program->delayTime = 0;
 		if (program->create)
 			program->create();
 	}
@@ -51,11 +51,11 @@ void Kernal::loop() {
 	if (this->state == State::PROGRAM && !this->paused && program) {
 		program->delta = delta;
 		program->time += delta;
-		if (program->delay_time > 0) {
-			if (delta >= program->delay_time) {
-				program->delay_time = 0;
+		if (program->delayTime > 0) {
+			if (delta >= program->delayTime) {
+				program->delayTime = 0;
 			} else {
-				program->delay_time -= delta;
+				program->delayTime -= delta;
 			}
 		}
 		if (program->loop)
@@ -98,7 +98,7 @@ void Kernal::command(Command command) {
 				if (program->destroy)
 					program->destroy();
 				program->time = 0;
-				program->delay_time = 0;
+				program->delayTime = 0;
 				if (program->create)
 					program->create();
 			}

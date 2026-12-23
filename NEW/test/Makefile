@@ -21,7 +21,7 @@ $(BUILD)/kernal-test-clock: kernal-test-clock.cpp ../kernal/kernal.cpp ../kernal
 	mkdir -p $(BUILD)
 	$(CXX) $(CXXFLAGS) kernal-test-clock.cpp ../kernal/kernal.cpp -lm -o $@
 
-$(BUILD)/kernal-test-state: kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/Executable.cpp ../kernal/kernal.h ../programs/Command.h ../kernal/input.h ../kernal/button.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
+$(BUILD)/kernal-test-state: kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/Executable.cpp ../programs/Bleep.h ../programs/Blop.h ../kernal/adsr.h ../kernal/vco.h ../kernal/kernal.h ../programs/Command.h ../kernal/input.h ../kernal/button.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
 	mkdir -p $(BUILD)
 	$(CXX) $(CXXFLAGS) kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/Executable.cpp -lm -o $@
 
