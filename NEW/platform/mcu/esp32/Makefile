@@ -2,7 +2,7 @@ include ../esp32.mk
 
 ROOT = ../../..
 KERNAL = $(ROOT)/kernal
-APPS = $(ROOT)/apps
+PROGRAMS = $(ROOT)/programs
 
 BUILD = $(ROOT)/build/esp32
 SKETCH_DIR = /host/STRIP/TheStrip/NEW/platform/mcu/esp32
@@ -40,9 +40,8 @@ DEFINES = \
 INC = \
 	-I. \
 	-I$(KERNAL) \
-	-I$(KERNAL)/cpp \
-	-I$(APPS) \
-	-I$(APPS)/MoodLight \
+	-I$(PROGRAMS) \
+	-I$(PROGRAMS)/MoodLight \
 	-DHAS_WIRED_PADS \
 	-iprefix $(ESP32_LIBS)/include/ \
 	@$(ESP32_LIBS)/flags/includes \
@@ -55,8 +54,7 @@ CORE_C_SRCS = $(filter %.c,$(ESP32_BASE_SRCS))
 
 OWN_CPP_SRCS = \
 	esp32.ino \
-	$(APPS)/App.cpp \
-	$(APPS)/MoodLight/MoodLight.cpp
+	$(PROGRAMS)/MoodLight/MoodLight.cpp
 
 CORE_OBJS = $(foreach s,$(CORE_CPP_SRCS) $(CORE_C_SRCS),$(BUILD)/core/$(notdir $(s)).o)
 OWN_OBJS = $(foreach s,$(OWN_CPP_SRCS),$(BUILD)/own/$(notdir $(s)).o)
@@ -84,10 +82,10 @@ $(BUILD)/own/$(notdir $(1)).o: $(1)
 endef
 $(foreach s,$(OWN_CPP_SRCS),$(eval $(call OWN_CPP_RULE,$(s))))
 
-$(BUILD)/own/esp32.ino.o: $(KERNAL)/kernal.h $(KERNAL)/input.h $(KERNAL)/button.h $(KERNAL)/cpp/command.hpp $(KERNAL)/config.h
+$(BUILD)/own/esp32.ino.o: $(KERNAL)/kernal.h $(KERNAL)/input.h $(KERNAL)/button.h $(PROGRAMS)/Command.h $(KERNAL)/config.h $(PROGRAMS)/Program.h $(KERNAL)/Executable.h
 
 $(BUILD)/kernal.a: FORCE
-	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && make -C $(KERNAL) ../build/esp32/kernal.a BUILD=../build/esp32 CC='$(CCACHE) $(XTENSA_BIN)/xtensa-esp32-elf-gcc' AR='$(XTENSA_BIN)/xtensa-esp32-elf-gcc-ar' CFLAGS='-c @$(ESP32_LIBS)/flags/c_flags -w -Os -Werror=return-type -DHAS_WIRED_PADS'"
+	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && make -C $(KERNAL) ../build/esp32/kernal.a BUILD=../build/esp32 CXX='$(CCACHE) $(XTENSA_BIN)/xtensa-esp32-elf-g++' AR='$(XTENSA_BIN)/xtensa-esp32-elf-gcc-ar' CXXFLAGS='-c @$(ESP32_LIBS)/flags/cpp_flags -w -Os -Werror=return-type -DHAS_WIRED_PADS -I.'"
 
 $(BUILD)/core.a: $(CORE_OBJS)
 	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && rm -f $(BUILD)/core.a && $(XTENSA_BIN)/xtensa-esp32-elf-gcc-ar cr $(BUILD)/core.a $(BUILD)/core/*.o"

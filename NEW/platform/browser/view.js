@@ -1,10 +1,9 @@
-import { SystemState } from '../../kernal/js/kernal.js';
+import { Kernal } from '../../kernal/js/kernal.js';
 import { PadButton, hostPad, guestPad } from '../../kernal/js/input.js';
 
 export class View {
-	constructor(kernal, application, debugDom, stripDom) {
+	constructor(kernal, debugDom, stripDom) {
 		this.kernal = kernal;
-		this.application = application;
 		this.debugDom = debugDom;
 		this.stripDom = stripDom;
 		this.pixelElements = [];
@@ -101,10 +100,10 @@ export class View {
 			`kernal.uptime: ${uptime.toFixed(3)}\n` +
 			`kernal.state: ${this.kernal.state}\n` +
 			`kernal.paused: ${this.kernal.paused}\n` +
-			`application.time: ${(this.application.time / 1000000).toFixed(3)}\n` +
-			`application.delayTime: ${(this.application.delayTime / 1000000).toFixed(3)}`;
+			`program.time: ${(this.kernal.program.time / 1000000).toFixed(3)}\n` +
+			`program.delayTime: ${(this.kernal.program.delayTime / 1000000).toFixed(3)}`;
 
-		if (this.kernal.state === SystemState.OFF) {
+		if (this.kernal.state === Kernal.State.OFF) {
 			for (let i = 0; i < this.kernal.resolution; i++) {
 				this.pixelElements[i].style.backgroundColor = 'rgb(0, 0, 0)';
 			}

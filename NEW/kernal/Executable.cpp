@@ -1,0 +1,139 @@
+#include "Executable.h"
+
+#include <math.h>
+
+#include "config.h"
+
+extern "C" {
+extern float RANDOM();
+extern void SEED(uint32_t value);
+}
+
+Executable::Executable() {
+	create = nullptr;
+	loop = nullptr;
+	destroy = nullptr;
+	command = nullptr;
+	time = 0;
+	delta = 0;
+	delay_time = 0;
+	pixels = nullptr;
+	resolution = RESOLUTION;
+}
+
+void Executable::clear() {
+	for (uint32_t i = 0; i < resolution; i++) {
+		pixels[i] = 0;
+	}
+}
+
+void Executable::seed(float x) {
+	SEED(x);
+}
+
+float Executable::rnd() {
+	return RANDOM();
+}
+
+uint32_t Executable::hsvToRgb(float h, float s, float v) {
+	h = h * 6.0f;
+	int i = (int)floorf(h);
+	float f = h - i;
+	float p = v * (1.0f - s);
+	float q = v * (1.0f - f * s);
+	float t = v * (1.0f - (1.0f - f) * s);
+	float r, g, b;
+	switch (((i % 6) + 6) % 6) {
+		case 0: r = v; g = t; b = p; break;
+		case 1: r = q; g = v; b = p; break;
+		case 2: r = p; g = v; b = t; break;
+		case 3: r = p; g = q; b = v; break;
+		case 4: r = t; g = p; b = v; break;
+		default: r = v; g = p; b = q; break;
+	}
+	return ((uint32_t)(r * 255.0f) << 16) | ((uint32_t)(g * 255.0f) << 8) | (uint32_t)(b * 255.0f);
+}
+
+float Executable::floor(float x) {
+	return floorf(x);
+}
+
+float Executable::ceil(float x) {
+	return ceilf(x);
+}
+
+float Executable::trunc(float x) {
+	return truncf(x);
+}
+
+float Executable::mod(float x, float y) {
+	return fmodf(x, y);
+}
+
+float Executable::hypot(float x, float y) {
+	return hypotf(x, y);
+}
+
+float Executable::sin(float x) {
+	return sinf(x);
+}
+
+float Executable::cos(float x) {
+	return cosf(x);
+}
+
+float Executable::tan(float x) {
+	return tanf(x);
+}
+
+float Executable::asin(float x) {
+	return asinf(x);
+}
+
+float Executable::acos(float x) {
+	return acosf(x);
+}
+
+float Executable::atan(float x) {
+	return atanf(x);
+}
+
+float Executable::atan2(float y, float x) {
+	return atan2f(y, x);
+}
+
+float Executable::sinh(float x) {
+	return sinhf(x);
+}
+
+float Executable::cosh(float x) {
+	return coshf(x);
+}
+
+float Executable::tanh(float x) {
+	return tanhf(x);
+}
+
+float Executable::exp(float x) {
+	return expf(x);
+}
+
+float Executable::log(float x) {
+	return logf(x);
+}
+
+float Executable::log10(float x) {
+	return log10f(x);
+}
+
+float Executable::pow(float x, float y) {
+	return powf(x, y);
+}
+
+float Executable::sqrt(float x) {
+	return sqrtf(x);
+}
+
+float Executable::cbrt(float x) {
+	return cbrtf(x);
+}

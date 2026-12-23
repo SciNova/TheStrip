@@ -1,31 +1,31 @@
 #ifndef BUTTON_H
 #define BUTTON_H
 
-#include <stdbool.h>
 #include <stdint.h>
 
-#define BUTTON_HOLD_DURATION 5000000 // microseconds
+constexpr uint32_t BUTTON_HOLD_DURATION = 5000000; // microseconds
 
-enum ButtonState {
-	BUTTON_STATE_IDLE,
-	BUTTON_STATE_PRESS,
-	BUTTON_STATE_HOLD,
+enum class ButtonState {
+	IDLE,
+	PRESS,
+	HOLD,
 };
 
-enum ButtonEvent {
-	BUTTON_EVENT_NONE,
-	BUTTON_EVENT_PRESS,
-	BUTTON_EVENT_RELEASE,
-	BUTTON_EVENT_HOLD,
-	BUTTON_EVENT_HOLDRELEASE,
+enum class ButtonEvent {
+	NONE,
+	PRESS,
+	RELEASE,
+	HOLD,
+	HOLDRELEASE,
 };
 
-typedef struct {
-	enum ButtonState state;
-	uint32_t press_timestamp;
-	bool held;
-} Button;
+class Button {
+public:
+	ButtonState state = ButtonState::IDLE;
+	uint32_t pressTimestamp = 0;
+	bool held = false;
 
-enum ButtonEvent button_process(Button *button, bool value);
+	ButtonEvent process(bool value);
+};
 
 #endif

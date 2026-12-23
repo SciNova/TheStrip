@@ -18,11 +18,6 @@ def wasm():
 	return render_template('wasm.html')
 
 
-@app.route('/wasm++')
-def wasm_cpp():
-	return render_template('wasm++.html')
-
-
 @app.route('/<path:filename>')
 def static_files(filename):
 	return send_from_directory(ROOT, filename)

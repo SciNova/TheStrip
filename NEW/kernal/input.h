@@ -1,8 +1,6 @@
 #ifndef INPUT_H
 #define INPUT_H
 
-#include <stdint.h>
-
 #include "button.h"
 
 #ifdef HAS_WIRED_PADS
@@ -31,66 +29,64 @@ enum PadButton {
 	BUTTON_PREV = 19,
 };
 
-struct Pad {
-	uint32_t pins_in;
-	Button button_a;
-	Button button_b;
-	Button button_c;
-	Button button_d;
-	Button button_x;
-	Button button_y;
-	Button button_z;
-	Button button_w;
-	Button fire_button;
-	Button fire2_button;
-	Button up_button;
-	Button down_button;
-	Button left_button;
-	Button right_button;
-	Button power_button;
-	Button menu_button;
-	Button play_pause_button;
-	Button bt_ble_button;
-	Button next_button;
-	Button prev_button;
+class Pad {
+public:
+	uint32_t pinsIn = 0;
+	Button buttonA;
+	Button buttonB;
+	Button buttonC;
+	Button buttonD;
+	Button buttonX;
+	Button buttonY;
+	Button buttonZ;
+	Button buttonW;
+	Button fireButton;
+	Button fire2Button;
+	Button upButton;
+	Button downButton;
+	Button leftButton;
+	Button rightButton;
+	Button powerButton;
+	Button menuButton;
+	Button playPauseButton;
+	Button btBleButton;
+	Button nextButton;
+	Button prevButton;
+
+	void init();
+	void loop();
 };
 
-extern struct Pad host_pad;
-extern struct Pad guest_pad;
-
-void pad_init(struct Pad *pad);
-void pad_loop(struct Pad *pad);
+extern Pad hostPad;
+extern Pad guestPad;
 
 #endif
 
 #ifdef HAS_BLE
 
-struct BlePad {
-	uint8_t dummy;
+class BlePad {
 };
 
-extern struct BlePad host_ble_pad;
-extern struct BlePad guest_ble_pad;
+extern BlePad hostBlePad;
+extern BlePad guestBlePad;
 
 #endif
 
 #ifdef HAS_IR
 
-struct IrRemote {
-	uint8_t dummy;
+class IrRemote {
 };
 
-extern struct IrRemote ir_remote;
+extern IrRemote irRemote;
 
 #endif
 
 #ifdef HAS_CANBUS
 
-struct CanbusConverter {
-	uint8_t dummy;
+class CanbusConverter {
 };
 
-extern struct CanbusConverter canbus_converter;
+extern CanbusConverter canbusConverter;
 
 #endif
 

@@ -1,14 +1,13 @@
-import { application } from './application.js';
-import { Command } from './command.js';
+import { Command } from '../../programs/Command.js';
 import { FPS, SAMPLERATE, RESOLUTION } from './config.js';
 
-export class SystemState {
-	static OFF = 0;
-	static MENU = 1;
-	static APP = 2;
-}
-
 export class Kernal {
+	static State = class {
+		static OFF = 0;
+		static LAUNCHER = 1;
+		static PROGRAM = 2;
+	};
+
 	static RESOLUTION = RESOLUTION;
 	static SAMPLERATE_INTERVAL = 1000000 / SAMPLERATE;
 	static FPS_INTERVAL = 1000000 / FPS;
@@ -22,10 +21,11 @@ export class Kernal {
 		seconds: 0,
 		microseconds: 0,
 	};
-	state = SystemState.OFF;
+	state = Kernal.State.OFF;
 	paused = false;
 	pixels = new Array(RESOLUTION).fill(0);
 	resolution = RESOLUTION;
+	program = null;
 
 	init() {
 		this.#tck = GETTIME();
@@ -33,12 +33,16 @@ export class Kernal {
 		this.#refresh = this.#tck;
 		this.uptime.seconds = 0;
 		this.uptime.microseconds = 0;
-		application.time = 0;
-		application.delta = 0;
-		application.delayTime = 0;
-		if (application.init)
-			application.init();
-		this.state = SystemState.APP;
+		if (this.program) {
+			if (this.program.destroy)
+				this.program.destroy();
+			this.program.time = 0;
+			this.program.delta = 0;
+			this.program.delayTime = 0;
+			if (this.program.create)
+				this.program.create();
+		}
+		this.state = Kernal.State.PROGRAM;
 		this.paused = false;
 	}
 
@@ -46,7 +50,7 @@ export class Kernal {
 		const now = GETTIME();
 		const delta = (now - this.#tck) >>> 0;
 		this.#tck = now;
-		if (this.state !== SystemState.OFF) {
+		if (this.state !== Kernal.State.OFF) {
 			this.uptime.microseconds += delta;
 			if (this.uptime.microseconds >= 1000000) {
 				this.uptime.microseconds -= 1000000;
@@ -57,18 +61,17 @@ export class Kernal {
 			this.#refresh = this.#tck;
 			RENDER();
 		}
-		if (this.state === SystemState.APP && !this.paused) {
-			application.delta = delta;
-			application.time = (application.time + delta) >>> 0;
-			if (application.delayTime > 0) {
-				if (delta >= application.delayTime) {
-					application.delayTime = 0;
+		if (this.state === Kernal.State.PROGRAM && !this.paused && this.program) {
+			this.program.delta = delta;
+			this.program.time = (this.program.time + delta) >>> 0;
+			if (this.program.delayTime > 0) {
+				if (delta >= this.program.delayTime) {
+					this.program.delayTime = 0;
 				} else {
-					application.delayTime -= delta;
+					this.program.delayTime -= delta;
 				}
 			}
-			if (application.loop)
-				application.loop();
+			this.program.loop();
 		}
 		for (;;) {
 			const microseconds = this.time % 1000000;
@@ -88,23 +91,28 @@ export class Kernal {
 	command(command) {
 		switch (command) {
 			case Command.POWER_SHORT_PRESS:
-				if (this.state === SystemState.OFF) {
-					this.state = SystemState.APP;
-				} else if (this.state === SystemState.APP) {
-					this.state = SystemState.OFF;
+				if (this.state === Kernal.State.OFF) {
+					this.state = Kernal.State.PROGRAM;
+				} else if (this.state === Kernal.State.PROGRAM) {
+					this.state = Kernal.State.OFF;
 				}
 				break;
 			case Command.POWER_LONG_PRESS:
 				this.init();
 				break;
 			case Command.PLAY_PAUSE_PRESS:
-				if (this.state === SystemState.APP) {
+				if (this.state === Kernal.State.PROGRAM) {
 					this.paused = !this.paused;
 				}
 				break;
 			case Command.MENU_LONG_PRESS:
-				if (this.state === SystemState.APP && application.init) {
-					application.init();
+				if (this.state === Kernal.State.PROGRAM && this.program) {
+					if (this.program.destroy)
+						this.program.destroy();
+					this.program.time = 0;
+					this.program.delayTime = 0;
+					if (this.program.create)
+						this.program.create();
 				}
 				break;
 			case Command.A_PRESS: case Command.A_RELEASE:
@@ -123,8 +131,8 @@ export class Kernal {
 			case Command.RIGHT_PRESS: case Command.RIGHT_RELEASE:
 			case Command.PREV_SHORT_PRESS: case Command.PREV_LONG_PRESS:
 			case Command.NEXT_SHORT_PRESS: case Command.NEXT_LONG_PRESS:
-				if (this.state === SystemState.APP && application.command) {
-					application.command(command);
+				if (this.state === Kernal.State.PROGRAM && this.program) {
+					this.program.command(command);
 				}
 				break;
 		}

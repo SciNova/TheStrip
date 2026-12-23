@@ -1,28 +1,29 @@
 #ifndef VCO_H
 #define VCO_H
 
-#include "config.h"
+constexpr float PI = 3.14159265358979323846f;
+constexpr float FREQUENCY_RANGE = 1.0f;
 
-#define PI 3.14159265358979323846f
-#define FREQUENCY_RANGE 1.0f
+enum class WaveformType {
+	NONE = 0,
+	SINUS,
+	SQUARE,
+	SAWTOOTH,
+	NOISE,
+};
 
-typedef enum {
-	WAVEFORM_NONE = 0,
-	WAVEFORM_SINUS,
-	WAVEFORM_SQUARE,
-	WAVEFORM_SAWTOOTH,
-	WAVEFORM_NOISE,
-} WaveformType;
+class VCO {
+public:
+	float frequency = 0;
+	WaveformType waveform = WaveformType::NONE;
+	float control = 0;
+	float amount = 0;
+	float audio_out = 0;
 
-typedef struct {
-	float frequency;
-	WaveformType waveform;
-	float control;
-	float amount;
-	float audio_out;
-	float phase_;
-} VCO;
+	void render();
 
-void vco_render(VCO *vco);
+private:
+	float phase = 0;
+};
 
 #endif

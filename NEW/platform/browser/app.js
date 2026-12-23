@@ -1,6 +1,5 @@
 import { kernal } from '../../kernal/js/kernal.js';
-import { application } from '../../kernal/js/application.js';
-import { MoodLight } from '../../apps/MoodLight/MoodLight.js';
+import { MoodLight } from '../../programs/MoodLight/MoodLight.js';
 import { View } from './view.js';
 
 globalThis.GETTIME = () => Math.floor(performance.now() * 1000) >>> 0;
@@ -8,25 +7,17 @@ globalThis.RANDOM = () => Math.random();
 globalThis.SEED = () => {};
 globalThis.RENDER = () => {};
 
-let game = null;
 let view;
 
-function appInit() {
-	game = new MoodLight();
-	game.pixels = kernal.pixels;
-}
-
-function appLoop() {
-	game.time = application.time;
-	game.delta = application.delta;
-	game.loop();
+function programInit() {
+	kernal.program = new MoodLight();
+	kernal.program.create = programInit;
+	kernal.program.pixels = kernal.pixels;
 }
 
 async function setup() {
-	application.init = appInit;
-	application.loop = appLoop;
-	application.command = (command) => game.command(command);
-	view = new View(kernal, application, document.getElementById('debug'), document.getElementById('strip'), () => game);
+	programInit();
+	view = new View(kernal, document.getElementById('debug'), document.getElementById('strip'));
 	kernal.init();
 	requestAnimationFrame(loop);
 

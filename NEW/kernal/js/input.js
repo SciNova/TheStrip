@@ -1,5 +1,5 @@
 import { Button, ButtonEvent } from './button.js';
-import { Command } from './command.js';
+import { Command } from '../../programs/Command.js';
 import { kernal } from './kernal.js';
 
 export class PadButton {

@@ -1,15 +1,16 @@
 #ifndef VCA_H
 #define VCA_H
 
-#define VOLUME_RANGE 1.0f
+constexpr float VOLUME_RANGE = 1.0f;
 
-typedef struct {
-	float audio_in;
-	float control;
-	float amount;
-	float audio_out;
-} VCA;
+class VCA {
+public:
+	float audio_in = 0;
+	float control = 0;
+	float amount = 0;
+	float audio_out = 0;
 
-void vca_render(VCA *vca);
+	void render();
+};
 
 #endif

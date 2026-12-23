@@ -2,7 +2,7 @@ include ../avr.mk
 
 ROOT = ../../..
 KERNAL = $(ROOT)/kernal
-APPS = $(ROOT)/apps
+PROGRAMS = $(ROOT)/programs
 
 BUILD = $(ROOT)/build/uno
 SKETCH_DIR = /host/STRIP/TheStrip/NEW/platform/mcu/uno
@@ -32,9 +32,8 @@ ASFLAGS = -c -g -x assembler-with-cpp -flto -MMD
 INC = \
 	-I. \
 	-I$(KERNAL) \
-	-I$(KERNAL)/cpp \
-	-I$(APPS) \
-	-I$(APPS)/MoodLight \
+	-I$(PROGRAMS) \
+	-I$(PROGRAMS)/MoodLight \
 	-DHAS_WIRED_PADS \
 	-I$(AVR_CORE)/cores/arduino \
 	-I$(AVR_CORE)/variants/standard
@@ -45,8 +44,8 @@ CORE_S_SRCS = $(filter %.S,$(AVR_BASE_SRCS))
 
 OWN_CPP_SRCS = \
 	uno.ino \
-	$(APPS)/App.cpp \
-	$(APPS)/MoodLight/MoodLight.cpp
+	$(KERNAL)/Executable.cpp \
+	$(PROGRAMS)/MoodLight/MoodLight.cpp
 
 CORE_OBJS = $(foreach s,$(CORE_CPP_SRCS) $(CORE_C_SRCS) $(CORE_S_SRCS),$(BUILD)/core/$(notdir $(s)).o)
 OWN_OBJS = $(foreach s,$(OWN_CPP_SRCS),$(BUILD)/own/$(notdir $(s)).o)
@@ -81,16 +80,16 @@ $(BUILD)/own/$(notdir $(1)).o: $(1)
 endef
 $(foreach s,$(OWN_CPP_SRCS),$(eval $(call OWN_CPP_RULE,$(s))))
 
-$(BUILD)/own/uno.ino.o: $(KERNAL)/kernal.h $(KERNAL)/input.h $(KERNAL)/button.h $(KERNAL)/cpp/command.hpp $(KERNAL)/config.h
+$(BUILD)/own/uno.ino.o: $(KERNAL)/c/kernal.h $(KERNAL)/c/input.h $(KERNAL)/c/button.h $(PROGRAMS)/Command.h $(KERNAL)/config.h $(PROGRAMS)/Program.h $(KERNAL)/Executable.h
 
-$(BUILD)/kernal.a: FORCE
-	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && make -C $(KERNAL) ../build/uno/kernal.a BUILD=../build/uno CC='$(CCACHE) $(AVR_GCC_BIN)/avr-gcc' AR='$(AVR_GCC_BIN)/avr-gcc-ar' CFLAGS='$(CFLAGS) $(DEFINES) -DHAS_WIRED_PADS'"
+$(BUILD)/c/kernal.a: FORCE
+	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && make -C $(KERNAL) ../build/uno/c/kernal.a BUILD=../build/uno CC='$(CCACHE) $(AVR_GCC_BIN)/avr-gcc' AR='$(AVR_GCC_BIN)/avr-gcc-ar' CFLAGS='$(CFLAGS) $(DEFINES) -DHAS_WIRED_PADS -I.'"
 
 $(BUILD)/core.a: $(CORE_OBJS)
 	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && rm -f $(BUILD)/core.a && $(AVR_GCC_BIN)/avr-gcc-ar cr $(BUILD)/core.a $(BUILD)/core/*.o"
 
-$(BUILD)/app.elf: $(BUILD)/core.a $(OWN_OBJS) $(BUILD)/kernal.a
-	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && $(AVR_GCC_BIN)/avr-gcc -w -Os -g -flto -fuse-linker-plugin -Wl,--gc-sections -mmcu=atmega328p -o $(BUILD)/app.elf $(OWN_OBJS) $(BUILD)/kernal.a $(BUILD)/core.a -lm"
+$(BUILD)/app.elf: $(BUILD)/core.a $(OWN_OBJS) $(BUILD)/c/kernal.a
+	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && $(AVR_GCC_BIN)/avr-gcc -w -Os -g -flto -fuse-linker-plugin -Wl,--gc-sections -mmcu=atmega328p -o $(BUILD)/app.elf $(OWN_OBJS) $(BUILD)/c/kernal.a $(BUILD)/core.a -lm"
 
 $(BUILD)/app.hex: $(BUILD)/app.elf
 	python3 $(DEVLAB) $(CONTAINER) login "cd $(SKETCH_DIR) && $(AVR_GCC_BIN)/avr-objcopy -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 $(BUILD)/app.elf $(BUILD)/app.eep && $(AVR_GCC_BIN)/avr-objcopy -O ihex -R .eeprom $(BUILD)/app.elf $(BUILD)/app.hex"

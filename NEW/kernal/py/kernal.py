@@ -1,20 +1,18 @@
 import math
 
 from config import FPS, SAMPLERATE, RESOLUTION
-from application import application
-from command import Command
+from Command import Command
 
 SAMPLERATE_INTERVAL = 1000000 / SAMPLERATE
 FPS_INTERVAL = 1000000 / FPS
 
 
-class SystemState:
-	OFF = 0
-	MENU = 1
-	APP = 2
-
-
 class Kernal:
+	class State:
+		OFF = 0
+		LAUNCHER = 1
+		PROGRAM = 2
+
 	def __init__(self):
 		self._tck = 0
 		self._refresh = 0
@@ -22,10 +20,11 @@ class Kernal:
 		self.delta = 0
 		self.uptime_seconds = 0
 		self.uptime_microseconds = 0
-		self.state = SystemState.OFF
+		self.state = Kernal.State.OFF
 		self.paused = False
 		self.pixels = [0] * RESOLUTION
 		self.resolution = RESOLUTION
+		self.program = None
 
 	def init(self):
 		self._tck = GETTIME()
@@ -33,19 +32,22 @@ class Kernal:
 		self._refresh = self._tck
 		self.uptime_seconds = 0
 		self.uptime_microseconds = 0
-		application.time = 0
-		application.delta = 0
-		application.delay_time = 0
-		if application.init:
-			application.init()
-		self.state = SystemState.APP
+		if self.program:
+			if self.program.destroy:
+				self.program.destroy()
+			self.program.time = 0
+			self.program.delta = 0
+			self.program.delay_time = 0
+			if self.program.create:
+				self.program.create()
+		self.state = Kernal.State.PROGRAM
 		self.paused = False
 
 	def loop(self):
 		now = GETTIME()
 		delta = (now - self._tck) & 0xFFFFFFFF
 		self._tck = now
-		if self.state != SystemState.OFF:
+		if self.state != Kernal.State.OFF:
 			self.uptime_microseconds += delta
 			if self.uptime_microseconds >= 1000000:
 				self.uptime_microseconds -= 1000000
@@ -53,16 +55,15 @@ class Kernal:
 		if (self._tck - self._refresh) & 0xFFFFFFFF >= FPS_INTERVAL:
 			self._refresh = self._tck
 			RENDER()
-		if self.state == SystemState.APP and not self.paused:
-			application.delta = delta
-			application.time = (application.time + delta) & 0xFFFFFFFF
-			if application.delay_time > 0:
-				if delta >= application.delay_time:
-					application.delay_time = 0
+		if self.state == Kernal.State.PROGRAM and not self.paused and self.program:
+			self.program.delta = delta
+			self.program.time = (self.program.time + delta) & 0xFFFFFFFF
+			if self.program.delay_time > 0:
+				if delta >= self.program.delay_time:
+					self.program.delay_time = 0
 				else:
-					application.delay_time -= delta
-			if application.loop:
-				application.loop()
+					self.program.delay_time -= delta
+			self.program.loop()
 		while True:
 			microseconds = self.time % 1000000
 			samplerate_step = math.floor(microseconds / SAMPLERATE_INTERVAL)
@@ -78,18 +79,23 @@ class Kernal:
 
 	def command(self, command):
 		if command == Command.POWER_SHORT_PRESS:
-			if self.state == SystemState.OFF:
-				self.state = SystemState.APP
-			elif self.state == SystemState.APP:
-				self.state = SystemState.OFF
+			if self.state == Kernal.State.OFF:
+				self.state = Kernal.State.PROGRAM
+			elif self.state == Kernal.State.PROGRAM:
+				self.state = Kernal.State.OFF
 		elif command == Command.POWER_LONG_PRESS:
 			self.init()
 		elif command == Command.PLAY_PAUSE_PRESS:
-			if self.state == SystemState.APP:
+			if self.state == Kernal.State.PROGRAM:
 				self.paused = not self.paused
 		elif command == Command.MENU_LONG_PRESS:
-			if self.state == SystemState.APP and application.init:
-				application.init()
+			if self.state == Kernal.State.PROGRAM and self.program:
+				if self.program.destroy:
+					self.program.destroy()
+				self.program.time = 0
+				self.program.delay_time = 0
+				if self.program.create:
+					self.program.create()
 		elif command in (
 			Command.A_PRESS, Command.A_RELEASE,
 			Command.B_PRESS, Command.B_RELEASE,
@@ -108,8 +114,8 @@ class Kernal:
 			Command.PREV_SHORT_PRESS, Command.PREV_LONG_PRESS,
 			Command.NEXT_SHORT_PRESS, Command.NEXT_LONG_PRESS,
 		):
-			if self.state == SystemState.APP and application.command:
-				application.command(command)
+			if self.state == Kernal.State.PROGRAM and self.program:
+				self.program.command(command)
 
 
 kernal = Kernal()

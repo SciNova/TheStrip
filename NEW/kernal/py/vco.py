@@ -39,4 +39,4 @@ class VCO:
 		elif self.waveform == WaveformType.SAWTOOTH:
 			self.audio_out = 2 * fraction - 1
 		elif self.waveform == WaveformType.NOISE:
-			self.audio_out = kernal.rnd() * 2 - 1
+			self.audio_out = RANDOM() * 2 - 1

@@ -1,4 +1,5 @@
 #include <math.h>
+#include <new>
 
 #include "kernal.h"
 #include "input.h"
@@ -45,30 +46,29 @@ void RENDER() {
 void READ_BUTTONS() {
 }
 
-static App *game = nullptr;
+static MoodLight game;
 
-static void appInit() {
-	game = new MoodLight();
-	game->pixels = kernal.pixels;
+static void programLoop() {
+	game.loop();
 }
 
-static void appLoop() {
-	game->time = application.time;
-	game->delta = application.delta;
-	game->loop();
+static void programCommand(uint8_t command) {
+	game.command((Command)command);
 }
 
-static void appCommand(uint8_t command) {
-	game->command((Command)command);
+static void programInit() {
+	program = new (&game) MoodLight();
+	program->create = programInit;
+	program->loop = programLoop;
+	program->command = programCommand;
+	program->pixels = kernal.pixels;
 }
 
 void setup() {
-	application.init = appInit;
-	application.loop = appLoop;
-	application.command = appCommand;
-	kernal_init();
+	programInit();
+	kernal.init();
 }
 
 void loop() {
-	kernal_loop();
+	kernal.loop();
 }

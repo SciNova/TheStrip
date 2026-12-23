@@ -1,4 +1,5 @@
 #include <math.h>
+#include <new>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,25 +50,26 @@ void RENDER() {
 	fflush(stdout);
 }
 
-static App *game = nullptr;
+static MoodLight game;
 
-static void appInit() {
-	game = new MoodLight();
-	game->pixels = kernal.pixels;
+static void programLoop() {
+	game.loop();
 }
 
-static void appLoop() {
-	game->loop();
+static void programInit() {
+	program = new (&game) MoodLight();
+	program->create = programInit;
+	program->loop = programLoop;
+	program->pixels = kernal.pixels;
 }
 
 void setup() {
-	application.init = appInit;
-	application.loop = appLoop;
-	kernal_init();
+	programInit();
+	kernal.init();
 }
 
 void loop() {
-	kernal_loop();
+	kernal.loop();
 }
 
 int main() {

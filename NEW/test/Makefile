@@ -1,26 +1,29 @@
+CXX = g++
+CXXFLAGS = -std=c++17
+
 CC = gcc
-CFLAGS = -std=c11 -I../kernal -I../platform/host
+CFLAGS = -std=c11 -I../platform/host
 
 ROOT = ..
 BUILD = $(ROOT)/build/test
 
 all: $(BUILD)/vco-test $(BUILD)/vco-check $(BUILD)/kernal-test-clock $(BUILD)/kernal-test-state $(BUILD)/sd-test
 
-$(BUILD)/vco-test: vco-test.c ../kernal/vco.c
+$(BUILD)/vco-test: vco-test.cpp ../kernal/vco.cpp ../kernal/vco.h ../kernal/kernal.h ../programs/Command.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) vco-test.c ../kernal/vco.c -lm -o $@
+	$(CXX) $(CXXFLAGS) vco-test.cpp ../kernal/vco.cpp -lm -o $@
 
-$(BUILD)/vco-check: vco-check.c ../kernal/vco.c
+$(BUILD)/vco-check: vco-check.cpp ../kernal/vco.cpp ../kernal/vco.h ../kernal/kernal.h ../programs/Command.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) vco-check.c ../kernal/vco.c -lm -o $@
+	$(CXX) $(CXXFLAGS) vco-check.cpp ../kernal/vco.cpp -lm -o $@
 
-$(BUILD)/kernal-test-clock: kernal-test-clock.c ../kernal/kernal.c
+$(BUILD)/kernal-test-clock: kernal-test-clock.cpp ../kernal/kernal.cpp ../kernal/kernal.h ../programs/Command.h ../kernal/input.h ../kernal/button.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) kernal-test-clock.c ../kernal/kernal.c -lm -o $@
+	$(CXX) $(CXXFLAGS) kernal-test-clock.cpp ../kernal/kernal.cpp -lm -o $@
 
-$(BUILD)/kernal-test-state: kernal-test-state.c ../kernal/kernal.c
+$(BUILD)/kernal-test-state: kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/Executable.cpp ../kernal/kernal.h ../programs/Command.h ../kernal/input.h ../kernal/button.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) kernal-test-state.c ../kernal/kernal.c -lm -o $@
+	$(CXX) $(CXXFLAGS) kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/Executable.cpp -lm -o $@
 
 $(BUILD)/sd-test: sd-test.c ../platform/host/sd.c
 	mkdir -p $(BUILD)

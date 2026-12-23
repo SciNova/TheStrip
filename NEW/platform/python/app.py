@@ -2,7 +2,6 @@ import random
 import time
 
 from kernal import kernal
-from application import application
 from MoodLight import MoodLight
 
 
@@ -28,29 +27,14 @@ builtins.RANDOM = RANDOM
 builtins.SEED = SEED
 builtins.RENDER = RENDER
 
-game = None
+
+def program_init():
+	kernal.program = MoodLight()
+	kernal.program.create = program_init
+	kernal.program.pixels = kernal.pixels
 
 
-def app_init():
-	global game
-	game = MoodLight()
-	game.pixels = kernal.pixels
-
-
-def app_loop():
-	game.time = application.time
-	game.delta = application.delta
-	game.loop()
-
-
-def app_command(command):
-	game.command(command)
-
-
-application.init = app_init
-application.loop = app_loop
-application.command = app_command
-
+program_init()
 kernal.init()
 
 while True:

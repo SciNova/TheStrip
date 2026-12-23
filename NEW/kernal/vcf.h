@@ -1,22 +1,24 @@
 #ifndef VCF_H
 #define VCF_H
 
-#include "config.h"
 #include "vco.h"
 
-#define RESONANCE_RANGE 0.98f
+constexpr float RESONANCE_RANGE = 0.98f;
 
-typedef struct {
-	float audio_in;
-	float cutoff;
-	float resonance;
-	float control;
-	float amount;
-	float audio_out;
-	float lp_;
-	float bp_;
-} VCF;
+class VCF {
+public:
+	float audio_in = 0;
+	float cutoff = 0;
+	float resonance = 0;
+	float control = 0;
+	float amount = 0;
+	float audio_out = 0;
 
-void vcf_render(VCF *vcf);
+	void render();
+
+private:
+	float lp = 0;
+	float bp = 0;
+};
 
 #endif

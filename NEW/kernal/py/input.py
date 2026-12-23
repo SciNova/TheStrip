@@ -1,5 +1,5 @@
 from button import Button, ButtonEvent
-from command import Command
+from Command import Command
 from kernal import kernal
 
 

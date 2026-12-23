@@ -1,13 +1,14 @@
-CC = gcc
-CFLAGS = -std=c11
-
 CXX = g++
-CXXFLAGS = -std=c++17 -I.
+CXXFLAGS = -std=c++17
+
+CC = gcc
+CFLAGS = -std=c11 -I.
 
 ROOT = ..
 BUILD = $(ROOT)/build/kernal
 
 OBJS = \
+	$(BUILD)/Executable.o \
 	$(BUILD)/adsr.o \
 	$(BUILD)/button.o \
 	$(BUILD)/input.o \
@@ -16,78 +17,82 @@ OBJS = \
 	$(BUILD)/vcf.o \
 	$(BUILD)/vco.o
 
-CPP_OBJS = \
-	$(BUILD)/cpp/adsr.o \
-	$(BUILD)/cpp/button.o \
-	$(BUILD)/cpp/input.o \
-	$(BUILD)/cpp/kernal.o \
-	$(BUILD)/cpp/vca.o \
-	$(BUILD)/cpp/vcf.o \
-	$(BUILD)/cpp/vco.o
+C_OBJS = \
+	$(BUILD)/c/adsr.o \
+	$(BUILD)/c/button.o \
+	$(BUILD)/c/input.o \
+	$(BUILD)/c/kernal.o \
+	$(BUILD)/c/vca.o \
+	$(BUILD)/c/vcf.o \
+	$(BUILD)/c/vco.o
 
-all: $(BUILD)/kernal.a $(BUILD)/cpp/kernal.a
+all: $(BUILD)/kernal.a
 
-$(BUILD)/adsr.o: adsr.c adsr.h kernal.h config.h
+$(BUILD)/Executable.o: Executable.cpp Executable.h config.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -c adsr.c -o $(BUILD)/adsr.o
+	$(CXX) $(CXXFLAGS) -c Executable.cpp -o $(BUILD)/Executable.o
 
-$(BUILD)/button.o: button.c button.h kernal.h config.h
+$(BUILD)/adsr.o: adsr.cpp adsr.h kernal.h ../programs/Command.h config.h ../programs/Program.h Executable.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -c button.c -o $(BUILD)/button.o
+	$(CXX) $(CXXFLAGS) -c adsr.cpp -o $(BUILD)/adsr.o
 
-$(BUILD)/input.o: input.c input.h button.h command.h kernal.h config.h
+$(BUILD)/button.o: button.cpp button.h kernal.h ../programs/Command.h config.h ../programs/Program.h Executable.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -c input.c -o $(BUILD)/input.o
+	$(CXX) $(CXXFLAGS) -c button.cpp -o $(BUILD)/button.o
 
-$(BUILD)/kernal.o: kernal.c kernal.h command.h input.h button.h config.h
+$(BUILD)/input.o: input.cpp input.h button.h kernal.h ../programs/Command.h config.h ../programs/Program.h Executable.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -c kernal.c -o $(BUILD)/kernal.o
+	$(CXX) $(CXXFLAGS) -c input.cpp -o $(BUILD)/input.o
 
-$(BUILD)/vca.o: vca.c vca.h
+$(BUILD)/kernal.o: kernal.cpp kernal.h ../programs/Command.h input.h button.h config.h ../programs/Program.h Executable.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -c vca.c -o $(BUILD)/vca.o
+	$(CXX) $(CXXFLAGS) -c kernal.cpp -o $(BUILD)/kernal.o
 
-$(BUILD)/vcf.o: vcf.c vcf.h vco.h config.h
+$(BUILD)/vca.o: vca.cpp vca.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -c vcf.c -o $(BUILD)/vcf.o
+	$(CXX) $(CXXFLAGS) -c vca.cpp -o $(BUILD)/vca.o
 
-$(BUILD)/vco.o: vco.c vco.h kernal.h config.h
+$(BUILD)/vcf.o: vcf.cpp vcf.h vco.h config.h
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -c vco.c -o $(BUILD)/vco.o
+	$(CXX) $(CXXFLAGS) -c vcf.cpp -o $(BUILD)/vcf.o
+
+$(BUILD)/vco.o: vco.cpp vco.h kernal.h ../programs/Command.h config.h ../programs/Program.h Executable.h
+	mkdir -p $(BUILD)
+	$(CXX) $(CXXFLAGS) -c vco.cpp -o $(BUILD)/vco.o
 
 $(BUILD)/kernal.a: $(OBJS)
 	$(AR) rcs $(BUILD)/kernal.a $(OBJS)
 
-$(BUILD)/cpp/adsr.o: cpp/adsr.cpp cpp/adsr.hpp cpp/kernal.hpp cpp/command.hpp config.h
-	mkdir -p $(BUILD)/cpp
-	$(CXX) $(CXXFLAGS) -c cpp/adsr.cpp -o $(BUILD)/cpp/adsr.o
+$(BUILD)/c/adsr.o: c/adsr.c c/adsr.h c/kernal.h config.h
+	mkdir -p $(BUILD)/c
+	$(CC) $(CFLAGS) -c c/adsr.c -o $(BUILD)/c/adsr.o
 
-$(BUILD)/cpp/button.o: cpp/button.cpp cpp/button.hpp cpp/kernal.hpp cpp/command.hpp config.h
-	mkdir -p $(BUILD)/cpp
-	$(CXX) $(CXXFLAGS) -c cpp/button.cpp -o $(BUILD)/cpp/button.o
+$(BUILD)/c/button.o: c/button.c c/button.h c/kernal.h config.h
+	mkdir -p $(BUILD)/c
+	$(CC) $(CFLAGS) -c c/button.c -o $(BUILD)/c/button.o
 
-$(BUILD)/cpp/input.o: cpp/input.cpp cpp/input.hpp cpp/button.hpp cpp/kernal.hpp cpp/command.hpp config.h
-	mkdir -p $(BUILD)/cpp
-	$(CXX) $(CXXFLAGS) -c cpp/input.cpp -o $(BUILD)/cpp/input.o
+$(BUILD)/c/input.o: c/input.c c/input.h c/button.h c/command.h c/kernal.h config.h
+	mkdir -p $(BUILD)/c
+	$(CC) $(CFLAGS) -c c/input.c -o $(BUILD)/c/input.o
 
-$(BUILD)/cpp/kernal.o: cpp/kernal.cpp cpp/kernal.hpp cpp/command.hpp cpp/input.hpp cpp/button.hpp config.h
-	mkdir -p $(BUILD)/cpp
-	$(CXX) $(CXXFLAGS) -c cpp/kernal.cpp -o $(BUILD)/cpp/kernal.o
+$(BUILD)/c/kernal.o: c/kernal.c c/kernal.h c/command.h c/input.h c/button.h config.h c/program.h
+	mkdir -p $(BUILD)/c
+	$(CC) $(CFLAGS) -c c/kernal.c -o $(BUILD)/c/kernal.o
 
-$(BUILD)/cpp/vca.o: cpp/vca.cpp cpp/vca.hpp
-	mkdir -p $(BUILD)/cpp
-	$(CXX) $(CXXFLAGS) -c cpp/vca.cpp -o $(BUILD)/cpp/vca.o
+$(BUILD)/c/vca.o: c/vca.c c/vca.h
+	mkdir -p $(BUILD)/c
+	$(CC) $(CFLAGS) -c c/vca.c -o $(BUILD)/c/vca.o
 
-$(BUILD)/cpp/vcf.o: cpp/vcf.cpp cpp/vcf.hpp cpp/vco.hpp config.h
-	mkdir -p $(BUILD)/cpp
-	$(CXX) $(CXXFLAGS) -c cpp/vcf.cpp -o $(BUILD)/cpp/vcf.o
+$(BUILD)/c/vcf.o: c/vcf.c c/vcf.h c/vco.h config.h
+	mkdir -p $(BUILD)/c
+	$(CC) $(CFLAGS) -c c/vcf.c -o $(BUILD)/c/vcf.o
 
-$(BUILD)/cpp/vco.o: cpp/vco.cpp cpp/vco.hpp cpp/kernal.hpp cpp/command.hpp config.h
-	mkdir -p $(BUILD)/cpp
-	$(CXX) $(CXXFLAGS) -c cpp/vco.cpp -o $(BUILD)/cpp/vco.o
+$(BUILD)/c/vco.o: c/vco.c c/vco.h c/kernal.h config.h
+	mkdir -p $(BUILD)/c
+	$(CC) $(CFLAGS) -c c/vco.c -o $(BUILD)/c/vco.o
 
-$(BUILD)/cpp/kernal.a: $(CPP_OBJS)
-	$(AR) rcs $(BUILD)/cpp/kernal.a $(CPP_OBJS)
+$(BUILD)/c/kernal.a: $(C_OBJS)
+	$(AR) rcs $(BUILD)/c/kernal.a $(C_OBJS)
 
 clean:
 	rm -rf $(BUILD)

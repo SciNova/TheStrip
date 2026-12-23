@@ -1,5 +1,6 @@
 #include <emscripten.h>
 #include <math.h>
+#include <new>
 #include <stdlib.h>
 
 #include "kernal.h"
@@ -38,36 +39,35 @@ void RENDER() {
 }
 
 void READ_BUTTONS() {
-	pad_loop(&host_pad);
-	pad_loop(&guest_pad);
+	hostPad.loop();
+	guestPad.loop();
 }
 
-static App *game = nullptr;
+static MoodLight game;
 
-static void appInit() {
-	game = new MoodLight();
-	game->pixels = kernal.pixels;
+static void programLoop() {
+	game.loop();
 }
 
-static void appLoop() {
-	game->time = application.time;
-	game->delta = application.delta;
-	game->loop();
+static void programCommand(uint8_t command) {
+	game.command((Command)command);
 }
 
-static void appCommand(uint8_t command) {
-	game->command((Command)command);
+static void programInit() {
+	program = new (&game) MoodLight();
+	program->create = programInit;
+	program->loop = programLoop;
+	program->command = programCommand;
+	program->pixels = kernal.pixels;
 }
 
 void setup() {
-	application.init = appInit;
-	application.loop = appLoop;
-	application.command = appCommand;
-	kernal_init();
+	programInit();
+	kernal.init();
 }
 
 void loop() {
-	kernal_loop();
+	kernal.loop();
 }
 
 int main() {
@@ -90,12 +90,12 @@ uint32_t get_resolution() {
 
 EMSCRIPTEN_KEEPALIVE
 void set_host_pins(uint32_t pins) {
-	host_pad.pins_in = pins;
+	hostPad.pinsIn = pins;
 }
 
 EMSCRIPTEN_KEEPALIVE
 void set_guest_pins(uint32_t pins) {
-	guest_pad.pins_in = pins;
+	guestPad.pinsIn = pins;
 }
 
 }

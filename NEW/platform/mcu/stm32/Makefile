@@ -2,7 +2,7 @@ include ../stm32.mk
 
 ROOT = ../../..
 KERNAL = $(ROOT)/kernal
-APPS = $(ROOT)/apps
+PROGRAMS = $(ROOT)/programs
 
 BUILD = $(ROOT)/build/stm32
 
@@ -36,9 +36,8 @@ ASFLAGS = -c -x assembler-with-cpp
 INC = \
 	-I. \
 	-I$(KERNAL) \
-	-I$(KERNAL)/cpp \
-	-I$(APPS) \
-	-I$(APPS)/MoodLight \
+	-I$(PROGRAMS) \
+	-I$(PROGRAMS)/MoodLight \
 	-DHAS_WIRED_PADS \
 	-I$(STM32_CORE)/cores/arduino/avr \
 	-I$(STM32_CORE)/cores/arduino/stm32 \
@@ -72,15 +71,14 @@ WRAPPER_SRCS = $(filter-out $(STM32_CORE)/cores/%,$(STM32_BASE_SRCS))
 
 OWN_CPP_SRCS = \
 	stm32.ino \
-	$(APPS)/App.cpp \
-	$(APPS)/MoodLight/MoodLight.cpp
+	$(PROGRAMS)/MoodLight/MoodLight.cpp
 
 CORE_OBJS = $(foreach s,$(CORE_SRCS),$(BUILD)/core/$(notdir $(s)).o)
 WRAPPER_OBJS = $(foreach s,$(WRAPPER_SRCS),$(BUILD)/wrapper/$(notdir $(s)).o)
 OWN_OBJS = $(foreach s,$(OWN_CPP_SRCS),$(BUILD)/own/$(notdir $(s)).o)
 
 all:
-	rsync -a --delete --exclude /build --exclude /OLD $(ROOT)/ $(HOST):$(REMOTE_DIR)/
+	rsync -a --delete --exclude /build $(ROOT)/ $(HOST):$(REMOTE_DIR)/
 	ssh $(HOST) "cd $(REMOTE_DIR)/platform/mcu/stm32 && make app"
 	mkdir -p $(BUILD)
 	scp $(HOST):$(REMOTE_DIR)/build/stm32/app.bin $(BUILD)/app.bin
@@ -112,12 +110,12 @@ $(foreach s,$(filter %.cpp,$(WRAPPER_SRCS)),$(eval $(call CPP_RULE,wrapper,$(s))
 $(foreach s,$(filter %.c,$(WRAPPER_SRCS)),$(eval $(call C_RULE,wrapper,$(s))))
 $(foreach s,$(OWN_CPP_SRCS),$(eval $(call CPP_RULE,own,$(s))))
 
-$(BUILD)/own/stm32.ino.o: $(KERNAL)/kernal.h $(KERNAL)/input.h $(KERNAL)/button.h $(KERNAL)/cpp/command.hpp $(KERNAL)/config.h
+$(BUILD)/own/stm32.ino.o: $(KERNAL)/kernal.h $(KERNAL)/input.h $(KERNAL)/button.h $(PROGRAMS)/Command.h $(KERNAL)/config.h $(PROGRAMS)/Program.h $(KERNAL)/Executable.h
 
 $(BUILD)/kernal.a: FORCE
 	$(MAKE) -C $(KERNAL) ../build/stm32/kernal.a BUILD=../build/stm32 \
-		CC='$(STM32_GCC_BIN)/arm-none-eabi-gcc' AR='$(STM32_GCC_BIN)/arm-none-eabi-gcc-ar' \
-		CFLAGS='$(MCU) $(CFLAGS) -DHAS_WIRED_PADS'
+		CXX='$(STM32_GCC_BIN)/arm-none-eabi-g++' AR='$(STM32_GCC_BIN)/arm-none-eabi-gcc-ar' \
+		CXXFLAGS='$(MCU) $(CXXFLAGS) -DHAS_WIRED_PADS'
 
 $(BUILD)/core.a: $(CORE_OBJS)
 	rm -f $@
