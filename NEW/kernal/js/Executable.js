@@ -1,7 +1,6 @@
+import { RESOLUTION } from './config.js';
 import { kernal, Kernal } from './kernal.js';
 import { Bleep } from '../../programs/Bleep.js';
-
-const RESOLUTION = 120;
 
 export class Executable {
 	create = null;
