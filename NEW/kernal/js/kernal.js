@@ -1,5 +1,6 @@
 import { Command } from '../../programs/Command.js';
 import { FPS, SAMPLERATE, RESOLUTION } from './config.js';
+import { phonMaster } from './PhonMaster.js';
 
 export class Kernal {
 	static State = class {
@@ -47,6 +48,7 @@ export class Kernal {
 			this.program.time = 0;
 			this.program.delta = 0;
 			this.program.delayTime = 0;
+			phonMaster.clear();
 			if (this.program.create)
 				this.program.create();
 		}
@@ -69,18 +71,8 @@ export class Kernal {
 			this.#refresh = this.#tck;
 			RENDER();
 		}
-		if (this.state === Kernal.State.PROGRAM && !this.paused && this.program) {
-			this.program.delta = delta;
-			this.program.time = (this.program.time + delta) >>> 0;
-			if (this.program.delayTime > 0) {
-				if (delta >= this.program.delayTime) {
-					this.program.delayTime = 0;
-				} else {
-					this.program.delayTime -= delta;
-				}
-			}
-			this.program.loop();
-		}
+		const running = this.state === Kernal.State.PROGRAM && !this.paused && this.program;
+		const before = running ? this.program.time : 0;
 		for (;;) {
 			const microseconds = this.time % 1000000;
 			let samplerateStep = Math.floor(microseconds / Kernal.SAMPLERATE_INTERVAL);
@@ -89,10 +81,26 @@ export class Kernal {
 			const samplerateTime = Math.round(samplerateStep * Kernal.SAMPLERATE_INTERVAL);
 			const gap = samplerateTime - microseconds;
 			if (gap > ((this.#tck - this.time) >>> 0))
-				return;
+				break;
 			this.delta = gap;
 			this.time = (this.time + gap) >>> 0;
-			// renderAudio()
+			if (running) {
+				this.program.time = (this.program.time + gap) >>> 0;
+				phonMaster.render(this.program.time);
+			} else {
+				phonMaster.silence();
+			}
+		}
+		if (running) {
+			this.program.delta = (this.program.time - before) >>> 0;
+			if (this.program.delayTime > 0) {
+				if (this.program.delta >= this.program.delayTime) {
+					this.program.delayTime = 0;
+				} else {
+					this.program.delayTime -= this.program.delta;
+				}
+			}
+			this.program.loop();
 		}
 	}
 
@@ -119,6 +127,7 @@ export class Kernal {
 						this.program.destroy();
 					this.program.time = 0;
 					this.program.delayTime = 0;
+					phonMaster.clear();
 					if (this.program.create)
 						this.program.create();
 				}

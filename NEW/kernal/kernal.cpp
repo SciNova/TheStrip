@@ -2,6 +2,7 @@
 
 #include <math.h>
 
+#include "PhonMaster.h"
 #include "input.h"
 
 Kernal kernal;
@@ -19,6 +20,7 @@ void Kernal::init() {
 		program->time = 0;
 		program->delta = 0;
 		program->delayTime = 0;
+		phonMaster.clear();
 		if (program->create)
 			program->create();
 	}
@@ -48,19 +50,8 @@ void Kernal::loop() {
 		this->refresh = this->tck;
 		RENDER();
 	}
-	if (this->state == State::PROGRAM && !this->paused && program) {
-		program->delta = delta;
-		program->time += delta;
-		if (program->delayTime > 0) {
-			if (delta >= program->delayTime) {
-				program->delayTime = 0;
-			} else {
-				program->delayTime -= delta;
-			}
-		}
-		if (program->loop)
-			program->loop();
-	}
+	bool running = this->state == State::PROGRAM && !this->paused && program;
+	uint32_t before = running ? program->time : 0;
 	for (;;) {
 		float microseconds = this->time % 1000000;
 		float samplerate_step = floorf(microseconds / SAMPLERATE_INTERVAL);
@@ -69,10 +60,27 @@ void Kernal::loop() {
 		uint32_t samplerate_time = roundf(samplerate_step * SAMPLERATE_INTERVAL);
 		uint32_t gap = samplerate_time - microseconds;
 		if (gap > this->tck - this->time)
-			return;
+			break;
 		this->delta = gap;
 		this->time += gap;
-		// renderAudio()
+		if (running) {
+			program->time += gap;
+			phonMaster.render(program->time);
+		} else {
+			phonMaster.silence();
+		}
+	}
+	if (running) {
+		program->delta = program->time - before;
+		if (program->delayTime > 0) {
+			if (program->delta >= program->delayTime) {
+				program->delayTime = 0;
+			} else {
+				program->delayTime -= program->delta;
+			}
+		}
+		if (program->loop)
+			program->loop();
 	}
 }
 
@@ -99,6 +107,7 @@ void Kernal::command(Command command) {
 					program->destroy();
 				program->time = 0;
 				program->delayTime = 0;
+				phonMaster.clear();
 				if (program->create)
 					program->create();
 			}

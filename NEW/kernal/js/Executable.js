@@ -1,5 +1,6 @@
 import { RESOLUTION } from './config.js';
 import { kernal, Kernal } from './kernal.js';
+import { phonMaster } from './PhonMaster.js';
 import { Bleep } from '../../programs/Bleep.js';
 
 export class Executable {
@@ -31,7 +32,10 @@ export class Executable {
 		} else if (sound instanceof Bleep) {
 			if (kernal.theme === Kernal.Theme.MODERN && blop)
 				this.play(blop);
+			else
+				phonMaster.playBleep(sound, this.time);
 		} else if (kernal.theme === Kernal.Theme.MODERN && sound) {
+			phonMaster.playBlop(sound, this.time);
 		}
 	}
 

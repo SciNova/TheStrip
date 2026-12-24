@@ -15,12 +15,11 @@ public:
 class ADSR {
 public:
 	float audio_in = 0;
-	uint32_t start = 0;
 	Envelope envelope;
 	float audio_out = 0;
 
-	void render();
-	void release();
+	void render(uint32_t time);
+	void release(uint32_t time);
 
 private:
 	float envelopeValue(uint32_t t);

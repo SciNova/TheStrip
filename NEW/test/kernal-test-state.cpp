@@ -37,14 +37,14 @@ int main() {
 	test_program.delayTime = 25;
 	kernal.init();
 	assert(program->time == 0 && program->delta == 0 && program->delayTime == 0);
-	// in APP mode, kernal.loop advances the program's time and delta
+	// in APP mode, kernal.loop advances the program's time and delta, one audio sample at a time
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.init();
 	fake_time = 30;
 	kernal.loop();
-	assert(program->time == 30);
-	assert(program->delta == 30);
+	assert(program->time == 23);
+	assert(program->delta == 23);
 	// in OFF mode, kernal.loop advances the program
 	kernal = Kernal();
 	fake_time = 0;
@@ -60,7 +60,7 @@ int main() {
 	program->delayTime = 100;
 	fake_time = 30;
 	kernal.loop();
-	assert(program->delayTime == 70);
+	assert(program->delayTime == 77);
 	// delayTime clamps to exactly 0, rather than wrapping, when the elapsed delta is larger than it
 	kernal = Kernal();
 	fake_time = 0;
@@ -99,11 +99,11 @@ int main() {
 	kernal.init();
 	fake_time = 30;
 	kernal.loop();
-	assert(program->delta == 30);
+	assert(program->delta == 23);
 	fake_time = 50;
 	kernal.loop();
-	assert(program->delta == 20);
-	assert(program->time == 50);
+	assert(program->delta == 22);
+	assert(program->time == 45);
 	// POWER_SHORT_PRESS toggles OFF to APP
 	kernal = Kernal();
 	fake_time = 0;

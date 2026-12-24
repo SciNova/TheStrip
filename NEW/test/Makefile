@@ -17,13 +17,13 @@ $(BUILD)/vco-check: vco-check.cpp ../kernal/vco.cpp ../kernal/vco.h ../kernal/ke
 	mkdir -p $(BUILD)
 	$(CXX) $(CXXFLAGS) vco-check.cpp ../kernal/vco.cpp -lm -o $@
 
-$(BUILD)/kernal-test-clock: kernal-test-clock.cpp ../kernal/kernal.cpp ../kernal/kernal.h ../programs/Command.h ../kernal/input.h ../kernal/button.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
+$(BUILD)/kernal-test-clock: kernal-test-clock.cpp ../kernal/kernal.cpp ../kernal/PhonMaster.cpp ../kernal/Phon.cpp ../kernal/Uroboros.cpp ../kernal/adsr.cpp ../kernal/vca.cpp ../kernal/vcf.cpp ../kernal/vco.cpp ../kernal/kernal.h ../programs/Command.h ../kernal/input.h ../kernal/button.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
 	mkdir -p $(BUILD)
-	$(CXX) $(CXXFLAGS) kernal-test-clock.cpp ../kernal/kernal.cpp -lm -o $@
+	$(CXX) $(CXXFLAGS) kernal-test-clock.cpp ../kernal/kernal.cpp ../kernal/PhonMaster.cpp ../kernal/Phon.cpp ../kernal/Uroboros.cpp ../kernal/adsr.cpp ../kernal/vca.cpp ../kernal/vcf.cpp ../kernal/vco.cpp -lm -o $@
 
-$(BUILD)/kernal-test-state: kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/Executable.cpp ../programs/Bleep.h ../programs/Blop.h ../kernal/adsr.h ../kernal/vco.h ../kernal/kernal.h ../programs/Command.h ../kernal/input.h ../kernal/button.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
+$(BUILD)/kernal-test-state: kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/PhonMaster.cpp ../kernal/Phon.cpp ../kernal/Uroboros.cpp ../kernal/adsr.cpp ../kernal/vca.cpp ../kernal/vcf.cpp ../kernal/vco.cpp ../kernal/Executable.cpp ../programs/Bleep.h ../programs/Blop.h ../kernal/adsr.h ../kernal/vco.h ../kernal/kernal.h ../programs/Command.h ../kernal/input.h ../kernal/button.h ../kernal/config.h ../programs/Program.h ../kernal/Executable.h
 	mkdir -p $(BUILD)
-	$(CXX) $(CXXFLAGS) kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/Executable.cpp -lm -o $@
+	$(CXX) $(CXXFLAGS) kernal-test-state.cpp ../kernal/kernal.cpp ../kernal/PhonMaster.cpp ../kernal/Phon.cpp ../kernal/Uroboros.cpp ../kernal/adsr.cpp ../kernal/vca.cpp ../kernal/vcf.cpp ../kernal/vco.cpp ../kernal/Executable.cpp -lm -o $@
 
 $(BUILD)/sd-test: sd-test.c ../platform/host/sd.c
 	mkdir -p $(BUILD)

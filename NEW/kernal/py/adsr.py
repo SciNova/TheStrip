@@ -1,6 +1,3 @@
-from kernal import kernal
-
-
 class Envelope:
 	def __init__(self):
 		self.attack = 0
@@ -13,7 +10,6 @@ class Envelope:
 class ADSR:
 	def __init__(self):
 		self.audio_in = 0
-		self.start = 0
 		self.envelope = Envelope()
 		self.audio_out = 0
 
@@ -25,8 +21,7 @@ class ADSR:
 			return 1 - ((t - envelope.attack) / envelope.decay) * (1 - envelope.sustain)
 		return envelope.sustain
 
-	def render(self):
-		time = (kernal.time - self.start) & 0xFFFFFFFF
+	def render(self, time):
 		envelope = self.envelope
 		if envelope.duration != 0 and time >= envelope.duration:
 			release_time = time - envelope.duration
@@ -39,5 +34,5 @@ class ADSR:
 			level = self._envelope_value(time)
 		self.audio_out = self.audio_in * level
 
-	def release(self):
-		self.envelope.duration = (kernal.time - self.start) & 0xFFFFFFFF
+	def release(self, time):
+		self.envelope.duration = time

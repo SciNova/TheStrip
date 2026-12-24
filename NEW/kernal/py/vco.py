@@ -1,7 +1,6 @@
 import math
 
 from config import SAMPLERATE
-from kernal import kernal
 
 PI = math.pi
 FREQUENCY_RANGE = 1.0

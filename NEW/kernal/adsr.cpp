@@ -1,7 +1,5 @@
 #include "adsr.h"
 
-#include "kernal.h"
-
 float ADSR::envelopeValue(uint32_t t) {
 	Envelope &envelope = this->envelope;
 	if (envelope.attack != 0 && t < envelope.attack)
@@ -11,8 +9,7 @@ float ADSR::envelopeValue(uint32_t t) {
 	return envelope.sustain;
 }
 
-void ADSR::render() {
-	uint32_t time = kernal.time - start;
+void ADSR::render(uint32_t time) {
 	Envelope &envelope = this->envelope;
 	float level;
 	if (envelope.duration != 0 && time >= envelope.duration) {
@@ -28,6 +25,6 @@ void ADSR::render() {
 	audio_out = audio_in * level;
 }
 
-void ADSR::release() {
-	envelope.duration = kernal.time - start;
+void ADSR::release(uint32_t time) {
+	envelope.duration = time;
 }

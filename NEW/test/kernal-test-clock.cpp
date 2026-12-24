@@ -16,6 +16,10 @@ uint32_t GETTIME() {
 void RENDER() {
 }
 
+float RANDOM() {
+	return 0;
+}
+
 int main() {
 	// kernal.init sets tck, time and refresh to the current time, uptime zero
 	kernal = Kernal();

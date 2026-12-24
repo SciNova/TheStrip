@@ -7,7 +7,7 @@ BUILD = $(ROOT)/build/wasm
 DEVLAB = $(HOME)/DevLab/DevLab.py
 CONTAINER = DEBIAN-13
 
-KERNAL_SRCS = $(KERNAL)/Executable.cpp $(KERNAL)/adsr.cpp $(KERNAL)/button.cpp $(KERNAL)/input.cpp $(KERNAL)/kernal.cpp $(KERNAL)/vca.cpp $(KERNAL)/vcf.cpp $(KERNAL)/vco.cpp
+KERNAL_SRCS = $(KERNAL)/Executable.cpp $(KERNAL)/Uroboros.cpp $(KERNAL)/Phon.cpp $(KERNAL)/PhonMaster.cpp $(KERNAL)/adsr.cpp $(KERNAL)/button.cpp $(KERNAL)/input.cpp $(KERNAL)/kernal.cpp $(KERNAL)/vca.cpp $(KERNAL)/vcf.cpp $(KERNAL)/vco.cpp
 
 PROGRAM_SRCS = $(PROGRAMS)/MoodLight/MoodLight.cpp
 

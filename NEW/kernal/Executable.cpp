@@ -4,6 +4,7 @@
 
 #include "../programs/Bleep.h"
 #include "../programs/Blop.h"
+#include "PhonMaster.h"
 #include "config.h"
 #include "kernal.h"
 
@@ -40,11 +41,12 @@ void Executable::play(const Bleep &bleep, const Blop *blop) {
 }
 
 void Executable::play(const Bleep &bleep) {
+	phonMaster.play(bleep, time);
 }
 
 void Executable::play(const Blop *blop) {
-	if (kernal.theme != Kernal::Theme::MODERN || !blop)
-		return;
+	if (kernal.theme == Kernal::Theme::MODERN && blop)
+		phonMaster.play(*blop, time);
 }
 
 void Executable::seed(float x) {

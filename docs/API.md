@@ -18,7 +18,7 @@ The base class of every program.
 
 ### Time
 
-`time` - the program's own clock, in microseconds.
+`time` - the program's own clock, in microseconds. It moves one audio sample at a time, and stands still while the program is paused.
 
 `delta` - the microseconds that passed since the program's previous loop.
 
@@ -426,8 +426,6 @@ What every platform has to supply.
 
 `audio_in` - the signal to shape.
 
-`start` - when the envelope began, in kernal time.
-
 `envelope.attack` - the attack length, in microseconds.
 
 `envelope.decay` - the decay length, in microseconds.
@@ -442,9 +440,59 @@ What every platform has to supply.
 
 #### Functions
 
-`render()` - advances the envelope by one sample.
+`render(time)` - shapes one sample, `time` microseconds after the start.
 
-`release()` - ends the hold and starts the release.
+`release(time)` - ends the hold and starts the release, `time` microseconds after the start.
+
+### Phon
+
+One bleep or blop, playing now.
+
+`start` - when it began, in the time of whoever plays it.
+
+`bleep` - the `Bleep` it plays, or nothing.
+
+`blop` - the `Blop` it plays, or nothing. A phon without both is free.
+
+`vco`, `lfo`, `vcf`, `vca`, `adsr` - make the sound of the bleep.
+
+#### Functions
+
+`play(bleep, time)`, `play(blop, time)` - starts playing.
+
+`render(time)` - returns the sample at `time`. A phon that has ended becomes free.
+
+### PhonMaster
+
+`phonMaster` plays all phons.
+
+`program` - the phons of the program. There are `POLYPHONY` of them.
+
+`uroboros` - where the finished samples go.
+
+#### Functions
+
+`play(bleep, time)`, `play(blop, time)` - plays it in a free phon, or in the oldest one if none is free.
+
+`render(time)` - mixes the phons into one sample.
+
+`silence()` - makes one silent sample.
+
+`clear()` - frees all phons.
+
+### Uroboros
+
+A ring of `UROBOROS_SIZE` samples.
+
+`samples` - the samples, 16-bit signed.
+
+`head` - where the next sample is written. Only the PhonMaster moves it.
+
+`tail` - where the next sample is read. Only the reader moves it. The head must never reach the tail.
+
+#### Functions
+
+`write(sample)` - writes a sample, -1 to 1, at the head.
 
 ## Audio
 

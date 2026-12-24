@@ -23,7 +23,9 @@ DEFINES = \
 	-DF_CPU=16000000L \
 	-DARDUINO=10607 \
 	-DARDUINO_AVR_UNO \
-	-DARDUINO_ARCH_AVR
+	-DARDUINO_ARCH_AVR \
+	-DPOLYPHONY=1 \
+	-DUROBOROS_SIZE=32
 
 CXXFLAGS = -c -g -Os -w -std=gnu++11 -fpermissive -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD -flto
 CFLAGS = -c -g -Os -w -std=gnu11 -ffunction-sections -fdata-sections -MMD -flto -fno-fat-lto-objects

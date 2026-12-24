@@ -1,5 +1,3 @@
-import { kernal } from './kernal.js';
-
 export class Envelope {
 	attack = 0;
 	decay = 0;
@@ -10,7 +8,6 @@ export class Envelope {
 
 export class ADSR {
 	audio_in = 0;
-	start = 0;
 	envelope = new Envelope();
 	audio_out = 0;
 
@@ -23,8 +20,7 @@ export class ADSR {
 		return envelope.sustain;
 	}
 
-	render() {
-		const time = (kernal.time - this.start) >>> 0;
+	render(time) {
 		const envelope = this.envelope;
 		let level;
 		if (envelope.duration !== 0 && time >= envelope.duration) {
@@ -40,7 +36,7 @@ export class ADSR {
 		this.audio_out = this.audio_in * level;
 	}
 
-	release() {
-		this.envelope.duration = (kernal.time - this.start) >>> 0;
+	release(time) {
+		this.envelope.duration = time;
 	}
 }

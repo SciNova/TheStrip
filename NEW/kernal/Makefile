@@ -6,6 +6,9 @@ BUILD = $(ROOT)/build
 
 OBJS = \
 	$(BUILD)/kernal/Executable.o \
+	$(BUILD)/kernal/Uroboros.o \
+	$(BUILD)/kernal/Phon.o \
+	$(BUILD)/kernal/PhonMaster.o \
 	$(BUILD)/kernal/adsr.o \
 	$(BUILD)/kernal/button.o \
 	$(BUILD)/kernal/input.o \
@@ -16,11 +19,23 @@ OBJS = \
 
 all: $(BUILD)/kernal.a
 
-$(BUILD)/kernal/Executable.o: Executable.cpp Executable.h kernal.h config.h adsr.h vco.h ../programs/Bleep.h ../programs/Blop.h ../programs/Command.h ../programs/Program.h
+$(BUILD)/kernal/Executable.o: Executable.cpp PhonMaster.h Uroboros.h config.h Phon.h adsr.h vco.h ../programs/Bleep.h ../programs/Blop.h vca.h vcf.h kernal.h Executable.h ../programs/Command.h ../programs/Program.h
 	mkdir -p $(BUILD)/kernal
 	$(CXX) $(CXXFLAGS) -c Executable.cpp -o $(BUILD)/kernal/Executable.o
 
-$(BUILD)/kernal/adsr.o: adsr.cpp adsr.h kernal.h ../programs/Command.h config.h ../programs/Program.h Executable.h
+$(BUILD)/kernal/Uroboros.o: Uroboros.cpp Uroboros.h config.h
+	mkdir -p $(BUILD)/kernal
+	$(CXX) $(CXXFLAGS) -c Uroboros.cpp -o $(BUILD)/kernal/Uroboros.o
+
+$(BUILD)/kernal/Phon.o: Phon.cpp Phon.h adsr.h vco.h ../programs/Bleep.h ../programs/Blop.h vca.h vcf.h config.h
+	mkdir -p $(BUILD)/kernal
+	$(CXX) $(CXXFLAGS) -c Phon.cpp -o $(BUILD)/kernal/Phon.o
+
+$(BUILD)/kernal/PhonMaster.o: PhonMaster.cpp PhonMaster.h Uroboros.h config.h Phon.h adsr.h vco.h ../programs/Bleep.h ../programs/Blop.h vca.h vcf.h
+	mkdir -p $(BUILD)/kernal
+	$(CXX) $(CXXFLAGS) -c PhonMaster.cpp -o $(BUILD)/kernal/PhonMaster.o
+
+$(BUILD)/kernal/adsr.o: adsr.cpp adsr.h
 	mkdir -p $(BUILD)/kernal
 	$(CXX) $(CXXFLAGS) -c adsr.cpp -o $(BUILD)/kernal/adsr.o
 
@@ -32,7 +47,7 @@ $(BUILD)/kernal/input.o: input.cpp input.h button.h kernal.h ../programs/Command
 	mkdir -p $(BUILD)/kernal
 	$(CXX) $(CXXFLAGS) -c input.cpp -o $(BUILD)/kernal/input.o
 
-$(BUILD)/kernal/kernal.o: kernal.cpp kernal.h ../programs/Command.h input.h button.h config.h ../programs/Program.h Executable.h
+$(BUILD)/kernal/kernal.o: kernal.cpp PhonMaster.h Uroboros.h config.h Phon.h adsr.h vco.h ../programs/Bleep.h ../programs/Blop.h vca.h vcf.h kernal.h Executable.h ../programs/Command.h ../programs/Program.h input.h button.h
 	mkdir -p $(BUILD)/kernal
 	$(CXX) $(CXXFLAGS) -c kernal.cpp -o $(BUILD)/kernal/kernal.o
 

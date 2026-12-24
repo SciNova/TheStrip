@@ -1,6 +1,7 @@
 import math
 
 from config import FPS, SAMPLERATE, RESOLUTION
+from PhonMaster import phon_master
 from Command import Command
 
 SAMPLERATE_INTERVAL = 1000000 / SAMPLERATE
@@ -45,6 +46,7 @@ class Kernal:
 			self.program.time = 0
 			self.program.delta = 0
 			self.program.delay_time = 0
+			phon_master.clear()
 			if self.program.create:
 				self.program.create()
 		self.state = Kernal.State.PROGRAM
@@ -62,15 +64,8 @@ class Kernal:
 		if (self._tck - self._refresh) & 0xFFFFFFFF >= FPS_INTERVAL:
 			self._refresh = self._tck
 			RENDER()
-		if self.state == Kernal.State.PROGRAM and not self.paused and self.program:
-			self.program.delta = delta
-			self.program.time = (self.program.time + delta) & 0xFFFFFFFF
-			if self.program.delay_time > 0:
-				if delta >= self.program.delay_time:
-					self.program.delay_time = 0
-				else:
-					self.program.delay_time -= delta
-			self.program.loop()
+		running = self.state == Kernal.State.PROGRAM and not self.paused and self.program
+		before = self.program.time if running else 0
 		while True:
 			microseconds = self.time % 1000000
 			samplerate_step = math.floor(microseconds / SAMPLERATE_INTERVAL)
@@ -79,10 +74,22 @@ class Kernal:
 			samplerate_time = round(samplerate_step * SAMPLERATE_INTERVAL)
 			gap = samplerate_time - microseconds
 			if gap > ((self._tck - self.time) & 0xFFFFFFFF):
-				return
+				break
 			self.delta = gap
 			self.time = (self.time + gap) & 0xFFFFFFFF
-			# render_audio()
+			if running:
+				self.program.time = (self.program.time + gap) & 0xFFFFFFFF
+				phon_master.render(self.program.time)
+			else:
+				phon_master.silence()
+		if running:
+			self.program.delta = (self.program.time - before) & 0xFFFFFFFF
+			if self.program.delay_time > 0:
+				if self.program.delta >= self.program.delay_time:
+					self.program.delay_time = 0
+				else:
+					self.program.delay_time -= self.program.delta
+			self.program.loop()
 
 	def command(self, command):
 		if command == Command.POWER_SHORT_PRESS:
@@ -101,6 +108,7 @@ class Kernal:
 					self.program.destroy()
 				self.program.time = 0
 				self.program.delay_time = 0
+				phon_master.clear()
 				if self.program.create:
 					self.program.create()
 		elif command in (

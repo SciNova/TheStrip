@@ -2,6 +2,7 @@ import math
 
 from config import RESOLUTION
 from kernal import kernal, Kernal
+from PhonMaster import phon_master
 from Bleep import Bleep
 
 
@@ -32,8 +33,10 @@ class Executable:
 		elif isinstance(sound, Bleep):
 			if kernal.theme == Kernal.Theme.MODERN and blop:
 				self.play(blop)
+			else:
+				phon_master.play_bleep(sound, self.time)
 		elif kernal.theme == Kernal.Theme.MODERN and sound:
-			pass
+			phon_master.play_blop(sound, self.time)
 
 	def seed(self, x):
 		SEED(x)

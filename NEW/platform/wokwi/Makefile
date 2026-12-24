@@ -13,6 +13,9 @@ INC = \
 
 SRCS = \
 	$(KERNAL)/Executable.cpp \
+	$(KERNAL)/Uroboros.cpp \
+	$(KERNAL)/Phon.cpp \
+	$(KERNAL)/PhonMaster.cpp \
 	$(KERNAL)/adsr.cpp \
 	$(KERNAL)/button.cpp \
 	$(KERNAL)/input.cpp \
@@ -26,6 +29,9 @@ SRCS = \
 HDRS = \
 	$(KERNAL)/config.h \
 	$(KERNAL)/adsr.h \
+	$(KERNAL)/Uroboros.h \
+	$(KERNAL)/Phon.h \
+	$(KERNAL)/PhonMaster.h \
 	$(KERNAL)/button.h \
 	$(PROGRAMS)/Command.h \
 	$(KERNAL)/input.h \
