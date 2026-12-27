@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script src="/v0/platform/browser/three.js"></script>
+<nav id="nav">
+	<a href="/products">Products</a>
+	<a href="/docs/">Documents</a>
+	<a href="/files/">Files</a>
+	<a href="/customize">Customize</a>
+
+	<h3>Apps</h3>
+	{% for gid, name in apps %}
+	<a onclick="loadGame({{ gid }})">{{ name }}</a>
+	{% endfor %}
+
+	<h3>Games</h3>
+	{% for gid, name in games %}
+	<a onclick="loadGame({{ gid }})">{{ name }}</a>
+	{% endfor %}
+
+	<h3>Extra</h3>
+	{% for gid, name in extras %}
+	<a onclick="loadGame({{ gid }})">{{ name }}</a>
+	{% endfor %}
+</nav>
+
+<div id="app">
+<div id="strip"></div>
+<div id="pads">
+	<div class="padColumn">
+		<div class="systemRow" data-pad="0">
+			<span class="systemGroup">
+				<button data-sys="0"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg></button>
+				<button data-sys="1"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></button>
+			</span>
+			<span class="systemGroup">
+				<button data-sys="2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+				<button data-sys="3"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+				<button data-sys="4"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+				<button data-sys="5"><svg xmlns="http://www.w3.org/2000svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
+			</span>
+		</div>
+		<div id="pad"></div>
+	</div>
+	<div class="padColumn">
+		<div class="systemRow" data-pad="1">
+			<span class="systemGroup">
+				<button data-sys="0"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg></button>
+				<button data-sys="1"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></button>
+			</span>
+			<span class="systemGroup">
+				<button data-sys="2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+				<button data-sys="3"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+				<button data-sys="4"><svg xmlns="http://www.w3.org/2000svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+				<button data-sys="5"><svg xmlns="http://www.w3.org/2000svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg></button>
+			</span>
+		</div>
+		<div id="pad2"></div>
+	</div>
+</div>
+<div id="bottomBar">
+	<button id="panelSwapHomePrev">-</button>
+	<button id="panelSwapHome">+</button>
+	<button id="res120" onclick="init(120)">120</button>
+	<button id="res60" onclick="init(60)">60</button>
+	<button id="res40" onclick="init(40)">40</button>
+	<button id="res30" onclick="init(30)">30</button>
+	<button id="panelSwapGuest">-</button>
+	<button id="panelSwapGuestNext">+</button>
+	<button id="debugToggle">LOG</button>
+	<button id="recordToggle">●</button>
+</div>
+</div>
+<div id="debug">
+	<div id="debugInfo"></div>
+	<div id="debugLog"></div>
+</div>
+
+<script type="module">
+	import { Application } from '/v0/platform/browser/Application.js';
+	import { Library } from '/var/v0/Library.js';
+
+	window.Library = Library;
+
+	const app = new Application();
+
+	window.init = (resolution) => app.setup(resolution);
+	window.loadGame = (gameId) => app.loadGame(gameId);
+
+	await app.setup(120);
+	app.startLoop();
+</script>
+{% endblock %}
