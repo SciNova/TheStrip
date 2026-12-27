@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 SIZE = 256
 BG_COLOR = (30, 50, 80)
 TEXT_COLOR = (255, 255, 255)
-FONT_PATH = "../brand/nasalization.otf"
+FONT_PATH = "../SEKRIT/fonts/nasalization.otf"
 
 img = Image.new('RGB', (SIZE, SIZE), BG_COLOR)
 draw = ImageDraw.Draw(img)

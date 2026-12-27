@@ -1,0 +1,10 @@
+SKU,Width,Depth,Height,Style
+S120,220,220,60,retail
+S120X2,300,300,60,retail
+S120X4,400,400,60,retail
+MP-B,160,60,15,plain
+MPP-X,160,60,14,plain
+MPP-EE,160,60,28,plain
+AP-F,110,110,85,plain
+AP-RGB,310,110,85,plain
+AP-RGBY,410,110,85,plain

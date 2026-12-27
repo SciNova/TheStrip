@@ -258,6 +258,21 @@ a {
 	text-decoration: none;
 }
 
+@font-face {
+	font-family: 'Nasalization';
+	src: url('fonts/nasalization.otf');
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: 'Nasalization', 'Ubuntu', sans-serif;
+	letter-spacing: 0.02em;
+}
+
 h1 {
 	color: #fff;
 }

@@ -1,0 +1,17 @@
+import { Kernal } from '../kernal.js';
+
+globalThis.GETTIME = () => Math.round(currentTime * 1000000) >>> 0;
+
+class MainWorklet extends AudioWorkletProcessor {
+	constructor() {
+		super();
+		Kernal.init();
+	}
+
+	process() {
+		Kernal.loop();
+		return true;
+	}
+}
+
+registerProcessor('main-worklet', MainWorklet);
