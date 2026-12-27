@@ -13,7 +13,7 @@ app = Flask(__name__, template_folder='.')
 
 app.jinja_env.globals['len'] = len
 
-DOCS_SECTIONS = ['docs', 'log']
+DOCS_SECTIONS = ['PUBLIC', 'docs', 'log']
 DOCS_MD_EXTENSIONS = ['extra', 'toc']
 
 DOCS_MAIN = """{% extends "base.html" %}

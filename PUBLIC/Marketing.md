@@ -24,12 +24,3 @@ If something is expensive for what it's worth, people won't buy it. If it's chea
 The abundance of strictly defined SKUs isn't a logistical problem — it's the platform's greatest strength, because a SKU is not a box on a shelf; it's a frozen, verified recipe that only materialises when someone actually wants it. Modern PCB services like JLCPCB, PCBWay, and 3D printing make on-demand manufacturing trivial, with zero inventory risk — like a gourmet chef who can cook any of 300 courses on demand without preparing anything in advance.
 
 Dozens of panels, extensions, and displays are designed, documented, and available from day one. The extensive SKU list proves the platform's versatility, invites tinkering, and assures users that whatever crazy idea they have, there's probably already a spec for it. Order the official branded version for convenience, or build from the open documentation. Either way, the platform grows stronger.
-
-## Prices
-
-| SKU | BOM | Standalone | With controller |
-|-----|-----|-----------|-----------------|
-| Strip 1M | ~50 NIS | 100 NIS | 150 NIS |
-| Strip 2M | ~90 NIS | 180 NIS | 210 NIS |
-| Strip 4M | ~170 NIS | 340 NIS | 360 NIS |
-| Controller | ~30 NIS | 50 NIS | — |
