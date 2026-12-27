@@ -1,12 +1,12 @@
-#include "FlappyBird.h"
+#include "FloppyPixel.h"
 
 #include "Color.h"
 
-void FlappyBird::Bird::boost() {
+void FloppyPixel::Bird::boost() {
 	speed = 20.0f;
 }
 
-void FlappyBird::Bird::update(FlappyBird &game) {
+void FloppyPixel::Bird::update(FloppyPixel &game) {
 	speed -= 20.0f * game.delta / 1000000;
 	position += speed * game.delta / 1000000;
 	if (position < 0.0f)
@@ -15,12 +15,12 @@ void FlappyBird::Bird::update(FlappyBird &game) {
 		position = game.resolution - 1.0f;
 }
 
-FlappyBird::FlappyBird() {
+FloppyPixel::FloppyPixel() {
 	float mid = resolution / 2.0f;
 	bird.position = mid;
 }
 
-void FlappyBird::Terrain::update(FlappyBird &game) {
+void FloppyPixel::Terrain::update(FloppyPixel &game) {
 	height += (game.rnd() * 2.0f - 1.0f) * speed * game.resolution * game.delta / 1000000;
 
 	float minH = baseHeight - fluctuation * game.resolution;
@@ -31,7 +31,7 @@ void FlappyBird::Terrain::update(FlappyBird &game) {
 		height = maxH;
 }
 
-void FlappyBird::loop() {
+void FloppyPixel::loop() {
 	float t = time / 60000000.0f;
 	if (t > 1.0f)
 		t = 1.0f;
@@ -71,7 +71,7 @@ void FlappyBird::loop() {
 		pixels[birdIdx] = Color::YELLOW;
 }
 
-void FlappyBird::command(Command command) {
+void FloppyPixel::command(Command command) {
 	switch (command) {
 		case Command::A_PRESS:
 		case Command::B_PRESS:

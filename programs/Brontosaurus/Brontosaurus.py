@@ -68,7 +68,7 @@ class Obstacle:
 				game.pixels[i] = 0x333333
 
 
-class Dino(Game):
+class Brontosaurus(Game):
 	MIN_GAP = 50
 	MAX_GAP = 70
 	MIN_HEIGHT = 0.1
@@ -85,7 +85,7 @@ class Dino(Game):
 	def loop(self):
 		self.player.update(self)
 
-		self.position_remainder += Dino.SPEED * self.delta / 1000000
+		self.position_remainder += Brontosaurus.SPEED * self.delta / 1000000
 		while self.position_remainder >= 1.0:
 			self.position_remainder -= 1.0
 
@@ -95,8 +95,8 @@ class Dino(Game):
 
 			self.gap -= 1
 			if self.gap <= 0:
-				self.obstacles[self.resolution - 1].height = Dino.MIN_HEIGHT + self.rnd() * (Dino.MAX_HEIGHT - Dino.MIN_HEIGHT)
-				self.gap = Dino.MIN_GAP + math.floor(self.rnd() * (Dino.MAX_GAP - Dino.MIN_GAP + 1))
+				self.obstacles[self.resolution - 1].height = Brontosaurus.MIN_HEIGHT + self.rnd() * (Brontosaurus.MAX_HEIGHT - Brontosaurus.MIN_HEIGHT)
+				self.gap = Brontosaurus.MIN_GAP + math.floor(self.rnd() * (Brontosaurus.MAX_GAP - Brontosaurus.MIN_GAP + 1))
 
 		self.clear()
 		for i in range(self.resolution):

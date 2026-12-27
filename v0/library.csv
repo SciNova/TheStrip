@@ -1,5 +1,5 @@
-id,name,description
-1,MoodLight,"# MoodLight
+id,name,game,core,description
+1,MoodLight,,1,"# MoodLight
 
 The MoodLight program is a lamp that works best with the MPP-EE panel, and it can be used in three different ways.
 
@@ -56,7 +56,7 @@ The *Fire* theme moves in quick, narrow flickers of red and yellow.
 - `TOGGLE`: the button of the `E1` encoder, the `FIRE` button, or any of the `A`, `B`, `C`, `D` buttons
 - `MODE`: the button of the `E2` encoder, or the `FIRE2` button
 "
-2,Cubes,"# Cubes
+2,Cubes,,1,"# Cubes
 
 ![One cube](/snapshots/Cubes/one-5.svg)
 
@@ -72,7 +72,7 @@ The Cubes program is a set of dice, for when the real ones are under the sofa. I
 
 🕹️ **Rolling:** Pressing any other button rolls all the cubes. Each one spins, ticking as its faces turn, and they stop one after another, like real dice landing.
 "
-3,Timer,"# Timer
+3,Timer,,1,"# Timer
 
 The Timer program counts down minutes, up to 99, and beeps when the time is up, for tea, pasta, or a nap that was supposed to be short. It shows the minutes left, and a bar that empties as the time runs out.
 
@@ -84,13 +84,13 @@ Two cubes show the minutes, the tens and the ones, each with as many dots as its
 
 When the time runs out, the program beeps three times and goes back to the same time, ready to start again.
 "
-4,Sign,"# Sign
+4,Sign,,1,"# Sign
 
 A general-purpose warning/attention sign: 5 modes browsed with the arrows - Left/Right (full-strip chasing snake), Hazard (two snakes from the center outward), Stop (solid red), Go (solid green).
 
 - Browse modes (LEFT/RIGHT, UP/DOWN, clamped at the ends)
 "
-5,Signaler,"# Signaler
+5,Signaler,,1,"# Signaler
 
 A vehicle rear light: amber turn signals and hazards as an outward-chasing snake, brake/position light in the center, and reverse lights that carve two white segments out of the center bar.
 
@@ -100,7 +100,7 @@ A vehicle rear light: amber turn signals and hazards as an outward-chasing snake
 - Reverse (UP, toggle)
 - Horn (FIRE, held)
 "
-101,Stack,"# Stack
+101,Stack,1,1,"# Stack
 
 The player defends against an approaching line of colored pixels (snake) that drifts steadily toward the player's fixed position at one end of the strip. The snake is composed of a sequence of red, green, and blue dots separated by gaps.
 
@@ -108,7 +108,7 @@ When a bullet of the correct color is fired, the leading dot is removed and the 
 
 Plays in 3 colors by default, or 4 for a harder game. The choice is made on the start screen before each game.
 "
-102,Sequence,"# Sequence
+102,Sequence,1,1,"# Sequence
 
 ![Sequence icon](/snapshots/Sequence/icon.svg)
 
@@ -116,40 +116,40 @@ The classic Simon. Each level adds one more color to a growing sequence that pla
 
 Plays in 4 colors by default, or 3 for an easier game. The choice is made on the start screen before each game.
 "
-103,Floppy Pixel,"# Floppy Pixel
+103,Floppy Pixel,1,1,"# Floppy Pixel
 
 A bird falls under gravity and flaps upward, needing to pass through a gap in terrain closing in from both sides, which narrows and grows more erratic over time.
 "
-104,Brontosaurus,"# Brontosaurus
+104,Brontosaurus,1,1,"# Brontosaurus
 
 The Chrome dinosaur runner. An endless runner where oncoming obstacles of varying height must be jumped over.
 "
-105,Race,"# Race
+105,Race,1,1,"# Race
 
 ![Race icon](/snapshots/Race/icon.svg)
 
 Two players race side by side, going back and forth across the full length, each full pass counting as a lap. Whoever completes the required number of laps first wins.
 "
-106,Yellow Dot,"# Yellow Dot
+106,Yellow Dot,1,1,"# Yellow Dot
 
 The classic Pac-Man. The player eats pellets while hunted by four ghosts, each with its own chase style; a magic pellet turns the hunt around, letting the ghosts be eaten instead.
 
 Ghosts: Blinky, Pinky, Inky, Clyde.
 "
-107,Slots,"# Slots
+107,Slots,1,1,"# Slots
 
 A three-reel fruit machine. Spinning settles each reel on a random symbol, and three matching symbols across the centre is a win.
 
 Symbols: Apple, Banana, Grape, Orange, Cherry, Lemon, Watermelon, Blackberry, Strawberry.
 "
-108,Darts,"# Darts
+108,Darts,1,1,"# Darts
 
 A timing game modeled on real darts. A needle sweeps back and forth across a dartboard of concentric rings; starting the sweep and then stopping it throws a dart wherever the needle currently is, scoring according to which ring it lands in. It gets progressively harder as play goes on.
 "
-109,Shooters,
-110,Golf,
-111,MemoryMatch,
-112,DemoScene,"# DemoScene
+109,Shooters,1,1,
+110,Golf,1,1,
+111,MemoryMatch,1,1,
+112,DemoScene,1,1,"# DemoScene
 
 A tribute to the 90s demoscene.
 
@@ -158,32 +158,32 @@ A tribute to the 90s demoscene.
 
 Effects: Fractal Mountain, Starfield Warp, Fireworks, Interference, Aurora Borealis, Digital Rain, Copper Bars, Scanner, Reactive Burst, Bouncing Balls.
 "
-301,AsteroidsZ,
-302,Blackjack,
-303,Bomberman,
-304,Breakout,
-305,Cars,
-306,CentipedeZ,
-307,Drag,
-308,Fishing,
-309,Frogger,
-310,LunarLander,
-311,MissileCommand,
-312,Pachinko,
-313,Pinball,
-314,Boink,
-315,QuickDraw,
-316,RhythmTap,
-317,Shuffleboard,
-318,Sprint,
-319,Submarine,
-320,Test,
-321,TowerDefense,
-322,TreasureHunt,
-323,TugOfWar,
-324,WhackAMole,
-325,Highway2D,
-326,Maze2D,
-327,Shooter2D,
-328,Snake2D,
-329,SpaceInvaders2D,
+301,AsteroidsZ,1,,
+302,Blackjack,1,,
+303,Bomberman,1,,
+304,Breakout,1,,
+305,Cars,1,,
+306,CentipedeZ,1,,
+307,Drag,1,,
+308,Fishing,1,,
+309,Frogger,1,,
+310,LunarLander,1,,
+311,MissileCommand,1,,
+312,Pachinko,1,,
+313,Pinball,1,,
+314,Boink,1,,
+315,QuickDraw,1,,
+316,RhythmTap,1,,
+317,Shuffleboard,1,,
+318,Sprint,1,,
+319,Submarine,1,,
+320,Test,,,
+321,TowerDefense,1,,
+322,TreasureHunt,1,,
+323,TugOfWar,1,,
+324,WhackAMole,1,,
+325,Highway2D,1,,
+326,Maze2D,1,,
+327,Shooter2D,1,,
+328,Snake2D,1,,
+329,SpaceInvaders2D,1,,

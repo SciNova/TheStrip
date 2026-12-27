@@ -4,7 +4,10 @@
 
 #include "kernal.h"
 #include "input.h"
-#include "MoodLight.h"
+// the program is chosen by the build: -DPROGRAM=Golf includes Golf.h and runs a Golf
+#define STRINGIFY2(x) #x
+#define STRINGIFY(x) STRINGIFY2(x)
+#include STRINGIFY(PROGRAM.h)
 
 uint32_t GETTIME() {
 	return (uint32_t)(uint64_t)(emscripten_get_now() * 1000);
@@ -26,7 +29,7 @@ void READ_BUTTONS() {
 	guestPad.loop();
 }
 
-static MoodLight game;
+static PROGRAM game;
 
 static void programLoop() {
 	game.loop();
@@ -37,7 +40,7 @@ static void programCommand(uint8_t command) {
 }
 
 static void programInit() {
-	program = new (&game) MoodLight();
+	program = new (&game) PROGRAM();
 	program->create = programInit;
 	program->loop = programLoop;
 	program->command = programCommand;

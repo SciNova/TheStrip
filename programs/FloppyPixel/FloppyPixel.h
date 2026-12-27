@@ -1,17 +1,17 @@
-#ifndef FLAPPYBIRD_H
-#define FLAPPYBIRD_H
+#ifndef FLOPPYPIXEL_H
+#define FLOPPYPIXEL_H
 
 #include "Game.h"
 #include "Command.h"
 
-class FlappyBird : public Game {
+class FloppyPixel : public Game {
 private:
 	struct Bird {
 		float position = 0.0f;
 		float speed = 0.0f;
 
 		void boost();
-		void update(FlappyBird &game);
+		void update(FloppyPixel &game);
 	};
 
 	struct Terrain {
@@ -20,7 +20,7 @@ private:
 		float fluctuation = 0.0f;
 		float speed = 0.0f;
 
-		void update(FlappyBird &game);
+		void update(FloppyPixel &game);
 	};
 
 	Bird bird;
@@ -32,7 +32,7 @@ private:
 	float fluctuation = 0.1f;
 
 public:
-	FlappyBird();
+	FloppyPixel();
 
 	void loop();
 	void command(Command command);

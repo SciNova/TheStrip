@@ -72,7 +72,7 @@ class Obstacle {
 	}
 }
 
-export class Dino extends Game {
+export class Brontosaurus extends Game {
 	static MIN_GAP = 50;
 	static MAX_GAP = 70;
 	static MIN_HEIGHT = 0.1;
@@ -87,7 +87,7 @@ export class Dino extends Game {
 	loop() {
 		this.player.update(this);
 
-		this.positionRemainder += Dino.SPEED * this.delta / 1000000;
+		this.positionRemainder += Brontosaurus.SPEED * this.delta / 1000000;
 		while (this.positionRemainder >= 1.0) {
 			this.positionRemainder -= 1.0;
 
@@ -97,8 +97,8 @@ export class Dino extends Game {
 
 			this.gap -= 1;
 			if (this.gap <= 0) {
-				this.obstacles[this.resolution - 1].height = Dino.MIN_HEIGHT + this.rnd() * (Dino.MAX_HEIGHT - Dino.MIN_HEIGHT);
-				this.gap = Dino.MIN_GAP + Math.floor(this.rnd() * (Dino.MAX_GAP - Dino.MIN_GAP + 1));
+				this.obstacles[this.resolution - 1].height = Brontosaurus.MIN_HEIGHT + this.rnd() * (Brontosaurus.MAX_HEIGHT - Brontosaurus.MIN_HEIGHT);
+				this.gap = Brontosaurus.MIN_GAP + Math.floor(this.rnd() * (Brontosaurus.MAX_GAP - Brontosaurus.MIN_GAP + 1));
 			}
 		}
 

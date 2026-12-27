@@ -38,7 +38,7 @@ class Terrain {
 	}
 }
 
-export class FlappyBird extends Game {
+export class FloppyPixel extends Game {
 	bird = new Bird();
 	topTerrain = new Terrain();
 	bottomTerrain = new Terrain();

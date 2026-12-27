@@ -1,15 +1,15 @@
-#include "Dino.h"
+#include "Brontosaurus.h"
 
 #include <stdlib.h>
 
-void Dino::Player::jump() {
+void Brontosaurus::Player::jump() {
 	if (!isJumping) {
 		isJumping = true;
 		speed = JUMP_SPEED;
 	}
 }
 
-void Dino::Player::update(Dino &game) {
+void Brontosaurus::Player::update(Brontosaurus &game) {
 	if (!isJumping)
 		return;
 	speed -= GRAVITY * game.delta / 1000000;
@@ -21,7 +21,7 @@ void Dino::Player::update(Dino &game) {
 	}
 }
 
-void Dino::Player::render(Dino &game) {
+void Brontosaurus::Player::render(Brontosaurus &game) {
 	int size = LOW_SIZE + (int)(height * (HIGH_SIZE - LOW_SIZE));
 	if (size % 2 == 0)
 		size += 1;
@@ -34,7 +34,7 @@ void Dino::Player::render(Dino &game) {
 	}
 }
 
-void Dino::Obstacle::render(Dino &game, int position) {
+void Brontosaurus::Obstacle::render(Brontosaurus &game, int position) {
 	int size = LOW_SIZE + (int)(height * (HIGH_SIZE - LOW_SIZE));
 	if (size % 2 == 0)
 		size += 1;
@@ -55,7 +55,7 @@ void Dino::Obstacle::render(Dino &game, int position) {
 	}
 }
 
-void Dino::loop() {
+void Brontosaurus::loop() {
 	player.update(*this);
 
 	positionRemainder += SPEED * delta / 1000000;
@@ -81,7 +81,7 @@ void Dino::loop() {
 	player.render(*this);
 }
 
-void Dino::command(Command command) {
+void Brontosaurus::command(Command command) {
 	switch (command) {
 		case Command::A_PRESS:
 		case Command::B_PRESS:

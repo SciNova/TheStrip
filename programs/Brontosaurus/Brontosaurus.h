@@ -1,11 +1,11 @@
-#ifndef DINO_H
-#define DINO_H
+#ifndef BRONTOSAURUS_H
+#define BRONTOSAURUS_H
 
 #include "config.h"
 #include "Game.h"
 #include "Command.h"
 
-class Dino : public Game {
+class Brontosaurus : public Game {
 private:
 	class Player {
 	private:
@@ -20,8 +20,8 @@ private:
 
 	public:
 		void jump();
-		void update(Dino &game);
-		void render(Dino &game);
+		void update(Brontosaurus &game);
+		void render(Brontosaurus &game);
 	};
 
 	class Obstacle {
@@ -32,7 +32,7 @@ private:
 	public:
 		float height = 0.0f; // 0 = no obstacle
 
-		void render(Dino &game, int position);
+		void render(Brontosaurus &game, int position);
 	};
 
 	static constexpr int MIN_GAP = 50;

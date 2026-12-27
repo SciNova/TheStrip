@@ -16,6 +16,23 @@ USERS_CSV = os.path.join(ROOT, 'var', 'users.csv')
 STRIPS_CSV = os.path.join(ROOT, 'var', 'strips.csv')
 SETTINGS_DIR = os.path.join(ROOT, 'var', 'settings')
 LIBRARY_JSON = os.path.join(ROOT, '..', 'var', 'library.json')      # v0's list, until the new kernal has its own
+LIBRARY_CSV = os.path.join(ROOT, '..', 'v0', 'library.csv')
+
+
+def library_menu():
+	with open(LIBRARY_CSV, newline='', encoding='utf-8') as f:
+		rows = list(csv.DictReader(f))
+	groups = [
+		('Apps', [r for r in rows if r['core'] and not r['game']]),
+		('Games', [r for r in rows if r['core'] and r['game']]),
+		('Extra', [r for r in rows if not r['core']]),
+	]
+	text = ''
+	for title, group in groups:
+		text += f'## {title}\n\n'
+		for r in group:
+			text += f"[{r['name']}](/play/{r['name'].replace(' ', '')})\n\n"
+	return text
 
 
 def find_user(uid):
@@ -30,6 +47,7 @@ def find_user(uid):
 def menu():
 	with open(os.path.join(ROOT, 'index.md'), 'r', encoding='utf-8') as f:
 		text = re.split(r'^# ', f.read(), maxsplit=1, flags=re.M)[0]
+	text = text.rstrip() + '\n\n' + library_menu()
 	html = markdown.markdown(text, extensions=DOCS_MD_EXTENSIONS)
 	html = re.sub(r'<(/?)h2\b[^>]*>', r'<\1h3>', html)
 	html = re.sub(r'<p>(<a [^>]*>[^<]*</a>)</p>', r'\1', html)
@@ -219,6 +237,43 @@ STRIP = HEAD + """<h1>{{ strip.name }}</h1>
 	});
 </script>""" + FOOT
 
+PLAY = HEAD + """<div id="app" class="play">
+<div id="strip"></div>
+<div id="pads">
+	<div class="padColumn">
+		<div class="systemRow" data-pad="0"></div>
+		<div id="pad"></div>
+	</div>
+	<div class="padColumn">
+		<div class="systemRow" data-pad="1"></div>
+		<div id="pad2"></div>
+	</div>
+</div>
+<div id="bottomBar">
+	<button id="panelSwapHomePrev">-</button>
+	<button id="panelSwapHome">+</button>
+	<button data-resolution="120">120</button>
+	<button data-resolution="60">60</button>
+	<button data-resolution="40">40</button>
+	<button data-resolution="30">30</button>
+	<button id="panelSwapGuest">-</button>
+	<button id="panelSwapGuestNext">+</button>
+	<button id="debugToggle">LOG</button>
+</div>
+</div>
+<div id="debug">
+	<div id="debugInfo"></div>
+	<div id="debugLog"></div>
+</div>
+
+{% if wasm %}
+<script>
+	var Module = { onRuntimeInitialized: () => { window.wasmReady = true; if (window.onWasmReady) window.onWasmReady(); } };
+</script>
+<script src="/wasm/{{ name }}.js"></script>
+{% endif %}
+<script type="module" src="/play.js"></script>""" + FOOT
+
 ERROR = HEAD + """<h1>{{ code }}</h1>
 <p>{{ message }}</p>""" + FOOT
 
@@ -289,6 +344,15 @@ def strip_page(mac):
 		with open(settings_path, encoding='utf-8') as f:
 			selected = [gid for gid in json.load(f).get('apps', []) if gid is not None]
 	return render_template_string(STRIP, strip=strip, items=items, selected=selected)
+
+
+@app.route('/play/<name>')
+def play(name):
+	with open(LIBRARY_CSV, newline='', encoding='utf-8') as f:
+		if not any(r['name'].replace(' ', '') == name for r in csv.DictReader(f)):
+			abort(404)
+	wasm = os.path.isfile(os.path.join(ROOT, 'wasm', name + '.js'))
+	return render_template_string(PLAY, name=name, wasm=wasm)
 
 
 @app.route('/<path:path>/edit')

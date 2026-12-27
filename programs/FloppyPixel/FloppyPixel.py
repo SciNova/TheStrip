@@ -40,7 +40,7 @@ class Terrain:
 			self.height = max_h
 
 
-class FlappyBird(Game):
+class FloppyPixel(Game):
 	def __init__(self):
 		super().__init__()
 		self.bird = Bird()
