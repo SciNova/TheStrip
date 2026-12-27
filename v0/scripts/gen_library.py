@@ -2,7 +2,6 @@
 import csv
 import json
 import re
-import os
 import markdown
 
 from jinja2 import Template
@@ -47,40 +46,17 @@ def read_csv_rows():
 		reader = csv.DictReader(f)
 		for row in reader:
 			row['id'] = int(row['id'])
-			row['key'] = to_const_key(row['folder'])
-			row['base'] = 'programs' if row['id'] < 200 else 'programs-extra'
+			row['key'] = to_const_key(row['name'].replace(' ', ''))
 			rows.append(row)
 	return rows
-
-
-def resolve_relative_urls(html, base_path):
-	def repl(m):
-		attr, url = m.group(1), m.group(2)
-		if re.match(r'^(?:[a-z][a-z0-9+.-]*:|/|#)', url, re.IGNORECASE):
-			return m.group(0)
-		return f'{attr}="{base_path}{url}"'
-	return re.sub(r'(src|href)="([^"]*)"', repl, html)
 
 
 def update_descriptions(rows):
 	md = markdown.Markdown()
 	for row in rows:
-		readme_dir = os.path.join(row['base'], row['folder'])
-		readme_path = os.path.join(readme_dir, 'README.md')
-		if os.path.exists(readme_path):
-			with open(readme_path, 'r') as f:
-				content = f.read()
-			html = md.reset().convert(content)
-			html = resolve_relative_urls(html, f'/v0/{readme_dir}/')
-			html = re.sub(r'\s+', ' ', html).strip()
-			row['description'] = html
-		else:
-			row['description'] = ""
+		html = md.reset().convert(row['description'])
+		row['description'] = re.sub(r'\s+', ' ', html).strip()
 	return rows
-
-
-def repo_relative_urls(html):
-	return re.sub(r'((?:src|href)=")/(?!/)', r'\1', html)
 
 
 def partition_rows(rows):
@@ -118,7 +94,7 @@ def main():
 		'games': [row['id'] for row in games],
 		'extra': [row['id'] for row in extras],
 		'library': [
-			{'id': row['id'], 'name': row['name'], 'description': repo_relative_urls(row['description'])}
+			{'id': row['id'], 'name': row['name'], 'description': row['description']}
 			for row in apps + games + extras
 		],
 	}

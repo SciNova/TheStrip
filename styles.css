@@ -122,6 +122,11 @@ div#pads {
 	box-sizing: border-box;
 }
 
+#topBar > * {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
 #logo {
 	display: flex;
 	align-items: center;
@@ -130,6 +135,12 @@ div#pads {
 #logo img {
 	height: 20px;
 	width: auto;
+}
+
+.siteLink {
+	color: white;
+	text-decoration: none;
+	font-size: 14px;
 }
 
 #bottomBar {

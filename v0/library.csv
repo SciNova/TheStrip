@@ -1,47 +1,189 @@
-id,name,folder
-1,MoodLight,MoodLight
-2,Cubes,Cubes
-3,Timer,Timer
-4,Sign,Sign
-5,Signaler,Signaler
-101,Stack,Stack
-102,Sequence,Sequence
-103,Floppy Pixel,FloppyPixel
-104,Brontosaurus,Brontosaurus
-105,Race,Race
-106,Yellow Dot,YellowDot
-107,Slots,Slots
-108,Darts,Darts
-109,Shooters,Shooters
-110,Golf,Golf
-111,MemoryMatch,MemoryMatch
-112,DemoScene,DemoScene
-301,AsteroidsZ,AsteroidsZ
-302,Blackjack,Blackjack
-303,Bomberman,Bomberman
-304,Breakout,Breakout
-305,Cars,Cars
-306,CentipedeZ,CentipedeZ
-307,Drag,Drag
-308,Fishing,Fishing
-309,Frogger,Frogger
-310,LunarLander,LunarLander
-311,MissileCommand,MissileCommand
-312,Pachinko,Pachinko
-313,Pinball,Pinball
-314,Boink,Boink
-315,QuickDraw,QuickDraw
-316,RhythmTap,RhythmTap
-317,Shuffleboard,Shuffleboard
-318,Sprint,Sprint
-319,Submarine,Submarine
-320,Test,Test
-321,TowerDefense,TowerDefense
-322,TreasureHunt,TreasureHunt
-323,TugOfWar,TugOfWar
-324,WhackAMole,WhackAMole
-325,Highway2D,Highway2D
-326,Maze2D,Maze2D
-327,Shooter2D,Shooter2D
-328,Snake2D,Snake2D
-329,SpaceInvaders2D,SpaceInvaders2D
+id,name,description
+1,MoodLight,"# MoodLight
+
+The MoodLight program is a lamp that works best with the MPP-EE panel, and it can be used in three different ways.
+
+**White light**, with an adjustable temperature, is suitable for everyday use — reading or studying, a living room, or wherever a calm, steady light is wanted.
+
+**Color light** covers the whole color range, for a dark red glow at night, or bright green and blue at a party.
+
+**Themes** are the feature that sets the lamp apart: instead of a still light, they show changing patterns of color across the walls, like a real fireplace.
+
+## Toggling and dimming
+
+🕹️ **Toggling:** Pressing `TOGGLE` turns the light off or on. The light fades out, and fades back in at full brightness.
+
+🕹️ **Dimming:** Turning the `E1` encoder right or left, or holding the `UP` or `DOWN` button, brightens or dims the light.
+
+## White light
+
+![White light](/snapshots/MoodLight/white.svg)
+
+The program starts with white light. The white light's temperature can be adjusted from cool white, around 6,500 K, to warm white, around 2,700 K.
+
+🕹️ **Adjusting temperature:** Turning the `E2` encoder right or left, or holding the `RIGHT` or `LEFT` button, makes the light warmer or cooler.
+
+## Color light
+
+![Color light, red](/snapshots/MoodLight/red.svg)
+
+🕹️ **Selecting:** Pressing `MODE` switches to color light.
+
+🕹️ **Adjusting color:** The color can be adjusted over the whole hue range, from red through yellow, green and blue, and back to red. Turning the `E2` encoder right or left, or holding the `RIGHT` or `LEFT` button, moves forward or back through the colors.
+
+## Themes
+
+A theme is light that moves along the strip.
+
+The *Ocean* theme moves in wide waves of blue up to white.
+
+![Ocean](/snapshots/MoodLight/ocean.svg)
+
+The *Nature* theme moves in smaller patches of green and brown.
+
+![Nature](/snapshots/MoodLight/nature.svg)
+
+The *Fire* theme moves in quick, narrow flickers of red and yellow.
+
+![Fire](/snapshots/MoodLight/fire.svg)
+
+🕹️ **Selecting a theme:** Pressing `MODE` again switches between the themes, one after another, and after the last one back to white light.
+
+🕹️ **Adjusting speed:** Turning the `E2` encoder right or left, or holding the `RIGHT` or `LEFT` button, makes a theme move faster or slower. At its slowest, the theme stops moving and the light stays still.
+
+## Legend
+
+- `TOGGLE`: the button of the `E1` encoder, the `FIRE` button, or any of the `A`, `B`, `C`, `D` buttons
+- `MODE`: the button of the `E2` encoder, or the `FIRE2` button
+"
+2,Cubes,"# Cubes
+
+![One cube](/snapshots/Cubes/one-5.svg)
+
+![Four and two](/snapshots/Cubes/two-4-2.svg)
+
+![Double six](/snapshots/Cubes/two-6-6.svg)
+
+![Three cubes](/snapshots/Cubes/three-3-1-5.svg)
+
+The Cubes program is a set of dice, for when the real ones are under the sofa. It rolls any number of cubes from one to five, as many as fit on the strip, for example one for Ludo, two for backgammon, or five for Yahtzee.
+
+🕹️ **Number of cubes:** Pressing the `RIGHT` or `LEFT` button adds or removes a cube, up to as many as fit on the strip.
+
+🕹️ **Rolling:** Pressing any other button rolls all the cubes. Each one spins, ticking as its faces turn, and they stop one after another, like real dice landing.
+"
+3,Timer,"# Timer
+
+The Timer program counts down minutes, up to 99, and beeps when the time is up, for tea, pasta, or a nap that was supposed to be short. It shows the minutes left, and a bar that empties as the time runs out.
+
+Two cubes show the minutes, the tens and the ones, each with as many dots as its digit. A cube with no dots is a zero. Next to them, the bar shows how much of the time is left.
+
+🕹️ **Setting the time:** Pressing the `RIGHT` or `LEFT` button adds or removes a minute, and the `UP` or `DOWN` button adds or removes ten.
+
+🕹️ **Starting and pausing:** Pressing the `FIRE` or `FIRE2` button starts the countdown. Pressing it again pauses it, and once more resumes it. While paused, the time can be set again, and the countdown starts over from the new time.
+
+When the time runs out, the program beeps three times and goes back to the same time, ready to start again.
+"
+4,Sign,"# Sign
+
+A general-purpose warning/attention sign: 5 modes browsed with the arrows - Left/Right (full-strip chasing snake), Hazard (two snakes from the center outward), Stop (solid red), Go (solid green).
+
+- Browse modes (LEFT/RIGHT, UP/DOWN, clamped at the ends)
+"
+5,Signaler,"# Signaler
+
+A vehicle rear light: amber turn signals and hazards as an outward-chasing snake, brake/position light in the center, and reverse lights that carve two white segments out of the center bar.
+
+- Turn signal (LEFT/RIGHT, press again to cancel)
+- Hazards (FIRE2, press again to cancel)
+- Brake (DOWN, held)
+- Reverse (UP, toggle)
+- Horn (FIRE, held)
+"
+101,Stack,"# Stack
+
+The player defends against an approaching line of colored pixels (snake) that drifts steadily toward the player's fixed position at one end of the strip. The snake is composed of a sequence of red, green, and blue dots separated by gaps.
+
+When a bullet of the correct color is fired, the leading dot is removed and the snake shortens. If the bullet's color doesn't match the leading dot, it instead becomes a new dot added to the front of the snake, lengthening it and bringing it closer to the player. The snake's drift speed and number of dots increase with each level, while the gaps between dots decrease.
+
+Plays in 3 colors by default, or 4 for a harder game. The choice is made on the start screen before each game.
+"
+102,Sequence,"# Sequence
+
+![Sequence icon](/snapshots/Sequence/icon.svg)
+
+The classic Simon. Each level adds one more color to a growing sequence that plays back as lights and tones; the player repeats it by pressing the matching colors in order. A wrong press restarts the level; the progress bar climbs through bronze, silver, and gold thirds as levels go up.
+
+Plays in 4 colors by default, or 3 for an easier game. The choice is made on the start screen before each game.
+"
+103,Floppy Pixel,"# Floppy Pixel
+
+A bird falls under gravity and flaps upward, needing to pass through a gap in terrain closing in from both sides, which narrows and grows more erratic over time.
+"
+104,Brontosaurus,"# Brontosaurus
+
+The Chrome dinosaur runner. An endless runner where oncoming obstacles of varying height must be jumped over.
+"
+105,Race,"# Race
+
+![Race icon](/snapshots/Race/icon.svg)
+
+Two players race side by side, going back and forth across the full length, each full pass counting as a lap. Whoever completes the required number of laps first wins.
+"
+106,Yellow Dot,"# Yellow Dot
+
+The classic Pac-Man. The player eats pellets while hunted by four ghosts, each with its own chase style; a magic pellet turns the hunt around, letting the ghosts be eaten instead.
+
+Ghosts: Blinky, Pinky, Inky, Clyde.
+"
+107,Slots,"# Slots
+
+A three-reel fruit machine. Spinning settles each reel on a random symbol, and three matching symbols across the centre is a win.
+
+Symbols: Apple, Banana, Grape, Orange, Cherry, Lemon, Watermelon, Blackberry, Strawberry.
+"
+108,Darts,"# Darts
+
+A timing game modeled on real darts. A needle sweeps back and forth across a dartboard of concentric rings; starting the sweep and then stopping it throws a dart wherever the needle currently is, scoring according to which ring it lands in. It gets progressively harder as play goes on.
+"
+109,Shooters,
+110,Golf,
+111,MemoryMatch,
+112,DemoScene,"# DemoScene
+
+A tribute to the 90s demoscene.
+
+- Next (UP, RIGHT, FIRE, FIRE2, A, B, C, D)
+- Prev: (LEFT, DOWN).
+
+Effects: Fractal Mountain, Starfield Warp, Fireworks, Interference, Aurora Borealis, Digital Rain, Copper Bars, Scanner, Reactive Burst, Bouncing Balls.
+"
+301,AsteroidsZ,
+302,Blackjack,
+303,Bomberman,
+304,Breakout,
+305,Cars,
+306,CentipedeZ,
+307,Drag,
+308,Fishing,
+309,Frogger,
+310,LunarLander,
+311,MissileCommand,
+312,Pachinko,
+313,Pinball,
+314,Boink,
+315,QuickDraw,
+316,RhythmTap,
+317,Shuffleboard,
+318,Sprint,
+319,Submarine,
+320,Test,
+321,TowerDefense,
+322,TreasureHunt,
+323,TugOfWar,
+324,WhackAMole,
+325,Highway2D,
+326,Maze2D,
+327,Shooter2D,
+328,Snake2D,
+329,SpaceInvaders2D,

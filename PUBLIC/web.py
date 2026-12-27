@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import csv
 import os
 import re
 from flask import Flask, render_template_string, send_file, abort, request, redirect
@@ -9,6 +10,30 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
 
 DOCS_MD_EXTENSIONS = ['extra', 'toc']
+LIBRARY_CSV = os.path.join(ROOT, '..', 'v0', 'library.csv')
+
+
+def library_rows():
+	with open(LIBRARY_CSV, newline='', encoding='utf-8') as f:
+		return [row for row in csv.DictReader(f) if row['description']]
+
+
+def library_index():
+	text = '# Library\n\n'
+	for row in library_rows():
+		blocks = [b.strip() for b in row['description'].split('\n\n') if b.strip()]
+		snapshots = [b for b in blocks if b.startswith('![')]
+		paragraph = next((b for b in blocks if not b.startswith('#') and not b.startswith('![')), '')
+		text += f"### [{row['name']}](library/{row['name'].replace(' ', '')}.md)\n\n"
+		text += ''.join(s + '\n\n' for s in snapshots) + paragraph + '\n\n'
+	return text
+
+
+def library_page(name):
+	for row in library_rows():
+		if row['name'].replace(' ', '') == name:
+			return row['description']
+	return None
 
 
 @app.context_processor
@@ -37,6 +62,9 @@ HEAD = """<!DOCTYPE html>
 	<div id="topBar">
 		<button id="menuToggle">☰</button>
 		<a id="logo" href="/"><img src="/logo.png" alt="The Strip"></a>
+		<a class="siteLink" href="http://127.0.0.1:5000/">skr</a>
+		<a class="siteLink" href="http://127.0.0.2:5000/">pub</a>
+		<a class="siteLink" href="http://127.0.0.3:5000/">play</a>
 	</div>
 	<nav id="nav">
 {{ nav|safe }}
@@ -89,6 +117,17 @@ DOCS_EDIT = HEAD + """<form action="/{{ path }}/save" method="post">
 	<button type="submit">Save</button>
 </form>""" + FOOT
 
+ERROR = HEAD + """<h1>{{ code }}</h1>
+<p>{{ message }}</p>""" + FOOT
+
+ERRORS = {
+	401: 'This page needs a sekrit login.',
+	403: "You can't see this. Retrying is futile.",
+	404: 'The page was not found, but we have plenty of others.',
+	410: "It was here. Now it isn't.",
+	500: 'The server made a boo-boo.',
+}
+
 
 @app.route('/<path:path>/edit')
 def edit(path):
@@ -114,6 +153,16 @@ def save(path):
 @app.route('/', defaults={'path': ''})
 @app.route('/<path:path>', strict_slashes=False)
 def main(path):
+	page = path[:-3] if path.endswith('.md') else path
+	if page == 'Library':
+		html = markdown.markdown(library_index(), extensions=DOCS_MD_EXTENSIONS)
+		return render_template_string(DOCS_DOC, path=page, html=html)
+	if page.startswith('library/'):
+		text = library_page(page[len('library/'):])
+		if text is None:
+			abort(404)
+		html = markdown.markdown(text, extensions=DOCS_MD_EXTENSIONS)
+		return render_template_string(DOCS_DOC, path=page, html=html)
 	if path.endswith('.md') and os.path.isfile(os.path.join(ROOT, path)):
 		path = path[:-3]
 	if path == '' or path.endswith('/'):
@@ -151,6 +200,13 @@ def main(path):
 	if os.path.isfile(full):
 		return send_file(full)
 	abort(404)
+
+
+def error_page(e):
+	return render_template_string(ERROR, code=e.code, message=ERRORS[e.code]), e.code
+
+for _code in ERRORS:
+	app.register_error_handler(_code, error_page)
 
 
 if __name__ == '__main__':

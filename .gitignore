@@ -3,3 +3,4 @@ cpp/build/
 wasm/build/
 build/
 node_modules/
+PLAYGROUND/var/

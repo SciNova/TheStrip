@@ -8,6 +8,8 @@
 
 [Campaign](Campaign.md)
 
+[Status](Status.md)
+
 ## Musts
 
 ### SciNova and StripRGB brands

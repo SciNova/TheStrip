@@ -89,7 +89,14 @@ FILES_EDIT = """{% extends "base.html" %}
 </form>
 {% endblock %}"""
 
+ERROR = """{% extends "base.html" %}
+{% block content %}
+<h1>{{ code }}</h1>
+<p>{{ message }}</p>
+{% endblock %}"""
+
 app.jinja_loader.loaders[1].mapping.update({
+	'ERROR': ERROR,
 	'FILES_MAIN': FILES_MAIN,
 	'FILES_VIEW': FILES_VIEW,
 	'FILES_EDIT': FILES_EDIT,
@@ -129,8 +136,6 @@ def _colored_text_image(text, font, colors):
 
 GAME_SEARCH_DIRS = ['v0/programs/{game}', 'v0/programs-extra/{game}']
 LIBRARY_CSV = os.path.join(V0, 'library.csv')
-SETTINGS_PATH = os.path.join(ROOT, 'var', 'settings.json')
-LIBRARY_JSON = os.path.join(ROOT, 'var', 'library.json')
 RECORDINGS_DIR = os.path.join(ROOT, 'video', 'recordings')
 
 @app.route('/')
@@ -154,50 +159,6 @@ def index():
 @app.route('/products')
 def products():
 	return render_template('products.html')
-
-@app.route('/customize', methods=['GET', 'POST'])
-def customize():
-    if request.method == 'POST':
-        apps = json.loads(request.form['apps'])
-        selected = [gid for gid in apps if gid is not None]
-
-        default_order = []
-        with open(LIBRARY_CSV, newline='', encoding='utf-8') as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                gid = int(row['id'])
-                if gid <= 200:
-                    default_order.append(gid)
-
-        if selected == default_order:
-            if os.path.exists(SETTINGS_PATH):
-                os.remove(SETTINGS_PATH)
-        else:
-            with open(SETTINGS_PATH, 'w') as f:
-                json.dump({'apps': apps}, f)
-        return redirect('/customize')
-
-    apps, games, extras = [], [], []
-    with open(LIBRARY_JSON, encoding='utf-8') as f:
-        library = json.load(f)['library']
-    for row in library:
-        gid = row['id']
-        name = row['name']
-        desc = row['description']
-        if gid <= 100:
-            apps.append((gid, name, desc))
-        elif gid <= 200:
-            games.append((gid, name, desc))
-        else:
-            extras.append((gid, name, desc))
-
-    selected = None
-    if os.path.exists(SETTINGS_PATH):
-        with open(SETTINGS_PATH, encoding='utf-8') as f:
-            saved = json.load(f)
-        selected = [gid for gid in saved.get('apps', []) if gid is not None]
-
-    return render_template('customize.html', apps=apps, games=games, extras=extras, selected=selected)
 
 @app.route('/games/<game>')
 def game_page(game):
@@ -362,6 +323,21 @@ def record():
 @app.route('/<path:path>')
 def serve_file(path):
 	return send_from_directory(ROOT, path)
+
+ERRORS = {
+	401: 'This page needs a sekrit login.',
+	403: "You can't see this. Retrying is futile.",
+	404: 'The page was not found, but we have plenty of others.',
+	410: "It was here. Now it isn't.",
+	500: 'The server made a boo-boo.',
+}
+
+def error_page(e):
+	return render_template('ERROR', code=e.code, message=ERRORS[e.code]), e.code
+
+for _code in ERRORS:
+	app.register_error_handler(_code, error_page)
+
 
 if __name__ == '__main__':
 	#app.run(debug=True, host='strip.sfx', port=5000)

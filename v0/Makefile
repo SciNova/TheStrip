@@ -9,7 +9,6 @@
 VAR      := ../var
 CORE     := $(wildcard core/*.js core/*/*.js)
 ICONS    := $(patsubst programs/%/Icon/stage.js,%,$(wildcard programs/*/Icon/stage.js))
-READMES  := $(wildcard programs/*/README.md programs-extra/*/README.md)
 VIDEOS   := $(basename $(notdir $(wildcard ../video/recordings/*.rec)))
 
 VPS     := root@reubeninstitute.duckdns.org
@@ -31,7 +30,7 @@ video: ../export/$(NAME).mp4
 
 videos: $(VIDEOS:%=../export/%.mp4)
 
-$(VAR)/library.json: library.csv $(READMES) scripts/gen_library.py
+$(VAR)/library.json: library.csv scripts/gen_library.py
 	mkdir -p $(VAR)/v0
 	python3 scripts/gen_library.py
 
