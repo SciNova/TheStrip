@@ -2,6 +2,7 @@
 # make icons            programs/*/Icon/stage.js -> ../var/icons/*.svg
 # make video NAME=x     ../video/recordings/x.rec -> ../export/x.mp4
 # make videos           every recording
+# make clean            removes the library and icons from ../var (not the finished videos)
 #
 # Only what changed is rebuilt. Icons and the library run here; the videos
 # are rendered on the VPS (headless Chromium, ffmpeg) and copied back.
@@ -15,7 +16,7 @@ VPS     := root@reubeninstitute.duckdns.org
 VPS_DIR := /root/TheStrip-SEKRIT
 on_vps   = ssh $(VPS) "cd $(VPS_DIR)/v0 && $(1)"
 
-.PHONY: all library icons video videos
+.PHONY: all library icons video videos clean
 .SECONDEXPANSION:
 # keep the icon .rec/.px steps in ../var/icons, not just the final .svg
 .SECONDARY:
@@ -25,6 +26,9 @@ all: library
 library: $(VAR)/library.json icons
 
 icons: $(ICONS:%=$(VAR)/icons/%.svg)
+
+clean:
+	rm -rf $(VAR)/library.json $(VAR)/v0 $(VAR)/icons
 
 video: ../export/$(NAME).mp4
 

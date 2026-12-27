@@ -2,6 +2,7 @@
 # make products  *.scad          -> ../var/products/*.3mf
 # make packages  package artwork -> ../var/packages/, plus links to the .obj/.mtl
 # make all       all three
+# make clean     removes all three from ../var
 #
 # Only what changed is rebuilt. The openscad exports run inside the
 # DEBIAN-13 container, the thumbnails are rendered on the VPS (WebGL
@@ -24,7 +25,7 @@ PACKAGES := $(basename $(notdir $(wildcard packages/*.obj)))
 LINKS    := $(notdir $(wildcard packages/*.obj packages/*.mtl))
 FONTS    := $(wildcard ../fonts/*)
 
-.PHONY: all parts products packages
+.PHONY: all parts products packages clean
 
 all: parts products packages
 
@@ -33,6 +34,9 @@ parts: $(PARTS:%=$(VAR)/parts/%.3mf) $(PARTS:%=$(VAR)/parts/%.png)
 products: $(PRODUCTS:%=$(VAR)/products/%.3mf)
 
 packages: $(PACKAGES:%=$(VAR)/packages/%-top.jpg) $(LINKS:%=$(VAR)/packages/%)
+
+clean:
+	rm -rf $(VAR)/parts $(VAR)/products $(VAR)/packages
 
 $(VAR)/parts/%.3mf: parts/%.scad common.scad parts/parts.csv $(SCRIPTS)/scad_3mf.py
 	mkdir -p $(@D)

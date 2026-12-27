@@ -50,4 +50,7 @@ all: $(SDCARD)/app.cpp
 $(SDCARD)/app.cpp: $(MERGE) $(SRCS) $(HDRS)
 	python3 $(MERGE) $(INC) -o $(SDCARD)/app.cpp $(SRCS)
 
-.PHONY: all
+clean:
+	rm -f $(SDCARD)/app.cpp
+
+.PHONY: all clean

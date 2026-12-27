@@ -1,11 +1,11 @@
-.PHONY: all firmware kernal programs audio host wasm esp32 uno stm32 wokwi test runtest runcheck clean products library videos
+.PHONY: all firmware kernal programs audio host wasm esp32 uno stm32 wokwi test runtest runcheck products library videos
 
-# make            the kernal, programs and host/wasm builds, the tests, and v0's library for the site
+# make            v0's library for the site
 # make products   the studio's parts, products and package art (container and VPS)
 # make firmware   the boards, in the container (slow: the ESP32 alone takes about 15 minutes)
 # make videos     v0's demo videos, on the VPS
 
-all: library kernal programs audio host wasm test
+all: library
 
 firmware: esp32 uno stm32
 
@@ -56,14 +56,3 @@ runtest: test
 
 runcheck: test
 	build/test/vco-check
-
-clean:
-	$(MAKE) -C kernal clean
-	$(MAKE) -C programs clean
-	$(MAKE) -C audio clean
-	$(MAKE) -C platform/host clean
-	$(MAKE) -C platform/wasm clean
-	$(MAKE) -C platform/mcu/esp32 clean
-	$(MAKE) -C platform/mcu/uno clean
-	$(MAKE) -C platform/mcu/stm32 clean
-	$(MAKE) -C test clean
