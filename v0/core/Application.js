@@ -34,7 +34,7 @@ import { Pachinko } from '../programs-extra/Pachinko/Pachinko.js';
 import { Pinball } from '../programs-extra/Pinball/Pinball.js';
 import { Boink } from '../programs-extra/Boink/Boink.js';
 import { QuickDraw } from '../programs-extra/QuickDraw/QuickDraw.js';
-import { RhythmTap } from '../programs-extra/RhythmTap/RhythmTap.js';
+import { LuteChampion } from '../programs-extra/LuteChampion/LuteChampion.js';
 import { Shuffleboard } from '../programs-extra/Shuffleboard/Shuffleboard.js';
 import { Sprint } from '../programs-extra/Sprint/Sprint.js';
 import { Submarine } from '../programs-extra/Submarine/Submarine.js';
@@ -83,7 +83,7 @@ const GAMES = {
 	[Library.AppID.PINBALL]: Pinball,
 	[Library.AppID.BOINK]: Boink,
 	[Library.AppID.QUICK_DRAW]: QuickDraw,
-	[Library.AppID.RHYTHM_TAP]: RhythmTap,
+	[Library.AppID.LUTE_CHAMPION]: LuteChampion,
 	[Library.AppID.SHUFFLEBOARD]: Shuffleboard,
 	[Library.AppID.SPRINT]: Sprint,
 	[Library.AppID.SUBMARINE]: Submarine,

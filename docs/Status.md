@@ -49,7 +49,7 @@
 | Pinball | | | | |
 | Boink | | | | |
 | QuickDraw | | | | |
-| RhythmTap | | | | |
+| Lute Champion | | | | |
 | Shuffleboard | | | | |
 | Sprint | | | | |
 | Submarine | | | | |

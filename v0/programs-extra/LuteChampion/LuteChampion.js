@@ -8,7 +8,7 @@ const LANES = 4;
 const LANE_COLORS = [Color.RED, Color.YELLOW, Color.CYAN, Color.MAGENTA];
 const LANE_COMMANDS = [Command.A_PRESS, Command.B_PRESS, Command.C_PRESS, Command.D_PRESS];
 
-export class RhythmTap extends Game {
+export class LuteChampion extends Game {
 	static SPAWN_Z = 6.0;
 	static BASE_BEAT_INTERVAL = 0.85;
 	static MIN_BEAT_INTERVAL = 0.35;
@@ -22,8 +22,8 @@ export class RhythmTap extends Game {
 	static MAX_NOTE_SIZE = 4;
 
 	constructor(system) {
-		super('RhythmTap', system);
-		this.id = Library.AppID.RHYTHM_TAP;
+		super('LuteChampion', system);
+		this.id = Library.AppID.LUTE_CHAMPION;
 		this._resetGame();
 	}
 
@@ -35,7 +35,7 @@ export class RhythmTap extends Game {
 		this.score = 0;
 		this.combo = 0;
 		this.health = 1.0;
-		this.beatInterval = RhythmTap.BASE_BEAT_INTERVAL;
+		this.beatInterval = LuteChampion.BASE_BEAT_INTERVAL;
 		this.beatTimer = 0.6;
 		this.notes = [];
 		this.gameOver = false;
@@ -57,16 +57,16 @@ export class RhythmTap extends Game {
 		this.beatTimer -= dt;
 		if (this.beatTimer <= 0.0) {
 			const lane = Math.floor(this.system.random() * LANES);
-			this.notes.push({ lane, z: RhythmTap.SPAWN_Z * this.resolution });
+			this.notes.push({ lane, z: LuteChampion.SPAWN_Z * this.resolution });
 			this.beatTimer = this.beatInterval;
 		}
 
-		const speed = (RhythmTap.SPAWN_Z * this.resolution) / (this.beatInterval * 3.0);
+		const speed = (LuteChampion.SPAWN_Z * this.resolution) / (this.beatInterval * 3.0);
 		const survivors = [];
 		for (const note of this.notes) {
 			note.z -= speed * dt;
-			if (note.z / this.resolution < RhythmTap.MISS_Z) {
-				this.health = Math.max(0.0, this.health - RhythmTap.MISS_PENALTY);
+			if (note.z / this.resolution < LuteChampion.MISS_Z) {
+				this.health = Math.max(0.0, this.health - LuteChampion.MISS_PENALTY);
 				this.combo = 0;
 			} else {
 				survivors.push(note);
@@ -84,8 +84,8 @@ export class RhythmTap extends Game {
 	}
 
 	_tap(lane) {
-		const goodWindow = RhythmTap.GOOD_WINDOW * this.resolution;
-		const perfectWindow = RhythmTap.PERFECT_WINDOW * this.resolution;
+		const goodWindow = LuteChampion.GOOD_WINDOW * this.resolution;
+		const perfectWindow = LuteChampion.PERFECT_WINDOW * this.resolution;
 		let bestIndex = -1;
 		let bestZ = goodWindow;
 		for (let i = 0; i < this.notes.length; i++) {
@@ -104,9 +104,9 @@ export class RhythmTap extends Game {
 			this.notes.splice(bestIndex, 1);
 			this.score += perfect ? 2 : 1;
 			this.combo += 1;
-			this.health = Math.min(1.0, this.health + RhythmTap.HIT_HEAL);
+			this.health = Math.min(1.0, this.health + LuteChampion.HIT_HEAL);
 			this.audio.playSynth(SystemSound.EXPLOSION);
-			this.beatInterval = Math.max(RhythmTap.MIN_BEAT_INTERVAL, this.beatInterval - RhythmTap.BEAT_INTERVAL_STEP);
+			this.beatInterval = Math.max(LuteChampion.MIN_BEAT_INTERVAL, this.beatInterval - LuteChampion.BEAT_INTERVAL_STEP);
 		}
 	}
 
@@ -135,13 +135,13 @@ export class RhythmTap extends Game {
 		}
 
 		for (const note of this.notes) {
-			const approach = 1.0 - Math.min(1.0, Math.max(0.0, note.z / (RhythmTap.SPAWN_Z * this.resolution)));
+			const approach = 1.0 - Math.min(1.0, Math.max(0.0, note.z / (LuteChampion.SPAWN_Z * this.resolution)));
 			const brightness = 0.4 + 0.6 * approach;
 			const color = LANE_COLORS[note.lane];
 			const r = Math.floor(((color >> 16) & 0xFF) * brightness);
 			const g = Math.floor(((color >> 8) & 0xFF) * brightness);
 			const b = Math.floor((color & 0xFF) * brightness);
-			const size = RhythmTap.MIN_NOTE_SIZE + Math.round(approach * (RhythmTap.MAX_NOTE_SIZE - RhythmTap.MIN_NOTE_SIZE));
+			const size = LuteChampion.MIN_NOTE_SIZE + Math.round(approach * (LuteChampion.MAX_NOTE_SIZE - LuteChampion.MIN_NOTE_SIZE));
 			const half = Math.floor(size / 2);
 			const center = Math.round(this.lanePositions[note.lane]);
 			for (let i = -half; i <= half; i++) {
