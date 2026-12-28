@@ -1,4 +1,4 @@
-package net.scinova.stripapp;
+package net.scinova.stripcontrol;
 
 // Generic press/hold/release state machine, ported from TheStrip's own Button class
 // (js/system.js, python/system.py) minus debouncing, which touch events don't need.

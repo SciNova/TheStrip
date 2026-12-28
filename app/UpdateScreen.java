@@ -1,17 +1,17 @@
-package net.scinova.stripapp;
+package net.scinova.stripcontrol;
 
 import android.app.Activity;
 import android.os.Bundle;
 
 public class UpdateScreen extends Activity {
-	private StripApp app;
+	private StripControl app;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.update);
 
-		app = (StripApp) getApplication();
+		app = (StripControl) getApplication();
 		app.wireNav(this);
 	}
 

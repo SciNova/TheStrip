@@ -1,26 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 10" width="150" height="10">
 	<rect x="0" y="0" width="150" height="10" rx="1" ry="1" fill="#2a2a2a" />
-	<g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-		<g data-sys="0" data-label="POWER">
-			<rect x="10" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" stroke="none" />
-			<g transform="translate(14.5 3.5) scale(0.125)"><path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.77.04" /></g>
-		</g>
-		<rect x="27" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" stroke="none" data-label="BT" />
-		<g data-sys="2" data-label="MENU">
-			<rect x="77" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" stroke="none" />
-			<g transform="translate(81.5 3.5) scale(0.125)"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></g>
-		</g>
-		<g data-sys="3" data-label="PREV">
-			<rect x="94" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" stroke="none" />
-			<g transform="translate(98.5 3.5) scale(0.125)"><path d="m15 18-6-6 6-6" /></g>
-		</g>
-		<g data-sys="4" data-label="NEXT">
-			<rect x="111" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" stroke="none" />
-			<g transform="translate(115.5 3.5) scale(0.125)"><path d="m9 18 6-6-6-6" /></g>
-		</g>
-		<g data-sys="5" data-label="PAUSE">
-			<rect x="128" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" stroke="none" />
-			<g transform="translate(132.5 3.5) scale(0.125)"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></g>
-		</g>
-	</g>
+	<rect x="10" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" data-code="POWER" />
+	<rect x="27" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" data-code="BT_BLE" />
+	<rect x="77" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" data-code="MENU" />
+	<rect x="94" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" data-code="PREV" />
+	<rect x="111" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" data-code="NEXT" />
+	<rect x="128" y="3" width="12" height="4" rx="0.5" fill="#6b6b6b" data-code="PLAY_PAUSE" />
 </svg>

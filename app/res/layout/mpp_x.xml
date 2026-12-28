@@ -1,0 +1,86 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="150dp"
+	android:layout_height="50dp"
+	android:background="@drawable/mpp_x">
+
+	<View
+		android:id="@+id/LEFT"
+		android:layout_width="14dp"
+		android:layout_height="14dp"
+		android:layout_marginStart="12dp"
+		android:layout_marginTop="18dp"
+		android:background="@drawable/left" />
+
+	<View
+		android:id="@+id/RIGHT"
+		android:layout_width="14dp"
+		android:layout_height="14dp"
+		android:layout_marginStart="48dp"
+		android:layout_marginTop="18dp"
+		android:background="@drawable/right" />
+
+	<View
+		android:id="@+id/UP"
+		android:layout_width="14dp"
+		android:layout_height="14dp"
+		android:layout_marginStart="30dp"
+		android:layout_marginTop="4dp"
+		android:background="@drawable/up" />
+
+	<View
+		android:id="@+id/DOWN"
+		android:layout_width="14dp"
+		android:layout_height="14dp"
+		android:layout_marginStart="30dp"
+		android:layout_marginTop="32dp"
+		android:background="@drawable/down" />
+
+	<View
+		android:id="@+id/A"
+		android:layout_width="14dp"
+		android:layout_height="14dp"
+		android:layout_marginStart="76dp"
+		android:layout_marginTop="28dp"
+		android:background="@drawable/a" />
+
+	<View
+		android:id="@+id/B"
+		android:layout_width="14dp"
+		android:layout_height="14dp"
+		android:layout_marginStart="94dp"
+		android:layout_marginTop="28dp"
+		android:background="@drawable/b" />
+
+	<View
+		android:id="@+id/C"
+		android:layout_width="14dp"
+		android:layout_height="14dp"
+		android:layout_marginStart="112dp"
+		android:layout_marginTop="28dp"
+		android:background="@drawable/c" />
+
+	<View
+		android:id="@+id/D"
+		android:layout_width="14dp"
+		android:layout_height="14dp"
+		android:layout_marginStart="130dp"
+		android:layout_marginTop="28dp"
+		android:background="@drawable/d" />
+
+	<View
+		android:id="@+id/FIRE"
+		android:layout_width="16dp"
+		android:layout_height="16dp"
+		android:layout_marginStart="90dp"
+		android:layout_marginTop="6dp"
+		android:background="@drawable/fire" />
+
+	<View
+		android:id="@+id/FIRE2"
+		android:layout_width="16dp"
+		android:layout_height="16dp"
+		android:layout_marginStart="116dp"
+		android:layout_marginTop="6dp"
+		android:background="@drawable/fire2" />
+
+</FrameLayout>

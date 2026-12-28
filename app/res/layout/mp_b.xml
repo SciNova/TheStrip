@@ -1,0 +1,54 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="150dp"
+	android:layout_height="10dp"
+	android:background="@drawable/mp_b">
+
+	<View
+		android:id="@+id/POWER"
+		android:layout_width="12dp"
+		android:layout_height="4dp"
+		android:layout_marginStart="10dp"
+		android:layout_marginTop="3dp"
+		android:background="@drawable/power" />
+
+	<View
+		android:id="@+id/BT_BLE"
+		android:layout_width="12dp"
+		android:layout_height="4dp"
+		android:layout_marginStart="27dp"
+		android:layout_marginTop="3dp"
+		android:background="@drawable/bt_ble" />
+
+	<View
+		android:id="@+id/MENU"
+		android:layout_width="12dp"
+		android:layout_height="4dp"
+		android:layout_marginStart="77dp"
+		android:layout_marginTop="3dp"
+		android:background="@drawable/menu" />
+
+	<View
+		android:id="@+id/PREV"
+		android:layout_width="12dp"
+		android:layout_height="4dp"
+		android:layout_marginStart="94dp"
+		android:layout_marginTop="3dp"
+		android:background="@drawable/prev" />
+
+	<View
+		android:id="@+id/NEXT"
+		android:layout_width="12dp"
+		android:layout_height="4dp"
+		android:layout_marginStart="111dp"
+		android:layout_marginTop="3dp"
+		android:background="@drawable/next" />
+
+	<View
+		android:id="@+id/PLAY_PAUSE"
+		android:layout_width="12dp"
+		android:layout_height="4dp"
+		android:layout_marginStart="128dp"
+		android:layout_marginTop="3dp"
+		android:background="@drawable/play_pause" />
+
+</FrameLayout>

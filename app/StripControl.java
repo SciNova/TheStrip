@@ -1,4 +1,4 @@
-package net.scinova.stripapp;
+package net.scinova.stripcontrol;
 
 import android.app.Activity;
 import android.app.Application;
@@ -9,8 +9,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 
-public class StripApp extends Application {
-	public int panel = 0;
+public class StripControl extends Application {
 	public boolean fullScreen = true;
 	// The menu's entries as saved on the Customize screen: checked ids in order,
 	// padded with null. null means not customized.

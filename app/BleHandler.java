@@ -1,4 +1,4 @@
-package net.scinova.stripapp;
+package net.scinova.stripcontrol;
 
 import android.bluetooth.BluetoothGatt;
 import android.content.Context;

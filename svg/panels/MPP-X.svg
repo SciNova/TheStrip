@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 50" width="150" height="50">
 	<rect x="0" y="0" width="150" height="50" rx="8" ry="8" fill="#1a1a1a" />
-	<rect x="12" y="18" width="14" height="14" rx="2" ry="2" fill="#ffffff" data-label="L" data-code="DpadLeft" />
-	<rect x="48" y="18" width="14" height="14" rx="2" ry="2" fill="#ffffff" data-label="R" data-code="DpadRight" />
-	<rect x="30" y="4" width="14" height="14" rx="2" ry="2" fill="#ffffff" data-label="U" data-code="DpadUp" />
-	<rect x="30" y="32" width="14" height="14" rx="2" ry="2" fill="#ffffff" data-label="D" data-code="DpadDown" />
-	<rect x="76" y="28" width="14" height="14" rx="2" ry="2" fill="#e74c3c" data-label="A" data-code="ButtonA" />
-	<rect x="94" y="28" width="14" height="14" rx="2" ry="2" fill="#2ecc71" data-label="B" data-code="ButtonB" />
-	<rect x="112" y="28" width="14" height="14" rx="2" ry="2" fill="#3498db" data-label="C" data-code="ButtonC" />
-	<rect x="130" y="28" width="14" height="14" rx="2" ry="2" fill="#f1c40f" data-label="D" data-code="ButtonD" />
-	<circle cx="98" cy="14" r="8" fill="#e74c3c" data-label="F1" data-code="ButtonFire" />
-	<circle cx="124" cy="14" r="8" fill="#c0392b" data-label="F2" data-code="ButtonFire2" />
+	<rect x="12" y="18" width="14" height="14" rx="2" ry="2" fill="#ffffff" data-code="LEFT" />
+	<rect x="48" y="18" width="14" height="14" rx="2" ry="2" fill="#ffffff" data-code="RIGHT" />
+	<rect x="30" y="4" width="14" height="14" rx="2" ry="2" fill="#ffffff" data-code="UP" />
+	<rect x="30" y="32" width="14" height="14" rx="2" ry="2" fill="#ffffff" data-code="DOWN" />
+	<rect x="76" y="28" width="14" height="14" rx="2" ry="2" fill="#e74c3c" data-code="A" />
+	<rect x="94" y="28" width="14" height="14" rx="2" ry="2" fill="#2ecc71" data-code="B" />
+	<rect x="112" y="28" width="14" height="14" rx="2" ry="2" fill="#3498db" data-code="C" />
+	<rect x="130" y="28" width="14" height="14" rx="2" ry="2" fill="#f1c40f" data-code="D" />
+	<circle cx="98" cy="14" r="8" fill="#e74c3c" data-code="FIRE" />
+	<circle cx="124" cy="14" r="8" fill="#c0392b" data-code="FIRE2" />
 </svg>

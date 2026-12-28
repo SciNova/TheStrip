@@ -1,11 +1,9 @@
-package net.scinova.stripapp;
+package net.scinova.stripcontrol;
 
 import android.app.Activity;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.os.Bundle;
-import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,13 +11,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 public class PadScreen extends Activity {
-	// Swappable panels, in cycling order. Encoder panels (EE) aren't generated yet.
-	private static final int[] PANELS = {
-		R.layout.lrudff, R.layout.abc, R.layout.abcd, R.layout.f,
-		R.layout.ud, R.layout.lr, R.layout.lrf, R.layout.udf
-	};
-
-	private StripApp app;
+	private StripControl app;
 	private TextView statusText;
 	private FrameLayout panelContainer;
 
@@ -28,33 +20,31 @@ public class PadScreen extends Activity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.pad);
 
-		app = (StripApp) getApplication();
+		app = (StripControl) getApplication();
 		app.wireNav(this);
 		statusText = findViewById(R.id.status_text);
 		panelContainer = findViewById(R.id.panel_container);
 
-		View buttonPower = findViewById(R.id.button_power);
-		View buttonMenu = findViewById(R.id.button_menu);
-		View buttonPlayPause = findViewById(R.id.button_play_pause);
-		View buttonBtBle = findViewById(R.id.button_bt_ble);
-		View buttonOrientation = findViewById(R.id.button_orientation);
-		View buttonPanelPrev = findViewById(R.id.button_panel_prev);
-		View buttonPanelNext = findViewById(R.id.button_panel_next);
+		findViewById(R.id.button_orientation).setOnClickListener(v -> toggleOrientation());
 
-		buttonOrientation.setOnClickListener(v -> toggleOrientation());
-		buttonPanelPrev.setOnClickListener(v -> showPanel(app.panel - 1));
-		buttonPanelNext.setOnClickListener(v -> showPanel(app.panel + 1));
-
-		wire(buttonPower, new Button(null,
+		// MP-B's system buttons
+		wire(findViewById(R.id.POWER), new Button(null,
 			() -> show(Command.POWER_SHORT_PRESS), () -> show(Command.POWER_LONG_PRESS), null));
-		wire(buttonMenu, new Button(null,
+		wire(findViewById(R.id.BT_BLE), new Button(null,
+			() -> show(Command.BT_BLE_SHORT_PRESS), () -> show(Command.BT_BLE_LONG_PRESS), null));
+		wire(findViewById(R.id.MENU), new Button(null,
 			() -> show(Command.MENU_SHORT_PRESS), () -> show(Command.MENU_LONG_PRESS), null));
-		wire(buttonPlayPause, new Button(null,
-			() -> show(Command.PAUSE_SHORT_PRESS), () -> show(Command.PAUSE_LONG_PRESS), null));
-		wire(buttonBtBle, new Button(null,
-			() -> show(Command.BT_SHORT_PRESS), () -> show(Command.BT_LONG_PRESS), null));
+		wire(findViewById(R.id.PREV), new Button(null,
+			() -> show(Command.PREV_SHORT_PRESS), () -> show(Command.PREV_LONG_PRESS), null));
+		wire(findViewById(R.id.NEXT), new Button(null,
+			() -> show(Command.NEXT_SHORT_PRESS), () -> show(Command.NEXT_LONG_PRESS), null));
+		wire(findViewById(R.id.PLAY_PAUSE), new Button(
+			() -> show(Command.PLAY_PAUSE_PRESS), null, null, null));
 
-		showPanel(app.panel);
+		// the pad is MP-B above MPP-X; the panel is its second child
+		ViewGroup pad = (ViewGroup) panelContainer.getChildAt(0);
+		wireButtons(pad.getChildAt(1));
+		panelContainer.post(() -> scalePanel(pad));
 	}
 
 	@Override
@@ -70,21 +60,8 @@ public class PadScreen extends Activity {
 			: ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
 	}
 
-	private void showPanel(int index) {
-		app.panel = ((index % PANELS.length) + PANELS.length) % PANELS.length;
-		panelContainer.removeAllViews();
-
-		View panel = LayoutInflater.from(this).inflate(PANELS[app.panel], panelContainer, false);
-		FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) panel.getLayoutParams();
-		params.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-		panelContainer.addView(panel, params);
-
-		wireButtons(panel);
-		panelContainer.post(() -> scalePanel(panel));
-	}
-
 	// Each button is a real View wired through the same Button state machine as the
-	// system bar's, mapped to its press/release pair of Commands.
+	// system buttons, mapped to its press/release pair of Commands.
 	private void wireButtons(View panel) {
 		ViewGroup group = (ViewGroup) panel;
 		for (int i = 0; i < group.getChildCount(); i++) {
@@ -96,16 +73,16 @@ public class PadScreen extends Activity {
 	}
 
 	private int actionPressCommand(int id) {
-		if (id == R.id.a) return Command.A_PRESS;
-		if (id == R.id.b) return Command.B_PRESS;
-		if (id == R.id.c) return Command.C_PRESS;
-		if (id == R.id.d) return Command.D_PRESS;
-		if (id == R.id.fire) return Command.FIRE_PRESS;
-		if (id == R.id.fire2) return Command.FIRE2_PRESS;
-		if (id == R.id.up) return Command.UP_PRESS;
-		if (id == R.id.down) return Command.DOWN_PRESS;
-		if (id == R.id.left) return Command.LEFT_PRESS;
-		if (id == R.id.right) return Command.RIGHT_PRESS;
+		if (id == R.id.A) return Command.A_PRESS;
+		if (id == R.id.B) return Command.B_PRESS;
+		if (id == R.id.C) return Command.C_PRESS;
+		if (id == R.id.D) return Command.D_PRESS;
+		if (id == R.id.FIRE) return Command.FIRE_PRESS;
+		if (id == R.id.FIRE2) return Command.FIRE2_PRESS;
+		if (id == R.id.UP) return Command.UP_PRESS;
+		if (id == R.id.DOWN) return Command.DOWN_PRESS;
+		if (id == R.id.LEFT) return Command.LEFT_PRESS;
+		if (id == R.id.RIGHT) return Command.RIGHT_PRESS;
 		throw new IllegalArgumentException("unknown panel button id");
 	}
 
@@ -135,7 +112,7 @@ public class PadScreen extends Activity {
 		statusText.setText(String.format("0x%02X", app.handleAction(command)));
 	}
 
-	// Scales the whole panel to fill the available space, preserving its aspect ratio,
+	// Scales the whole pad to fill the available space, preserving its aspect ratio,
 	// pivoting from bottom-center so it grows upward from where it's already anchored.
 	private void scalePanel(View panel) {
 		int designWidth = panel.getWidth();

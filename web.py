@@ -6,8 +6,8 @@ from datetime import datetime
 from io import BytesIO
 from flask import Flask, render_template, send_from_directory, send_file, abort, request, redirect
 from jinja2 import ChoiceLoader, DictLoader
-from PIL import Image, ImageDraw, ImageFont
 import markdown
+from brand.brand import website_logo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 V0 = os.path.join(ROOT, 'v0')
@@ -108,32 +108,6 @@ def _docs_path(root, rel):
 		abort(404)
 	return full
 
-FONTS_DIR = os.path.join(ROOT, 'fonts')
-LOGO_FONT_PATH = os.path.join(FONTS_DIR, 'nasalization.otf')
-LOGO_STRIP_SIZE = 100
-LOGO_GAP = 12
-LOGO_COLOR = (255, 255, 255, 255)
-LOGO_RGB_COLORS = [(230, 115, 115, 255), (52, 219, 52, 255), (139, 139, 235, 255)]
-
-def _text_image(text, font):
-	bbox = font.getbbox(text)
-	width, height = bbox[2] - bbox[0], bbox[3] - bbox[1]
-	img = Image.new('RGBA', (width, height), (0, 0, 0, 0))
-	ImageDraw.Draw(img).text((-bbox[0], -bbox[1]), text, fill=LOGO_COLOR, font=font)
-	return img
-
-def _colored_text_image(text, font, colors):
-	bbox = font.getbbox(text)
-	width = round(font.getlength(text)) - bbox[0]
-	height = bbox[3] - bbox[1]
-	img = Image.new('RGBA', (width, height), (0, 0, 0, 0))
-	draw = ImageDraw.Draw(img)
-	x = -bbox[0]
-	for ch, color in zip(text, colors):
-		draw.text((x, -bbox[1]), ch, fill=color, font=font)
-		x += font.getlength(ch)
-	return img
-
 GAME_SEARCH_DIRS = ['v0/programs/{game}', 'v0/programs-extra/{game}']
 LIBRARY_CSV = os.path.join(V0, 'library.csv')
 RECORDINGS_DIR = os.path.join(ROOT, 'video', 'recordings')
@@ -170,24 +144,8 @@ def game_page(game):
 
 @app.route('/logo.png')
 def logo():
-	strip_font = ImageFont.truetype(LOGO_FONT_PATH, LOGO_STRIP_SIZE)
-	strip_img = _text_image('STRIP', strip_font)
-
-	rgb_size = LOGO_STRIP_SIZE
-	rgb_font = ImageFont.truetype(LOGO_FONT_PATH, rgb_size)
-	rgb_bbox = rgb_font.getbbox('RGB')
-	rgb_size = round(rgb_size * strip_img.height / (rgb_bbox[2] - rgb_bbox[0]))
-	rgb_font = ImageFont.truetype(LOGO_FONT_PATH, rgb_size)
-	rgb_img = _colored_text_image('RGB', rgb_font, LOGO_RGB_COLORS).rotate(90, expand=True)
-
-	width = rgb_img.width + LOGO_GAP + strip_img.width
-	height = max(rgb_img.height, strip_img.height)
-	logo_img = Image.new('RGBA', (width, height), (0, 0, 0, 0))
-	logo_img.paste(rgb_img, (0, (height - rgb_img.height) // 2), rgb_img)
-	logo_img.paste(strip_img, (rgb_img.width + LOGO_GAP, (height - strip_img.height) // 2), strip_img)
-
 	buf = BytesIO()
-	logo_img.save(buf, 'PNG')
+	website_logo(68).save(buf, 'PNG')
 	buf.seek(0)
 	return send_file(buf, mimetype='image/png')
 

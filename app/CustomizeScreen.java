@@ -1,4 +1,4 @@
-package net.scinova.stripapp;
+package net.scinova.stripcontrol;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -28,7 +28,7 @@ import org.json.JSONObject;
 public class CustomizeScreen extends Activity {
 	private static final String REPO = "https://raw.githubusercontent.com/SciNova/TheStrip/main/";
 
-	private StripApp app;
+	private StripControl app;
 	private TextView statusText;
 	private LinearLayout list;
 	private WebView description;
@@ -44,7 +44,7 @@ public class CustomizeScreen extends Activity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.customize);
 
-		app = (StripApp) getApplication();
+		app = (StripControl) getApplication();
 		app.wireNav(this);
 
 		statusText = findViewById(R.id.status_text);

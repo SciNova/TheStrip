@@ -1,0 +1,7 @@
+<!-- The app icon: brand.py's icon, transparent, in the inner 72 of the foreground's 108 dp -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+	<background android:drawable="@android:color/transparent" />
+	<foreground>
+		<inset android:drawable="@mipmap/ic_launcher_foreground" android:inset="16.667%" />
+	</foreground>
+</adaptive-icon>

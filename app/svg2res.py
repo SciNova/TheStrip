@@ -2,7 +2,7 @@
 # Converts one of TheStrip's panel SVGs (bezel rect + button rects/circles) into an
 # Android layout XML plus one small VectorDrawable per distinct button. Dev-only, run
 # by hand when the source SVGs change.
-import re
+import os
 import sys
 import xml.etree.ElementTree as ET
 
@@ -12,11 +12,6 @@ SVG_NS = "{http://www.w3.org/2000/svg}"
 # panel-specific mm size/position lives in the layout, not here.
 BUTTON_SIZE = 100
 BUTTON_RADIUS = 12
-
-
-def resource_name(data_code):
-	words = re.findall(r"[A-Z][a-z0-9]*", data_code)
-	return words[-1].lower()
 
 
 def rounded_rect_path(x, y, w, h, r):
@@ -55,6 +50,8 @@ def main():
 		sys.exit(f"usage: {sys.argv[0]} <panel.svg> <layout.xml>")
 	svg_path, layout_path = sys.argv[1:3]
 	drawable_dir = "res/drawable"
+	# Android resource file names must be lowercase; the bezel's drawable is named after the layout
+	panel_name = os.path.splitext(os.path.basename(layout_path))[0]
 
 	tree = ET.parse(svg_path)
 	root = tree.getroot()
@@ -62,7 +59,7 @@ def main():
 
 	bezel = root.find(f"{SVG_NS}rect")
 	write_vector(
-		f"{drawable_dir}/panel.xml", float(width), float(height), bezel.get("fill"),
+		f"{drawable_dir}/{panel_name}.xml", float(width), float(height), bezel.get("fill"),
 		rounded_rect_path(0, 0, float(width), float(height), float(bezel.get("rx")))
 	)
 
@@ -71,7 +68,8 @@ def main():
 
 	views = []
 	for shape, el in children:
-		name = resource_name(el.get("data-code"))
+		name = el.get("data-code")
+		drawable = name.lower()
 		fill = el.get("fill")
 
 		if shape == "rect":
@@ -83,7 +81,7 @@ def main():
 			x, y, w, h = cx - r, cy - r, 2 * r, 2 * r
 			path_data = circle_path(BUTTON_SIZE / 2, BUTTON_SIZE / 2, BUTTON_SIZE / 2)
 
-		write_vector(f"{drawable_dir}/{name}.xml", BUTTON_SIZE, BUTTON_SIZE, fill, path_data)
+		write_vector(f"{drawable_dir}/{drawable}.xml", BUTTON_SIZE, BUTTON_SIZE, fill, path_data)
 
 		views.append(
 			'\t<View\n'
@@ -92,7 +90,7 @@ def main():
 			f'\t\tandroid:layout_height="{h:g}dp"\n'
 			f'\t\tandroid:layout_marginStart="{x:g}dp"\n'
 			f'\t\tandroid:layout_marginTop="{y:g}dp"\n'
-			f'\t\tandroid:background="@drawable/{name}" />\n'
+			f'\t\tandroid:background="@drawable/{drawable}" />\n'
 		)
 
 	with open(layout_path, "w") as f:
@@ -100,7 +98,7 @@ def main():
 			'<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"\n'
 			f'\tandroid:layout_width="{width}dp"\n'
 			f'\tandroid:layout_height="{height}dp"\n'
-			'\tandroid:background="@drawable/panel">\n\n'
+			f'\tandroid:background="@drawable/{panel_name}">\n\n'
 			+ "\n".join(views)
 			+ "\n</FrameLayout>\n"
 		)

@@ -3,8 +3,10 @@ import csv
 import json
 import os
 import re
+from io import BytesIO
 from flask import Flask, render_template_string, send_file, abort, request, redirect, session
 import markdown
+from brand.brand import website_logo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -374,6 +376,14 @@ def play(name):
 	else:
 		resolution = session.get('resolution', 120)
 	return render_template_string(PLAY, name=name, wasm=wasm, resolution=resolution)
+
+
+@app.route('/logo.png')
+def logo():
+	buf = BytesIO()
+	website_logo(68).save(buf, 'PNG')
+	buf.seek(0)
+	return send_file(buf, mimetype='image/png')
 
 
 @app.route('/<path:path>/edit')
