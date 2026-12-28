@@ -100,6 +100,32 @@ div#pads {
 	user-select: none;
 }
 
+/* the playground's page is exactly the screen's height and never scrolls: the bars
+   and pads keep their height, and the strip shrinks to whatever is left */
+html:has(#app.play),
+body:has(#app.play) {
+	height: 100dvh;
+	min-height: 0;
+	overflow: hidden;
+}
+
+main:has(#app.play),
+#app.play {
+	min-height: 0;
+	overflow: hidden;
+}
+
+#app.play #strip {
+	flex: 1 1 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
+#app.play div#pads,
+#app.play #bottomBar {
+	flex: 0 0 auto;
+}
+
 /* the playground's page: the pads stacked, each panel across the full width */
 #app.play div#pads {
 	flex-direction: column;
@@ -121,6 +147,11 @@ div#pads {
 
 #app.play .systemRow [data-sys] {
 	cursor: pointer;
+}
+
+/* the 3D view takes the fingers for itself, instead of the page scrolling or zooming */
+#app.play #strip canvas {
+	touch-action: none;
 }
 
 .button {
@@ -164,6 +195,13 @@ div#pads {
 	color: white;
 	text-decoration: none;
 	font-size: 14px;
+}
+
+/* a phone has no room for the user's name in the top bar */
+@media (max-width: 500px) {
+	.siteLink.userName {
+		display: none;
+	}
 }
 
 #bottomBar {
@@ -211,7 +249,8 @@ nav {
 	display: none;
 	flex-direction: column;
 	overflow-y: auto;
-	max-height: 80vh;
+	/* what is visible below the menu's top, with the page's margin; dvh leaves out the phone browser's own bars */
+	max-height: calc(100dvh - 68px - 16px);
 	background: #29273d;
 	overscroll-behavior: contain;
 	padding: 10px;
@@ -237,6 +276,15 @@ nav a {
 	cursor: pointer;
 }
 
+/* a playground program that has no wasm build yet */
+nav .unbuilt {
+	display: block;
+	margin: 10px;
+	font-size: 14px;
+	color: #666;
+	cursor: default;
+}
+
 #debug {
 	display: none;
 	position: fixed;
@@ -259,6 +307,70 @@ nav a {
 
 #debug.open {
 	display: flex;
+}
+
+/* the playground's boxes over the page: the log, the keys */
+.blab {
+	display: none;
+	position: fixed;
+	top: 52px;
+	right: 10px;
+	z-index: 10;
+	min-width: 140px;
+	max-width: calc(100vw - 40px);
+	max-height: 50vh;
+	overflow-y: auto;
+	font-size: 70%;
+	color: #fff;
+	font-family: monospace;
+	white-space: pre;
+	background: rgba(0, 0, 0, 0.5);
+	border-radius: 12px;
+	padding: 8px;
+}
+
+.blab.open {
+	display: block;
+}
+
+/* a blab in the page's content covers all of it, with the page's own padding */
+main:has(> .blab) {
+	position: relative;
+}
+
+main > .blab {
+	position: absolute;
+	inset: 0;
+	z-index: 15;
+	min-width: 0;
+	max-width: none;
+	max-height: none;
+	padding: 1.5em;
+	font-size: inherit;
+	font-family: inherit;
+	line-height: 1.6;
+	white-space: normal;
+	background: #15141f;
+	border-radius: 0 0 12px 12px;
+}
+
+main > .blab table {
+	display: table;
+	width: 100%;
+}
+
+main > .blab td {
+	border: none;
+	padding: 0.1em 0.75em;
+}
+
+main > .blab td:first-child {
+	width: 50%;
+	text-align: right;
+}
+
+main > .blab td:last-child {
+	text-align: left;
 }
 
 #debugInfo {

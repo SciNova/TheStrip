@@ -40,6 +40,8 @@ static void programLoop() {
 }
 
 static void programInit() {
+	// the old game is destroyed first, so what it allocated is freed on every restart
+	game.~MoodLight();
 	program = new (&game) MoodLight();
 	program->create = programInit;
 	program->loop = programLoop;

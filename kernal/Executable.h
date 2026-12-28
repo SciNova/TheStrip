@@ -12,7 +12,7 @@ public:
 	void (*create)(void);
 	void (*loop)(void);
 	void (*destroy)(void);
-	void (*command)(uint8_t command);
+	void (*command)(uint8_t pad, uint8_t command);
 
 	uint32_t time;
 	uint32_t delta;
@@ -33,6 +33,8 @@ public:
 	float rnd();
 
 	uint32_t hsvToRgb(float h, float s, float v);
+	uint32_t darker(uint32_t color);
+	uint32_t brighter(uint32_t color);
 
 	float abs(float x);
 	float floor(float x);

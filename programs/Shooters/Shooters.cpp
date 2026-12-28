@@ -467,13 +467,14 @@ void Shooters::playCroak(int index) {
 }
 
 void Shooters::loop() {
+	Game::loop();
 	clear();
 	for (int i = 0; i < TARGET_COUNT; i++)
 		targets[i]->update(*this);
 	player.update(*this);
 }
 
-void Shooters::command(Command command) {
+void Shooters::command(uint8_t pad, Command command) {
 	switch (command) {
 		case Command::FIRE_PRESS:
 		case Command::FIRE2_PRESS:

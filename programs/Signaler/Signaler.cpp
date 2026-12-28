@@ -82,7 +82,7 @@ void Signaler::loop() {
 	}
 }
 
-void Signaler::command(Command command) {
+void Signaler::command(uint8_t pad, Command command) {
 	switch (command) {
 		case Command::LEFT_PRESS:
 			setTurn(turnState == TurnState::LEFT ? TurnState::NONE : TurnState::LEFT);

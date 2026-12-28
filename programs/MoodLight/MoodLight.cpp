@@ -239,7 +239,7 @@ void MoodLight::loop() {
 	}
 }
 
-void MoodLight::command(Command command) {
+void MoodLight::command(uint8_t pad, Command command) {
 	switch (command) {
 		case Command::FIRE_PRESS:
 		case Command::A_PRESS:

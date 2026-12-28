@@ -3,6 +3,9 @@
 // buttons are pressed on each pad (a bitmask of pins, numbered like the
 // kernal's), and hands them to setPins, which the wasm build will provide.
 
+import { Blab } from './Blab.js';
+import { StripView3D } from './StripView3D.js';
+
 const PadButton = {
 	A: 0, B: 1, C: 2, D: 3,
 	X: 4, Y: 5, Z: 6, W: 7,
@@ -28,6 +31,12 @@ const pins = [0, 0];
 const panels = [PANELS.length - 1, PANELS.length - 1];      // both pads start with none
 const svgs = {};
 let pixels = [];
+let colors = [];            // the strip's pixels as 0xRRGGBB, drawn by the flat view or the 3D view
+let view3D = null;
+let is3D = false;
+let compose = false;
+let lastDraw3D = 0;
+let wasm = false;
 
 window.setPins = window.setPins || (() => {});
 
@@ -80,10 +89,24 @@ function switchPanel(pad, step) {
 }
 
 function setResolution(resolution) {
+	colors = new Array(resolution).fill(0);
+	buildView();
+}
+
+// the flat view is a div per pixel, the 3D view a three.js scene; both draw colors
+function buildView() {
 	const strip = document.getElementById('strip');
+	if (view3D) {
+		view3D.cleanup();
+		view3D = null;
+	}
 	strip.innerHTML = '';
 	pixels = [];
-	for (let i = 0; i < resolution; i++) {
+	if (is3D) {
+		view3D = new StripView3D(strip, colors.length, () => compose);
+		return;
+	}
+	for (let i = 0; i < colors.length; i++) {
 		const div = document.createElement('div');
 		div.className = 'pixel';
 		div.style.backgroundColor = '#000';
@@ -92,30 +115,72 @@ function setResolution(resolution) {
 	}
 }
 
+function toggle3D() {
+	is3D = !is3D;
+	buildView();
+}
+
+// the 3D view repaints at most 15 times a second, as in v0: a WebGL scene is expensive
+function frame(now) {
+	if (wasm) {
+		const resolution = Module.ccall('get_resolution', 'number', [], []);
+		if (resolution !== colors.length) {
+			setResolution(resolution);
+			updateDebug();
+		}
+		const pointer = Module.ccall('get_pixels', 'number', [], []);
+		for (let i = 0; i < colors.length; i++) {
+			const base = pointer + i * 4;
+			colors[i] = (Module.HEAPU8[base + 2] << 16) | (Module.HEAPU8[base + 1] << 8) | Module.HEAPU8[base];
+		}
+	}
+	if (view3D) {
+		if (now - lastDraw3D >= 1000 / 15) {
+			lastDraw3D = now;
+			view3D.update(colors);
+		}
+	} else {
+		for (let i = 0; i < pixels.length; i++) {
+			pixels[i].style.backgroundColor = '#' + colors[i].toString(16).padStart(6, '0');
+		}
+	}
+	requestAnimationFrame(frame);
+}
+
 function pressed(pad) {
 	return Object.keys(PadButton).filter((name) => pins[pad] & (1 << PadButton[name])).join(' ') || '-';
 }
 
 function updateDebug() {
-	document.getElementById('debugInfo').textContent =
-		`resolution: ${pixels.length}\n` +
+	log.write(
+		`resolution: ${colors.length}\n` +
 		`home: ${PANELS[panels[HOME]][0]}, pins ${pins[HOME]}: ${pressed(HOME)}\n` +
-		`guest: ${PANELS[panels[GUEST]][0]}, pins ${pins[GUEST]}: ${pressed(GUEST)}`;
+		`guest: ${PANELS[panels[GUEST]][0]}, pins ${pins[GUEST]}: ${pressed(GUEST)}`);
 }
 
 // the same keys as v0's playground
 const KEYS = {
 	'1': [HOME, 'A'], '2': [HOME, 'B'], '3': [HOME, 'C'], '4': [HOME, 'D'],
-	'5': [HOME, 'FIRE'], 'Enter': [HOME, 'FIRE'], '6': [HOME, 'FIRE2'],
+	'5': [HOME, 'FIRE'], '6': [HOME, 'FIRE2'],
 	'ArrowUp': [HOME, 'UP'], 'ArrowDown': [HOME, 'DOWN'], 'ArrowLeft': [HOME, 'LEFT'], 'ArrowRight': [HOME, 'RIGHT'],
-	'7': [GUEST, 'A'], '8': [GUEST, 'B'], '9': [GUEST, 'C'], '0': [GUEST, 'D'],
+	'7': [GUEST, 'FIRE'],
 };
-// system buttons go to the home pad, or to the guest pad with Shift
+// system buttons go to the home pad
 const SYSTEM_KEYS = { 'p': 'POWER', 'm': 'MENU', '[': 'PREV', ']': 'NEXT', ' ': 'PLAY_PAUSE' };
 
 function handleKey(e, down) {
 	if (e.target.closest && e.target.closest('input, textarea')) {
 		return;
+	}
+	// in the 3D view's compose mode, the arrows move the strip instead of pressing the pad
+	if (view3D && compose && e.key.startsWith('Arrow')) {
+		return;
+	}
+	if (down && e.key.toLowerCase() === 'v') {
+		toggle3D();
+	}
+	if (down && e.key.toLowerCase() === 'c') {
+		compose = !compose;
 	}
 	if (KEYS[e.key]) {
 		setButton(...KEYS[e.key], down);
@@ -123,12 +188,15 @@ function handleKey(e, down) {
 	}
 	const system = SYSTEM_KEYS[e.key.toLowerCase()];
 	if (system) {
-		setButton(e.shiftKey ? GUEST : HOME, system, down);
+		setButton(HOME, system, down);
 		if (e.key === ' ') e.preventDefault();
 	}
-	if (down && (e.key === '+' || e.key === '-')) {
-		if (e.ctrlKey) e.preventDefault();
-		switchPanel(e.ctrlKey ? GUEST : HOME, e.key === '+' ? 1 : -1);
+	if (down && !e.ctrlKey && (e.key === '+' || e.key === '-')) {
+		switchPanel(HOME, e.key === '+' ? 1 : -1);
+	}
+	if (down && e.key === 'F1') {
+		e.preventDefault();
+		help.toggle();
 	}
 	if (down && e.key === 'F11') {
 		e.preventDefault();
@@ -144,12 +212,14 @@ document.getElementById('panelSwapHomePrev').addEventListener('click', () => swi
 document.getElementById('panelSwapHome').addEventListener('click', () => switchPanel(HOME, 1));
 document.getElementById('panelSwapGuest').addEventListener('click', () => switchPanel(GUEST, -1));
 document.getElementById('panelSwapGuestNext').addEventListener('click', () => switchPanel(GUEST, 1));
+// a resolution button reloads the page at that resolution, so the program starts over with it
 document.querySelectorAll('[data-resolution]').forEach((el) => {
-	el.addEventListener('click', () => { setResolution(Number(el.dataset.resolution)); updateDebug(); });
+	el.addEventListener('click', () => { location.search = '?resolution=' + el.dataset.resolution; });
 });
-document.getElementById('debugToggle').addEventListener('click', () => {
-	document.getElementById('debug').classList.toggle('open');
-});
+document.getElementById('view3DToggle').addEventListener('click', () => toggle3D());
+document.getElementById('composeToggle').addEventListener('click', () => { compose = !compose; });
+document.getElementById('debugToggle').addEventListener('click', () => log.toggle());
+document.getElementById('helpToggle').addEventListener('click', () => help.toggle());
 
 // the program's wasm build, when there is one: the pins go in, the strip's pixels come out
 function startWasm() {
@@ -158,30 +228,23 @@ function startWasm() {
 		Module.ccall('set_guest_pins', null, ['number'], [guest]);
 	};
 	window.setPins(pins[HOME], pins[GUEST]);
-
-	const draw = () => {
-		const resolution = Module.ccall('get_resolution', 'number', [], []);
-		if (resolution !== pixels.length) {
-			setResolution(resolution);
-			updateDebug();
-		}
-		const pointer = Module.ccall('get_pixels', 'number', [], []);
-		for (let i = 0; i < pixels.length; i++) {
-			const base = pointer + i * 4;
-			const b = Module.HEAPU8[base];
-			const g = Module.HEAPU8[base + 1];
-			const r = Module.HEAPU8[base + 2];
-			pixels[i].style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-		}
-		requestAnimationFrame(draw);
-	};
-	requestAnimationFrame(draw);
+	wasm = true;
 }
 
-setResolution(120);
+const log = new Blab();
+log.element.addEventListener('click', () => log.close());
+// the help covers the page's content, and its text is the help template
+const help = new Blab();
+document.querySelector('main').append(help.element);
+help.element.addEventListener('click', () => help.close());
+help.element.append(document.getElementById('help').content.cloneNode(true));
+
+setResolution(window.resolution);
 renderPad(HOME);
 renderPad(GUEST);
 updateDebug();
+
+requestAnimationFrame(frame);
 
 if (window.wasmReady) {
 	startWasm();

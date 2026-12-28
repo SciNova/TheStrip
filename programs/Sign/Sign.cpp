@@ -60,7 +60,7 @@ void Sign::loop() {
 	}
 }
 
-void Sign::command(Command command) {
+void Sign::command(uint8_t pad, Command command) {
 	switch (command) {
 		case Command::RIGHT_PRESS:
 		case Command::DOWN_PRESS:

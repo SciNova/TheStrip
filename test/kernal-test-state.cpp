@@ -108,10 +108,10 @@ int main() {
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.state = Kernal::State::OFF;
-	kernal.command(Command::POWER_SHORT_PRESS);
+	kernal.command(0, Command::POWER_SHORT_PRESS);
 	assert(kernal.state == Kernal::State::PROGRAM);
 	// POWER_SHORT_PRESS toggles APP back to OFF
-	kernal.command(Command::POWER_SHORT_PRESS);
+	kernal.command(0, Command::POWER_SHORT_PRESS);
 	assert(kernal.state == Kernal::State::OFF);
 	// POWER_LONG_PRESS restarts the kernal, even while OFF
 	kernal = Kernal();
@@ -123,7 +123,7 @@ int main() {
 	kernal.uptime.microseconds = 55;
 	program->time = 999;
 	fake_time = 99999;
-	kernal.command(Command::POWER_LONG_PRESS);
+	kernal.command(0, Command::POWER_LONG_PRESS);
 	assert(kernal.tck == 99999);
 	assert(kernal.state == Kernal::State::PROGRAM);
 	assert(kernal.paused == false);
@@ -134,23 +134,23 @@ int main() {
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.init();
-	kernal.command(Command::PLAY_PAUSE_PRESS);
+	kernal.command(0, Command::PLAY_PAUSE_PRESS);
 	assert(kernal.paused == true);
-	kernal.command(Command::PLAY_PAUSE_PRESS);
+	kernal.command(0, Command::PLAY_PAUSE_PRESS);
 	assert(kernal.paused == false);
 	// PAUSE_PRESS does nothing in OFF mode
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.init();
 	kernal.state = Kernal::State::OFF;
-	kernal.command(Command::PLAY_PAUSE_PRESS);
+	kernal.command(0, Command::PLAY_PAUSE_PRESS);
 	assert(kernal.paused == false);
 	// PAUSE_PRESS does nothing in MENU mode
 	kernal = Kernal();
 	fake_time = 0;
 	kernal.init();
 	kernal.state = Kernal::State::LAUNCHER;
-	kernal.command(Command::PLAY_PAUSE_PRESS);
+	kernal.command(0, Command::PLAY_PAUSE_PRESS);
 	assert(kernal.paused == false);
 	// MENU_LONG_PRESS restarts just the program while in APP mode
 	kernal = Kernal();
@@ -158,7 +158,7 @@ int main() {
 	kernal.init();
 	program->time = 999;
 	program->delayTime = 50;
-	kernal.command(Command::MENU_LONG_PRESS);
+	kernal.command(0, Command::MENU_LONG_PRESS);
 	assert(program->time == 0 && program->delayTime == 0);
 	assert(kernal.state == Kernal::State::PROGRAM);
 	// MENU_LONG_PRESS does nothing outside APP mode
@@ -167,7 +167,7 @@ int main() {
 	kernal.init();
 	kernal.state = Kernal::State::OFF;
 	program->time = 999;
-	kernal.command(Command::MENU_LONG_PRESS);
+	kernal.command(0, Command::MENU_LONG_PRESS);
 	assert(program->time == 999);
 	return 0;
 }

@@ -32,6 +32,7 @@ void FloppyPixel::Terrain::update(FloppyPixel &game) {
 }
 
 void FloppyPixel::loop() {
+	Game::loop();
 	float t = time / 60000000.0f;
 	if (t > 1.0f)
 		t = 1.0f;
@@ -71,7 +72,7 @@ void FloppyPixel::loop() {
 		pixels[birdIdx] = Color::YELLOW;
 }
 
-void FloppyPixel::command(Command command) {
+void FloppyPixel::command(uint8_t pad, Command command) {
 	switch (command) {
 		case Command::A_PRESS:
 		case Command::B_PRESS:

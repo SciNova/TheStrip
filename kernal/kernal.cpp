@@ -84,7 +84,7 @@ void Kernal::loop() {
 	}
 }
 
-void Kernal::command(Command command) {
+void Kernal::command(uint8_t pad, Command command) {
 	switch (command) {
 		case Command::POWER_SHORT_PRESS:
 			if (this->state == State::OFF) {
@@ -129,7 +129,7 @@ void Kernal::command(Command command) {
 		case Command::PREV_SHORT_PRESS: case Command::PREV_LONG_PRESS:
 		case Command::NEXT_SHORT_PRESS: case Command::NEXT_LONG_PRESS:
 			if (this->state == State::PROGRAM && program && program->command) {
-				program->command((uint8_t)command);
+				program->command(pad, (uint8_t)command);
 			}
 			break;
 		default:

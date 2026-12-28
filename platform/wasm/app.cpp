@@ -35,11 +35,13 @@ static void programLoop() {
 	game.loop();
 }
 
-static void programCommand(uint8_t command) {
-	game.command((Command)command);
+static void programCommand(uint8_t pad, uint8_t command) {
+	game.command(pad, (Command)command);
 }
 
 static void programInit() {
+	// the old game is destroyed first, so what it allocated is freed on every restart
+	game.~PROGRAM();
 	program = new (&game) PROGRAM();
 	program->create = programInit;
 	program->loop = programLoop;
@@ -72,6 +74,13 @@ uint8_t *get_pixels() {
 EMSCRIPTEN_KEEPALIVE
 uint32_t get_resolution() {
 	return kernal.resolution;
+}
+
+// called by the page before main(), so the program starts at this resolution
+EMSCRIPTEN_KEEPALIVE
+void set_resolution(uint32_t resolution) {
+	if (resolution >= 1 && resolution <= RESOLUTION)
+		kernal.resolution = resolution;
 }
 
 EMSCRIPTEN_KEEPALIVE

@@ -31,7 +31,12 @@ def library_menu():
 	for title, group in groups:
 		text += f'## {title}\n\n'
 		for r in group:
-			text += f"[{r['name']}](/play/{r['name'].replace(' ', '')})\n\n"
+			name = r['name'].replace(' ', '')
+			# only programs with a wasm build are links; the rest show, greyed out
+			if os.path.isfile(os.path.join(ROOT, 'wasm', name + '.js')):
+				text += f"[{r['name']}](/play/{name})\n\n"
+			else:
+				text += f"<span class=\"unbuilt\">{r['name']}</span>\n\n"
 	return text
 
 
@@ -80,7 +85,7 @@ HEAD = """<!DOCTYPE html>
 		<a class="siteLink" href="http://127.0.0.2:5000/">pub</a>
 		<a class="siteLink" href="http://127.0.0.3:5000/">play</a>
 		{% if user %}
-		<a class="siteLink" href="/me">{{ user.first_name }}</a>
+		<a class="siteLink userName" href="/me">{{ user.first_name }}</a>
 		<form action="/logout" method="post"><button>out</button></form>
 		{% else %}
 		<form action="/login" method="post"><button>in</button></form>
@@ -258,20 +263,30 @@ PLAY = HEAD + """<div id="app" class="play">
 	<button data-resolution="30">30</button>
 	<button id="panelSwapGuest">-</button>
 	<button id="panelSwapGuestNext">+</button>
+	<button id="view3DToggle">3D</button>
+	<button id="composeToggle">C</button>
 	<button id="debugToggle">LOG</button>
+	<button id="helpToggle">?</button>
 </div>
-</div>
-<div id="debug">
-	<div id="debugInfo"></div>
-	<div id="debugLog"></div>
 </div>
 
+<template id="help">{% include "help.html" %}</template>
+<script>
+	// the resolution the program starts at: from the address, or the last one used in this browser
+	var resolution = {{ resolution }};
+</script>
 {% if wasm %}
 <script>
-	var Module = { onRuntimeInitialized: () => { window.wasmReady = true; if (window.onWasmReady) window.onWasmReady(); } };
+	var Module = { onRuntimeInitialized: () => {
+		// runs before main(), so the program starts at the page's resolution
+		Module.ccall('set_resolution', null, ['number'], [resolution]);
+		window.wasmReady = true;
+		if (window.onWasmReady) window.onWasmReady();
+	} };
 </script>
 <script src="/wasm/{{ name }}.js"></script>
 {% endif %}
+<script src="/three.js"></script>
 <script type="module" src="/play.js"></script>""" + FOOT
 
 ERROR = HEAD + """<h1>{{ code }}</h1>
@@ -352,7 +367,13 @@ def play(name):
 		if not any(r['name'].replace(' ', '') == name for r in csv.DictReader(f)):
 			abort(404)
 	wasm = os.path.isfile(os.path.join(ROOT, 'wasm', name + '.js'))
-	return render_template_string(PLAY, name=name, wasm=wasm)
+	# a resolution in the address wins and is remembered; without one, the last one is kept
+	resolution = request.args.get('resolution', type=int)
+	if resolution:
+		session['resolution'] = resolution
+	else:
+		resolution = session.get('resolution', 120)
+	return render_template_string(PLAY, name=name, wasm=wasm, resolution=resolution)
 
 
 @app.route('/<path:path>/edit')

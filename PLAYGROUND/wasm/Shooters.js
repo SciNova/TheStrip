@@ -1237,7 +1237,7 @@ async function createWasm() {
   
       // Only cache full string reads (when maxBytesToRead is omitted).
       // We use `== null` here since its shorter than `=== undefined`
-      var useCache = maxBytesToRead == null && ptr >= 65536 && ptr < 72302;
+      var useCache = maxBytesToRead == null && ptr >= 65536 && ptr < 72526;
       if (useCache) {
         var rtn = UTF8ToString_cache[ptr];
         if (rtn != null) {
@@ -1873,6 +1873,7 @@ function checkIncomingModuleAPI() {
 // Imports from the Wasm binary.
 var _get_pixels = Module['_get_pixels'] = makeInvalidEarlyAccess('_get_pixels');
 var _get_resolution = Module['_get_resolution'] = makeInvalidEarlyAccess('_get_resolution');
+var _set_resolution = Module['_set_resolution'] = makeInvalidEarlyAccess('_set_resolution');
 var _set_host_pins = Module['_set_host_pins'] = makeInvalidEarlyAccess('_set_host_pins');
 var _set_guest_pins = Module['_set_guest_pins'] = makeInvalidEarlyAccess('_set_guest_pins');
 var _main = Module['_main'] = makeInvalidEarlyAccess('_main');
@@ -1894,6 +1895,7 @@ var wasmTable = makeInvalidEarlyAccess('wasmTable');
 function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['get_pixels'] !== 'undefined', 'missing Wasm export: get_pixels');
   assert(typeof wasmExports['get_resolution'] !== 'undefined', 'missing Wasm export: get_resolution');
+  assert(typeof wasmExports['set_resolution'] !== 'undefined', 'missing Wasm export: set_resolution');
   assert(typeof wasmExports['set_host_pins'] !== 'undefined', 'missing Wasm export: set_host_pins');
   assert(typeof wasmExports['set_guest_pins'] !== 'undefined', 'missing Wasm export: set_guest_pins');
   assert(typeof wasmExports['main'] !== 'undefined', 'missing Wasm export: main');
@@ -1911,6 +1913,7 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['__indirect_function_table'] !== 'undefined', 'missing Wasm export: __indirect_function_table');
   _get_pixels = Module['_get_pixels'] = createExportWrapper('get_pixels', wasmExports['get_pixels'], 0);
   _get_resolution = Module['_get_resolution'] = createExportWrapper('get_resolution', wasmExports['get_resolution'], 0);
+  _set_resolution = Module['_set_resolution'] = createExportWrapper('set_resolution', wasmExports['set_resolution'], 1);
   _set_host_pins = Module['_set_host_pins'] = createExportWrapper('set_host_pins', wasmExports['set_host_pins'], 1);
   _set_guest_pins = Module['_set_guest_pins'] = createExportWrapper('set_guest_pins', wasmExports['set_guest_pins'], 1);
   _main = Module['_main'] = createExportWrapper('main', wasmExports['main'], 2);

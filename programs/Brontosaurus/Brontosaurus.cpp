@@ -56,6 +56,7 @@ void Brontosaurus::Obstacle::render(Brontosaurus &game, int position) {
 }
 
 void Brontosaurus::loop() {
+	Game::loop();
 	player.update(*this);
 
 	positionRemainder += SPEED * delta / 1000000;
@@ -81,7 +82,7 @@ void Brontosaurus::loop() {
 	player.render(*this);
 }
 
-void Brontosaurus::command(Command command) {
+void Brontosaurus::command(uint8_t pad, Command command) {
 	switch (command) {
 		case Command::A_PRESS:
 		case Command::B_PRESS:

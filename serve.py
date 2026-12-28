@@ -28,4 +28,5 @@ if os.environ.get('WERKZEUG_RUN_MAIN'):
 	threading.Thread(target=make_server('127.0.0.3', 5000, playground, threaded=True).serve_forever, daemon=True).start()
 
 private.config['TEMPLATES_AUTO_RELOAD'] = True
+playground.config['TEMPLATES_AUTO_RELOAD'] = True
 private.run(host='127.0.0.1', port=5000, use_reloader=True)

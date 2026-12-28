@@ -791,6 +791,8 @@ async function createWasm() {
       }
     };
 
+  var __abort_js = () =>
+      abort('native code called abort()');
   var _emscripten_get_now = () => performance.now();
   var wasmTableMirror = [];
   var getWasmTableEntry = (funcPtr) => {
@@ -1099,8 +1101,20 @@ async function createWasm() {
       var iterFunc = getWasmTableEntry(func);
       setMainLoop(iterFunc, fps, simulateInfiniteLoop);
     };
-
-
+  var _fd_close = (fd) => {
+      abort('fd_close called without SYSCALLS_REQUIRE_FILESYSTEM');
+    };
+  const ESPIPE = 70;
+  const INT53_MAX = 9007199254740992;
+  const INT53_MIN = -9007199254740992;
+  var bigintToI53Checked = (num) => (num < INT53_MIN || num > INT53_MAX) ? NaN : Number(num);
+  function _fd_seek(fd, offset, whence, newOffset) {
+    offset = bigintToI53Checked(offset);
+  
+  
+      return ESPIPE;
+    ;
+  }
   /** @type {!Uint8Array} */
   var HEAPU8;
   var UTF8Decoder = globalThis.TextDecoder && new TextDecoder();
@@ -1168,6 +1182,40 @@ async function createWasm() {
       }
       return str;
     };
+  var printCharBuffers = [null,[],[]];
+  var printChar = (stream, curr) => {
+      var buffer = printCharBuffers[stream];
+      assert(buffer);
+      if (!curr || curr === 10) {
+        (stream === 1 ? out : err)(UTF8ArrayToString(buffer));
+        buffer.length = 0;
+      } else {
+        buffer.push(curr);
+      }
+    };
+  var flush_NO_FILESYSTEM = () => {
+      // flush anything remaining in the buffers during shutdown
+      _fflush(0);
+      if (printCharBuffers[1].length) printChar(1, 10);
+      if (printCharBuffers[2].length) printChar(2, 10);
+    };
+  var _fd_write = (fd, iov, iovcnt, pnum) => {
+      // hack to support printf in SYSCALLS_REQUIRE_FILESYSTEM=0
+      var num = 0;
+      for (var i = 0; i < iovcnt; i++) {
+        var ptr = HEAPU32[((iov)>>2)];
+        var len = HEAPU32[(((iov)+(4))>>2)];
+        iov += 8;
+        for (var j = 0; j < len; j++) {
+          printChar(fd, HEAPU8[ptr+j]);
+        }
+        num += len;
+      }
+      HEAPU32[((pnum)>>2)] = num;
+      return 0;
+    };
+
+
   var UTF8ToString_cache = {
   };
   
@@ -1189,7 +1237,7 @@ async function createWasm() {
   
       // Only cache full string reads (when maxBytesToRead is omitted).
       // We use `== null` here since its shorter than `=== undefined`
-      var useCache = maxBytesToRead == null && ptr >= 65536 && ptr < 69008;
+      var useCache = maxBytesToRead == null && ptr >= 65536 && ptr < 72446;
       if (useCache) {
         var rtn = UTF8ToString_cache[ptr];
         if (rtn != null) {
@@ -1413,9 +1461,6 @@ Module['FS_createPreloadedFile'] = FS.createPreloadedFile;
   'convertI32PairToI53',
   'convertI32PairToI53Checked',
   'convertU32PairToI53',
-  'INT53_MAX',
-  'INT53_MIN',
-  'bigintToI53Checked',
   'getTempRet0',
   'setTempRet0',
   'createNamedFunction',
@@ -1521,7 +1566,6 @@ Module['FS_createPreloadedFile'] = FS.createPreloadedFile;
   'convertPCtoSourceLocation',
   'getEnvStrings',
   'checkWasiClock',
-  'flush_NO_FILESYSTEM',
   'wasiRightsToMuslOFlags',
   'wasiOFlagsToMuslOFlags',
   'initRandomFill',
@@ -1600,6 +1644,9 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'wasmExports',
   'writeStackCookie',
   'checkStackCookie',
+  'INT53_MAX',
+  'INT53_MIN',
+  'bigintToI53Checked',
   'HEAP8',
   'HEAP16',
   'HEAPU16',
@@ -1651,6 +1698,7 @@ missingLibrarySymbols.forEach(missingLibrarySymbol)
   'restoreOldWindowedStyle',
   'UNWIND_CACHE',
   'ExitStatus',
+  'flush_NO_FILESYSTEM',
   'emSetImmediate',
   'emClearImmediate',
   'promiseMap',
@@ -1825,10 +1873,12 @@ function checkIncomingModuleAPI() {
 // Imports from the Wasm binary.
 var _get_pixels = Module['_get_pixels'] = makeInvalidEarlyAccess('_get_pixels');
 var _get_resolution = Module['_get_resolution'] = makeInvalidEarlyAccess('_get_resolution');
+var _set_resolution = Module['_set_resolution'] = makeInvalidEarlyAccess('_set_resolution');
 var _set_host_pins = Module['_set_host_pins'] = makeInvalidEarlyAccess('_set_host_pins');
 var _set_guest_pins = Module['_set_guest_pins'] = makeInvalidEarlyAccess('_set_guest_pins');
 var _main = Module['_main'] = makeInvalidEarlyAccess('_main');
 var _fflush = makeInvalidEarlyAccess('_fflush');
+var _strerror = makeInvalidEarlyAccess('_strerror');
 var _setThrew = makeInvalidEarlyAccess('_setThrew');
 var _emscripten_stack_init = makeInvalidEarlyAccess('_emscripten_stack_init');
 var _emscripten_stack_get_free = makeInvalidEarlyAccess('_emscripten_stack_get_free');
@@ -1845,10 +1895,12 @@ var wasmTable = makeInvalidEarlyAccess('wasmTable');
 function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['get_pixels'] !== 'undefined', 'missing Wasm export: get_pixels');
   assert(typeof wasmExports['get_resolution'] !== 'undefined', 'missing Wasm export: get_resolution');
+  assert(typeof wasmExports['set_resolution'] !== 'undefined', 'missing Wasm export: set_resolution');
   assert(typeof wasmExports['set_host_pins'] !== 'undefined', 'missing Wasm export: set_host_pins');
   assert(typeof wasmExports['set_guest_pins'] !== 'undefined', 'missing Wasm export: set_guest_pins');
   assert(typeof wasmExports['main'] !== 'undefined', 'missing Wasm export: main');
   assert(typeof wasmExports['fflush'] !== 'undefined', 'missing Wasm export: fflush');
+  assert(typeof wasmExports['strerror'] !== 'undefined', 'missing Wasm export: strerror');
   assert(typeof wasmExports['setThrew'] !== 'undefined', 'missing Wasm export: setThrew');
   assert(typeof wasmExports['emscripten_stack_init'] !== 'undefined', 'missing Wasm export: emscripten_stack_init');
   assert(typeof wasmExports['emscripten_stack_get_free'] !== 'undefined', 'missing Wasm export: emscripten_stack_get_free');
@@ -1861,10 +1913,12 @@ function assignWasmExports(wasmExports) {
   assert(typeof wasmExports['__indirect_function_table'] !== 'undefined', 'missing Wasm export: __indirect_function_table');
   _get_pixels = Module['_get_pixels'] = createExportWrapper('get_pixels', wasmExports['get_pixels'], 0);
   _get_resolution = Module['_get_resolution'] = createExportWrapper('get_resolution', wasmExports['get_resolution'], 0);
+  _set_resolution = Module['_set_resolution'] = createExportWrapper('set_resolution', wasmExports['set_resolution'], 1);
   _set_host_pins = Module['_set_host_pins'] = createExportWrapper('set_host_pins', wasmExports['set_host_pins'], 1);
   _set_guest_pins = Module['_set_guest_pins'] = createExportWrapper('set_guest_pins', wasmExports['set_guest_pins'], 1);
   _main = Module['_main'] = createExportWrapper('main', wasmExports['main'], 2);
   _fflush = createExportWrapper('fflush', wasmExports['fflush'], 1);
+  _strerror = createExportWrapper('strerror', wasmExports['strerror'], 1);
   _setThrew = createExportWrapper('setThrew', wasmExports['setThrew'], 2);
   _emscripten_stack_init = wasmExports['emscripten_stack_init'];
   _emscripten_stack_get_free = wasmExports['emscripten_stack_get_free'];
@@ -1879,9 +1933,17 @@ function assignWasmExports(wasmExports) {
 
 var wasmImports = {
   /** @export */
+  _abort_js: __abort_js,
+  /** @export */
   emscripten_get_now: _emscripten_get_now,
   /** @export */
-  emscripten_set_main_loop: _emscripten_set_main_loop
+  emscripten_set_main_loop: _emscripten_set_main_loop,
+  /** @export */
+  fd_close: _fd_close,
+  /** @export */
+  fd_seek: _fd_seek,
+  /** @export */
+  fd_write: _fd_write
 };
 
 
@@ -1970,7 +2032,7 @@ function checkUnflushedContent() {
     has = true;
   }
   try { // it doesn't matter if it fails
-    _fflush(0);
+    flush_NO_FILESYSTEM();
   } catch(e) {}
   out = oldOut;
   err = oldErr;

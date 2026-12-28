@@ -31,6 +31,7 @@ enum PadButton {
 
 class Pad {
 public:
+	uint8_t id;          // 0 for the home pad, 1 for the guest pad
 	uint32_t pinsIn = 0;
 	Button buttonA;
 	Button buttonB;
@@ -52,6 +53,10 @@ public:
 	Button btBleButton;
 	Button nextButton;
 	Button prevButton;
+
+	Pad(uint8_t id) {
+		this->id = id;
+	}
 
 	void init();
 	void loop();

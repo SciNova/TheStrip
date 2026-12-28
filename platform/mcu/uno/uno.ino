@@ -40,11 +40,13 @@ static void programLoop() {
 	game.loop();
 }
 
-static void programCommand(uint8_t command) {
-	game.command((Command)command);
+static void programCommand(uint8_t pad, uint8_t command) {
+	game.command(pad, (Command)command);
 }
 
 static void programInit() {
+	// the old game is destroyed first, so what it allocated is freed on every restart
+	game.~MoodLight();
 	program = new (&game) MoodLight();
 	program->create = programInit;
 	program->loop = programLoop;

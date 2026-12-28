@@ -264,6 +264,7 @@ void Golf::updateViewport() {
 }
 
 void Golf::loop() {
+	Game::loop();
 	updateViewport();
 
 	for (uint32_t i = 0; i < resolution; i++)
@@ -277,7 +278,7 @@ void Golf::loop() {
 	player.render(*this);
 }
 
-void Golf::command(Command command) {
+void Golf::command(uint8_t pad, Command command) {
 	switch (command) {
 		case Command::FIRE_PRESS:
 			player.startCharge(*this);

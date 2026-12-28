@@ -33,7 +33,7 @@ public:
 	Signaler();
 
 	void loop();
-	void command(Command command);
+	void command(uint8_t pad, Command command);
 };
 
 #endif
