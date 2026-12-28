@@ -15,14 +15,8 @@ const PadButton = {
 	BT: 17, NEXT: 18, PREV: 19,
 };
 
-// each panel's buttons, in the order of the data-code elements in its svg
-const PANELS = [
-	['MPP-X', ['LEFT', 'RIGHT', 'UP', 'DOWN', 'A', 'B', 'C', 'D', 'FIRE', 'FIRE2']],
-	['NONE', []],
-];
-
-// the system row's buttons, by their data-sys number; BT (1) is on the pad but does nothing here
-const SYSTEM = ['POWER', 'BT', 'MENU', 'PREV', 'NEXT', 'PLAY_PAUSE'];
+// the panels a pad can have; their buttons are pressed by the data-code in the svg, a pin's name
+const PANELS = ['MPP-X', 'NONE'];
 
 const HOME = 0;
 const GUEST = 1;
@@ -58,7 +52,7 @@ async function renderPad(pad) {
 	const column = document.querySelectorAll('.padColumn')[pad];
 	const panelDiv = column.querySelector('div:not(.systemRow)');
 	const systemRow = column.querySelector('.systemRow');
-	const [model, buttons] = PANELS[panels[pad]];
+	const model = PANELS[panels[pad]];
 
 	if (model === 'NONE') {
 		panelDiv.innerHTML = '';
@@ -67,7 +61,7 @@ async function renderPad(pad) {
 			svgs[model] = await (await fetch(`/svg/panels/${model}.svg`)).text();
 		}
 		panelDiv.innerHTML = svgs[model];
-		panelDiv.querySelectorAll('[data-code]').forEach((el, i) => press(el, pad, buttons[i]));
+		panelDiv.querySelectorAll('[data-code]').forEach((el) => press(el, pad, el.dataset.code));
 	}
 	panelDiv.style.display = model === 'NONE' ? 'none' : 'block';
 
@@ -76,7 +70,12 @@ async function renderPad(pad) {
 		svgs['MP-B'] = await (await fetch('/svg/panels/MP-B.svg')).text();
 	}
 	systemRow.innerHTML = model === 'NONE' ? '' : svgs['MP-B'];
-	systemRow.querySelectorAll('[data-sys]').forEach((el) => press(el, pad, SYSTEM[Number(el.dataset.sys)]));
+	// by their data-code; BT_BLE is on the pad but does nothing here
+	systemRow.querySelectorAll('[data-code]').forEach((el) => {
+		if (el.dataset.code !== 'BT_BLE') {
+			press(el, pad, el.dataset.code);
+		}
+	});
 	systemRow.style.display = model === 'NONE' ? 'none' : 'flex';
 }
 
@@ -154,8 +153,8 @@ function pressed(pad) {
 function updateDebug() {
 	log.write(
 		`resolution: ${colors.length}\n` +
-		`home: ${PANELS[panels[HOME]][0]}, pins ${pins[HOME]}: ${pressed(HOME)}\n` +
-		`guest: ${PANELS[panels[GUEST]][0]}, pins ${pins[GUEST]}: ${pressed(GUEST)}`);
+		`home: ${PANELS[panels[HOME]]}, pins ${pins[HOME]}: ${pressed(HOME)}\n` +
+		`guest: ${PANELS[panels[GUEST]]}, pins ${pins[GUEST]}: ${pressed(GUEST)}`);
 }
 
 // the same keys as v0's playground
