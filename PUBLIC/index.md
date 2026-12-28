@@ -72,17 +72,22 @@ Strip began in January 2026 as a light that is also a game console. Over a year 
 | **7 Lun**{: .missing} | ![](icons/vision.svg) | Pearls and Bloopers |
 | **0 Lun**{: .missing} | ![](icons/vision.svg) | Product |
 | **0 Lun**{: .missing} | ![](icons/unveiling.svg) | Campaign start |
+| **-20 Lun**{: .polished} | ![](icons/writing.svg) | [You can't say that](writings/YouCantSayThat.md) |
 | **-30 Lun**{: .missing} | ![](icons/vision.svg) | ColorLight Demo |
 | **-30 Lun**{: .missing} | ![](icons/vision.svg) | Clock Demo |
 | **-30 Lun**{: .missing} | ![](icons/vision.svg) | Moodlight Demo |
 | **-30 Lun**{: .missing} | ![](icons/vision.svg) | Stack Demo |
 | **-30 Lun**{: .missing} | ![](icons/vision.svg) | Slots Demo |
-| **26 Dec**{: .outline} | ![](icons/writing.svg) | [Of course it's legal. Is it?](writings/OfCourseItsLegal.md) |
+| **5 Jan**{: .outline} | ![](icons/unveiling.svg) | New Playground (beta) |
+| **31 Dec**{: .missing} | ![](icons/chronicle.svg) | [The new playground](chronicles/20261231.md) |
+| **30 Dec**{: .missing} | ![](icons/vision.svg) | Playground tour |
+| **26 Dec**{: .polished} | ![](icons/writing.svg) | [Of course it's legal. Is it?](writings/OfCourseItsLegal.md) |
 | **25 Dec**{: .ok} | ![](icons/writing.svg) | [Jazz Programming](writings/JazzProgramming.md) |
 | **25 Dec**{: .ok} | ![](icons/chronicle.svg) | [The Symphony](chronicles/20261225.md) |
 | **24 Dec**{: .missing} | ![](icons/chronicle.svg) | [One firmware, every board](chronicles/20261224.md) |
 | **21 Dec**{: .outline} | ![](icons/writing.svg) | [The Kernal in Six Languages](writings/KernalInSixLanguages.md) |
 | **18 Dec**{: .outline} | ![](icons/chronicle.svg) | [The Kernal](chronicles/20261218.md) |
+| **12 Dec**{: .missing} | ![](icons/vision.svg) | The box |
 | **10 Dec**{: .outline} | ![](icons/chronicle.svg) | [The catalog of eighteen](chronicles/20261210.md) |
 | **7 Dec**{: .outline} | ![](icons/chronicle.svg) | [Pads, OpenSCAD and the parts catalog](chronicles/20261207.md) |
 | **1 Dec**{: .missing} | ![](icons/vision.svg) | Sequence at 30 pixels |
@@ -91,14 +96,29 @@ Strip began in January 2026 as a light that is also a game console. Over a year 
 | **29 Nov**{: .outline} | ![](icons/chronicle.svg) | [The recorder and the video pipeline](chronicles/20261129.md) |
 | **24 Nov**{: .outline} | ![](icons/chronicle.svg) | [Any resolution, from 120 pixels down to 30](chronicles/20261124.md) |
 | **21 Nov**{: .outline} | ![](icons/chronicle.svg) | [The tracker plays](chronicles/20261121.md) |
-| **6 Nov**{: .outline} | ![](icons/unveiling.svg) | Darts is playable. Enjoy. |
+| **14 Nov**{: .outline} | ![](icons/unveiling.svg) | Darts |
+| **10 Nov**{: .missing} | ![](icons/chronicle.svg) | [Darts, rebuilt](chronicles/20261110.md) |
+| **8 Nov**{: .missing} | ![](icons/vision.svg) | Darts |
 | **19 Jun**{: .outline} | ![](icons/chronicle.svg) | [All fourteen games on real chips](chronicles/20260619.md) |
+| **1 Jun**{: .outline} | ![](icons/unveiling.svg) | Seven games |
 | **26 May**{: .outline} | ![](icons/chronicle.svg) | [The Chainsaw Massacre](chronicles/20260526.md) |
-| **17 May**{: .outline} | ![](icons/unveiling.svg) | Stack, Slots, Sequence, Race, Floppy Pixel, Yellow Dot and MoodLight: all seven are playable. Enjoy. |
-| **31 Jan**{: .missing} | ![](icons/vision.svg) | Floppy Pixel |
-| **30 Jan**{: .missing} | ![](icons/vision.svg) | DeepSeek at midnight, working hard on Dices projection |
-| **26 Jan**{: .missing} | ![](icons/vision.svg) | Stack simulation with three.js |
-| **16 Jan**{: .outline} | ![](icons/chronicle.svg) | [What if?](chronicles/20260116.md) |
+| **24 May**{: .missing} | ![](icons/vision.svg) | Yellow Dot |
+| **21 May**{: .missing} | ![](icons/vision.svg) | Sequence |
+| **18 Apr**{: .missing} | ![](icons/writing.svg) | The compiler is a chat |
+| **4 Apr**{: .missing} | ![](icons/vision.svg) | MoodLight themes |
+| **28 Mar**{: .missing} | ![](icons/vision.svg) | Floppy Pixel |
+| **21 Mar**{: .missing} | ![](icons/vision.svg) | Cubes (3D view) |
+| **14 Mar**{: .missing} | ![](icons/writing.svg) | Brightness is depth |
+| **11 Mar**{: .outline} | ![](icons/unveiling.svg) | Simulator is online |
+| **7 Mar**{: .missing} | ![](icons/vision.svg) | Slots (3D view) |
+| **28 Feb**{: .missing} | ![](icons/vision.svg) | Race (3D view) |
+| **21 Feb**{: .missing} | ![](icons/vision.svg) | Stack (3D view) |
+| **5 Feb**{: .missing} | ![](icons/chronicle.svg) | [The simulator](chronicles/20260205.md) |
+| **1 Feb**{: .missing} | ![](icons/vision.svg) | DeepSeek at night |
+| **23 Jan**{: .missing} | ![](icons/vision.svg) | Stack |
+| **21 Jan**{: .missing} | ![](icons/vision.svg) | MoodLight |
+| **19 Jan**{: .missing} | ![](icons/chronicle.svg) | [The first four days](chronicles/20260119.md) |
+| **16 Jan**{: .polished} | ![](icons/unveiling.svg) | [What if?](unveilings/20260116.md) |
 
 </div>
 

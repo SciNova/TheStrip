@@ -4,7 +4,9 @@
 
 *It's just a light for my room! What could possibly go wrong with my lamp, blind someone to death?*
 
-Excellent question! First of all, who said it stays in the room? We take our lamp outside, put it in the car, take it to parties, on a train, and up Everest.
+Excellent question! First of all, who said it stays in the room? It starts at home, sure, but then we take our lamp on the road, to parties, to the pub, on a plane, and one day, to the bin.
+
+And it isn't just a lamp, either. It's a sign, a car light, a recorder, a speaker, a horn, a slot machine, a radio and a battery, and every one of those comes with laws of its own, which change from place to place. So here is a short tour of how you could break them, one stop at a time.
 
 ## At home
 
@@ -32,7 +34,7 @@ You play a demoscene track in public, without the rights to it.
 
 You sound the horn at 3 a.m., where the law wants quiet at night.
 
-You run flashing light in a crowded room, where the law says no.
+You run flashing lights in a crowded room, where the law says no.
 
 ## At the pub
 
