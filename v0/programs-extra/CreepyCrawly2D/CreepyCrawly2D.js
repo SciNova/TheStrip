@@ -4,7 +4,7 @@ import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
 
-export class CentipedeZ extends Game {
+export class CreepyCrawly2D extends Game {
 	static SPAWN_Z = 9.0;
 	static CRASH_Z = 0.3;
 	static Z_PER_S = 0.35;
@@ -23,17 +23,17 @@ export class CentipedeZ extends Game {
 	static MAX_SEGMENT_SIZE = 3;
 
 	constructor(system) {
-		super('CentipedeZ', system);
-		this.id = Library.AppID.CENTIPEDE_Z;
+		super('CreepyCrawly2D', system);
+		this.id = Library.AppID.CREEPY_CRAWLY_2D;
 		this.wave = 0;
 		this.score = 0;
-		this.lives = CentipedeZ.MAX_LIVES;
+		this.lives = CreepyCrawly2D.MAX_LIVES;
 		this._startWave();
 	}
 
 	_startWave() {
-		this.chainSpeed = CentipedeZ.BASE_CHAIN_SPEED + this.wave * CentipedeZ.SPEED_PER_WAVE;
-		this.chains = [{ headS: 0.0, length: CentipedeZ.BASE_LENGTH + this.wave * CentipedeZ.LENGTH_PER_WAVE }];
+		this.chainSpeed = CreepyCrawly2D.BASE_CHAIN_SPEED + this.wave * CreepyCrawly2D.SPEED_PER_WAVE;
+		this.chains = [{ headS: 0.0, length: CreepyCrawly2D.BASE_LENGTH + this.wave * CreepyCrawly2D.LENGTH_PER_WAVE }];
 		this.aimPos = this.resolution / 2.0;
 		this.aimDir = 0;
 		this.fireCooldown = 0.0;
@@ -41,9 +41,9 @@ export class CentipedeZ extends Game {
 	}
 
 	_segmentPos(s) {
-		const z = CentipedeZ.SPAWN_Z * this.resolution - s * CentipedeZ.Z_PER_S * this.resolution;
-		const amplitude = CentipedeZ.AMPLITUDE * this.resolution;
-		const x = this.resolution / 2 + amplitude * Math.sin(s * CentipedeZ.FREQUENCY);
+		const z = CreepyCrawly2D.SPAWN_Z * this.resolution - s * CreepyCrawly2D.Z_PER_S * this.resolution;
+		const amplitude = CreepyCrawly2D.AMPLITUDE * this.resolution;
+		const x = this.resolution / 2 + amplitude * Math.sin(s * CreepyCrawly2D.FREQUENCY);
 		return { x, z };
 	}
 
@@ -58,7 +58,7 @@ export class CentipedeZ extends Game {
 				if (this.lives <= 0) {
 					this.wave = 0;
 					this.score = 0;
-					this.lives = CentipedeZ.MAX_LIVES;
+					this.lives = CreepyCrawly2D.MAX_LIVES;
 				}
 				this._startWave();
 			} else {
@@ -73,7 +73,7 @@ export class CentipedeZ extends Game {
 			return;
 		}
 
-		this.aimPos += this.aimDir * CentipedeZ.AIM_SPEED * this.resolution * dt;
+		this.aimPos += this.aimDir * CreepyCrawly2D.AIM_SPEED * this.resolution * dt;
 		if (this.aimPos < 0) {
 			this.aimPos = 0;
 		} else if (this.aimPos > this.resolution - 1) {
@@ -87,7 +87,7 @@ export class CentipedeZ extends Game {
 			chain.headS += this.chainSpeed * dt;
 		}
 
-		const crashZ = CentipedeZ.CRASH_Z * this.resolution;
+		const crashZ = CreepyCrawly2D.CRASH_Z * this.resolution;
 		let playerHit = false;
 		const survivors = [];
 		for (const chain of this.chains) {
@@ -126,14 +126,14 @@ export class CentipedeZ extends Game {
 		if (this.fireCooldown > 0.0) {
 			return;
 		}
-		this.fireCooldown = CentipedeZ.FIRE_COOLDOWN;
+		this.fireCooldown = CreepyCrawly2D.FIRE_COOLDOWN;
 
 		let best = null;
-		let bestDist = CentipedeZ.HIT_TOLERANCE;
+		let bestDist = CreepyCrawly2D.HIT_TOLERANCE;
 		for (let ci = 0; ci < this.chains.length; ci++) {
 			const chain = this.chains[ci];
 			for (let k = 0; k < chain.length; k++) {
-				const s = chain.headS - k * CentipedeZ.SEGMENT_GAP;
+				const s = chain.headS - k * CreepyCrawly2D.SEGMENT_GAP;
 				if (s < 0) {
 					continue;
 				}
@@ -163,7 +163,7 @@ export class CentipedeZ extends Game {
 		this.chains.splice(ci, 1);
 
 		if (k === 0) {
-			const newChain = { headS: chain.headS - CentipedeZ.SEGMENT_GAP, length: chain.length - 1 };
+			const newChain = { headS: chain.headS - CreepyCrawly2D.SEGMENT_GAP, length: chain.length - 1 };
 			if (newChain.length > 0) {
 				this.chains.push(newChain);
 			}
@@ -178,7 +178,7 @@ export class CentipedeZ extends Game {
 		}
 
 		const front = { headS: chain.headS, length: k };
-		const back = { headS: chain.headS - (k + 1) * CentipedeZ.SEGMENT_GAP, length: chain.length - (k + 1) };
+		const back = { headS: chain.headS - (k + 1) * CreepyCrawly2D.SEGMENT_GAP, length: chain.length - (k + 1) };
 		if (front.length > 0) {
 			this.chains.push(front);
 		}
@@ -214,7 +214,7 @@ export class CentipedeZ extends Game {
 		const items = [];
 		for (const chain of this.chains) {
 			for (let k = 0; k < chain.length; k++) {
-				const s = chain.headS - k * CentipedeZ.SEGMENT_GAP;
+				const s = chain.headS - k * CreepyCrawly2D.SEGMENT_GAP;
 				if (s < 0) {
 					continue;
 				}
@@ -227,11 +227,11 @@ export class CentipedeZ extends Game {
 		items.sort((a, b) => b.z - a.z);
 
 		for (const seg of items) {
-			const approach = 1.0 - Math.min(1.0, seg.z / (CentipedeZ.SPAWN_Z * this.resolution));
+			const approach = 1.0 - Math.min(1.0, seg.z / (CreepyCrawly2D.SPAWN_Z * this.resolution));
 			const brightness = 0.35 + 0.65 * approach;
 			const g = Math.floor(0xFF * brightness);
 			const color = g << 8;
-			const size = CentipedeZ.MIN_SEGMENT_SIZE + Math.round(approach * (CentipedeZ.MAX_SEGMENT_SIZE - CentipedeZ.MIN_SEGMENT_SIZE));
+			const size = CreepyCrawly2D.MIN_SEGMENT_SIZE + Math.round(approach * (CreepyCrawly2D.MAX_SEGMENT_SIZE - CreepyCrawly2D.MIN_SEGMENT_SIZE));
 			const half = Math.floor(size / 2);
 			const center = Math.round(seg.x);
 			for (let i = -half; i <= half; i++) {

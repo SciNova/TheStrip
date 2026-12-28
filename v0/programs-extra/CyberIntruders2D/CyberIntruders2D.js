@@ -6,7 +6,7 @@ import { SystemSound } from '../../core/audio/SystemSound.js';
 
 const InvadersStage = Object.freeze({ PLAYING: 'PLAYING', LEVEL_COMPLETE: 'LEVEL_COMPLETE', GAMEOVER: 'GAMEOVER' });
 
-export class SpaceInvaders2D extends Game {
+export class CyberIntruders2D extends Game {
 	static BASE_COLS = 6;
 	static MAX_COLS = 10;
 	static LANE_HALF_WIDTH = 1.0;
@@ -31,17 +31,17 @@ export class SpaceInvaders2D extends Game {
 	static FIRE_COOLDOWN = 0.25;
 
 	constructor(system) {
-		super('SpaceInvaders2D', system);
-		this.id = Library.AppID.SPACE_INVADERS_2D;
+		super('CyberIntruders2D', system);
+		this.id = Library.AppID.CYBER_INTRUDERS_2D;
 		this.level = 0;
 		this.score = 0;
-		this.lives = SpaceInvaders2D.MAX_LIVES;
+		this.lives = CyberIntruders2D.MAX_LIVES;
 		this._buildLevel();
 	}
 
 	_buildLevel() {
-		const cols = Math.min(SpaceInvaders2D.MAX_COLS, SpaceInvaders2D.BASE_COLS + this.level);
-		this.laneHalf = SpaceInvaders2D.LANE_HALF_WIDTH * this.resolution;
+		const cols = Math.min(CyberIntruders2D.MAX_COLS, CyberIntruders2D.BASE_COLS + this.level);
+		this.laneHalf = CyberIntruders2D.LANE_HALF_WIDTH * this.resolution;
 		const spread = this.laneHalf * 0.8;
 		const spacing = cols > 1 ? (2 * spread) / (cols - 1) : 0;
 
@@ -50,15 +50,15 @@ export class SpaceInvaders2D extends Game {
 			this.enemies.push({
 				baseX: -spread + i * spacing,
 				alive: true,
-				fireCooldown: SpaceInvaders2D.ENEMY_FIRE_MIN + this.system.random() * (SpaceInvaders2D.ENEMY_FIRE_MAX - SpaceInvaders2D.ENEMY_FIRE_MIN),
+				fireCooldown: CyberIntruders2D.ENEMY_FIRE_MIN + this.system.random() * (CyberIntruders2D.ENEMY_FIRE_MAX - CyberIntruders2D.ENEMY_FIRE_MIN),
 			});
 		}
 
-		const floorZ = SpaceInvaders2D.CRASH_Z * this.resolution * 3.0;
-		this.formationZ = Math.max(floorZ, (SpaceInvaders2D.SPAWN_Z - this.level * 0.4) * this.resolution);
+		const floorZ = CyberIntruders2D.CRASH_Z * this.resolution * 3.0;
+		this.formationZ = Math.max(floorZ, (CyberIntruders2D.SPAWN_Z - this.level * 0.4) * this.resolution);
 		this.formationOffsetX = 0.0;
 		this.formationDir = 1;
-		this.descentSpeed = SpaceInvaders2D.BASE_DESCENT_SPEED * this.resolution * (1 + this.level * SpaceInvaders2D.DESCENT_PER_LEVEL);
+		this.descentSpeed = CyberIntruders2D.BASE_DESCENT_SPEED * this.resolution * (1 + this.level * CyberIntruders2D.DESCENT_PER_LEVEL);
 
 		this.turretX = 0.0;
 		this.turretDir = 0;
@@ -69,7 +69,7 @@ export class SpaceInvaders2D extends Game {
 	}
 
 	_project(x, z) {
-		const focalLength = this.resolution * SpaceInvaders2D.FOCAL_LENGTH_FACTOR;
+		const focalLength = this.resolution * CyberIntruders2D.FOCAL_LENGTH_FACTOR;
 		const stripPos = this.resolution / 2 + (x / z) * focalLength;
 		let scale = focalLength / z;
 		if (scale > 2.5) {
@@ -95,7 +95,7 @@ export class SpaceInvaders2D extends Game {
 			if (this.delayTime <= 0.0) {
 				this.level = 0;
 				this.score = 0;
-				this.lives = SpaceInvaders2D.MAX_LIVES;
+				this.lives = CyberIntruders2D.MAX_LIVES;
 				this._buildLevel();
 			} else {
 				this._renderGameOver();
@@ -109,7 +109,7 @@ export class SpaceInvaders2D extends Game {
 			return;
 		}
 
-		this.turretX += this.turretDir * SpaceInvaders2D.TURRET_SPEED * this.resolution * dt;
+		this.turretX += this.turretDir * CyberIntruders2D.TURRET_SPEED * this.resolution * dt;
 		if (this.turretX < -this.laneHalf * 0.85) {
 			this.turretX = -this.laneHalf * 0.85;
 		} else if (this.turretX > this.laneHalf * 0.85) {
@@ -120,16 +120,16 @@ export class SpaceInvaders2D extends Game {
 			this.fireCooldown -= dt;
 		}
 
-		this.formationOffsetX += this.formationDir * SpaceInvaders2D.MARCH_SPEED * this.resolution * dt;
-		const range = SpaceInvaders2D.MARCH_RANGE * this.resolution;
+		this.formationOffsetX += this.formationDir * CyberIntruders2D.MARCH_SPEED * this.resolution * dt;
+		const range = CyberIntruders2D.MARCH_RANGE * this.resolution;
 		if (this.formationOffsetX > range) {
 			this.formationOffsetX = range;
 			this.formationDir = -1;
-			this.formationZ -= SpaceInvaders2D.DESCENT_STEP * this.resolution;
+			this.formationZ -= CyberIntruders2D.DESCENT_STEP * this.resolution;
 		} else if (this.formationOffsetX < -range) {
 			this.formationOffsetX = -range;
 			this.formationDir = 1;
-			this.formationZ -= SpaceInvaders2D.DESCENT_STEP * this.resolution;
+			this.formationZ -= CyberIntruders2D.DESCENT_STEP * this.resolution;
 		}
 		this.formationZ -= this.descentSpeed * dt;
 
@@ -140,16 +140,16 @@ export class SpaceInvaders2D extends Game {
 			enemy.fireCooldown -= dt;
 			if (enemy.fireCooldown <= 0.0) {
 				this.enemyBullets.push({ x: enemy.baseX + this.formationOffsetX, z: this.formationZ });
-				enemy.fireCooldown = SpaceInvaders2D.ENEMY_FIRE_MIN + this.system.random() * (SpaceInvaders2D.ENEMY_FIRE_MAX - SpaceInvaders2D.ENEMY_FIRE_MIN);
+				enemy.fireCooldown = CyberIntruders2D.ENEMY_FIRE_MIN + this.system.random() * (CyberIntruders2D.ENEMY_FIRE_MAX - CyberIntruders2D.ENEMY_FIRE_MIN);
 			}
 		}
 
-		const hitTolerance = SpaceInvaders2D.HIT_TOLERANCE * this.resolution;
-		const zWindow = SpaceInvaders2D.Z_HIT_WINDOW * this.resolution;
-		const maxRange = SpaceInvaders2D.MAX_BULLET_RANGE * this.resolution;
+		const hitTolerance = CyberIntruders2D.HIT_TOLERANCE * this.resolution;
+		const zWindow = CyberIntruders2D.Z_HIT_WINDOW * this.resolution;
+		const maxRange = CyberIntruders2D.MAX_BULLET_RANGE * this.resolution;
 		const playerSurvivors = [];
 		for (const bullet of this.playerBullets) {
-			bullet.z += SpaceInvaders2D.PLAYER_BULLET_SPEED * this.resolution * dt;
+			bullet.z += CyberIntruders2D.PLAYER_BULLET_SPEED * this.resolution * dt;
 
 			let consumed = false;
 			if (Math.abs(bullet.z - this.formationZ) < zWindow) {
@@ -173,12 +173,12 @@ export class SpaceInvaders2D extends Game {
 		}
 		this.playerBullets = playerSurvivors;
 
-		const crashZ = SpaceInvaders2D.CRASH_Z * this.resolution;
-		const playerTolerance = SpaceInvaders2D.PLAYER_HIT_TOLERANCE * this.resolution;
+		const crashZ = CyberIntruders2D.CRASH_Z * this.resolution;
+		const playerTolerance = CyberIntruders2D.PLAYER_HIT_TOLERANCE * this.resolution;
 		const enemySurvivors = [];
 		let playerHit = false;
 		for (const bullet of this.enemyBullets) {
-			bullet.z -= SpaceInvaders2D.ENEMY_BULLET_SPEED * this.resolution * dt;
+			bullet.z -= CyberIntruders2D.ENEMY_BULLET_SPEED * this.resolution * dt;
 			if (bullet.z <= crashZ) {
 				if (Math.abs(bullet.x - this.turretX) < playerTolerance) {
 					playerHit = true;
@@ -219,7 +219,7 @@ export class SpaceInvaders2D extends Game {
 		if (this.fireCooldown > 0.0) {
 			return;
 		}
-		this.fireCooldown = SpaceInvaders2D.FIRE_COOLDOWN;
+		this.fireCooldown = CyberIntruders2D.FIRE_COOLDOWN;
 		this.playerBullets.push({ x: this.turretX, z: this.resolution * 0.05 });
 		this.audio.playSynth(SystemSound.SHOOT);
 	}

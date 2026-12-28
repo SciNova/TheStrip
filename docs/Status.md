@@ -28,23 +28,23 @@
 | Game | Code | Play | Sound | Panels |
 |---|---|---|---|---|
 | Golf | | | | |
-| Bomberman | | | | |
-| Breakout | | | | |
+| Explosions | | | | |
+| Bricks | | | | |
 | MemoryMatch | | ✓ | | |
 
 ### Drafts
 
 | Game | Code | Play | Sound | Panels |
 |---|---|---|---|---|
-| AsteroidsZ | | | | |
+| Comets2D | | | | |
 | Blackjack | | | | |
 | Cars | | | | |
-| CentipedeZ | | | | |
+| CreepyCrawly2D | | | | |
 | Fishing | | | | |
-| Frogger | | | | |
+| Barbourula | | | | |
 | Hanukkah | | | | |
-| LunarLander | | | | |
-| MissileCommand | | | | |
+| MarsDescender | | | | |
+| RocketControl2D | | | | |
 | Pachinko | | | | |
 | Pinball | | | | |
 | Boink | | | | |
@@ -56,7 +56,7 @@
 | TowerDefense | | | | |
 | TreasureHunt | | | | |
 | TugOfWar | | | | |
-| WhackAMole | | | | |
+| SmackABug | | | | |
 
 ### 2D
 
@@ -66,4 +66,4 @@
 | Maze2D | | | | |
 | Shooter2D | | | | |
 | Snake2D | | | | |
-| SpaceInvaders2D | | | | |
+| CyberIntruders2D | | | | |

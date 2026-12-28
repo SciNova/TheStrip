@@ -6,7 +6,7 @@ import { SystemSound } from '../../core/audio/SystemSound.js';
 
 const LanderStage = Object.freeze({ PLAYING: 'PLAYING', RESULT: 'RESULT' });
 
-export class LunarLander extends Game {
+export class MarsDescender extends Game {
 	static BASE_GRAVITY = 0.35;
 	static GRAVITY_PER_LEVEL = 0.04;
 	static THRUST_ACCEL = 0.9;
@@ -16,11 +16,11 @@ export class LunarLander extends Game {
 	static MAX_LIVES = 3;
 
 	constructor(system) {
-		super('LunarLander', system);
-		this.id = Library.AppID.LUNAR_LANDER;
+		super('MarsDescender', system);
+		this.id = Library.AppID.MARS_DESCENDER;
 		this.level = 0;
 		this.score = 0;
-		this.lives = LunarLander.MAX_LIVES;
+		this.lives = MarsDescender.MAX_LIVES;
 		this._startLevel();
 	}
 
@@ -29,8 +29,8 @@ export class LunarLander extends Game {
 		this.velocity = 0.0;
 		this.fuel = 1.0;
 		this.thrusting = false;
-		this.gravity = (LunarLander.BASE_GRAVITY + this.level * LunarLander.GRAVITY_PER_LEVEL) * this.resolution;
-		this.fuelDrain = LunarLander.BASE_FUEL_DRAIN * (1 + this.level * 0.05);
+		this.gravity = (MarsDescender.BASE_GRAVITY + this.level * MarsDescender.GRAVITY_PER_LEVEL) * this.resolution;
+		this.fuelDrain = MarsDescender.BASE_FUEL_DRAIN * (1 + this.level * 0.05);
 		this.stage = LanderStage.PLAYING;
 	}
 
@@ -45,7 +45,7 @@ export class LunarLander extends Game {
 				if (this.lives <= 0) {
 					this.level = 0;
 					this.score = 0;
-					this.lives = LunarLander.MAX_LIVES;
+					this.lives = MarsDescender.MAX_LIVES;
 				}
 				this._startLevel();
 			} else {
@@ -57,7 +57,7 @@ export class LunarLander extends Game {
 	_loopPlaying(dt) {
 		this.velocity -= this.gravity * dt;
 		if (this.thrusting && this.fuel > 0.0) {
-			this.velocity += LunarLander.THRUST_ACCEL * this.resolution * dt;
+			this.velocity += MarsDescender.THRUST_ACCEL * this.resolution * dt;
 			this.fuel = Math.max(0.0, this.fuel - this.fuelDrain * dt);
 		}
 
@@ -66,7 +66,7 @@ export class LunarLander extends Game {
 		if (this.altitude <= 0.0) {
 			this.altitude = 0.0;
 			const speed = Math.abs(this.velocity);
-			if (speed <= LunarLander.SAFE_LANDING_SPEED * this.resolution) {
+			if (speed <= MarsDescender.SAFE_LANDING_SPEED * this.resolution) {
 				this.score += 1;
 				this.audio.play(SystemSound.CHEERING);
 				this.stage = LanderStage.RESULT;
@@ -112,7 +112,7 @@ export class LunarLander extends Game {
 			this.pixels[i] = (bg << 16) | (Math.floor(bg * 0.6) << 8);
 		}
 
-		for (let i = 0; i < LunarLander.GROUND_BAND && i < this.resolution; i++) {
+		for (let i = 0; i < MarsDescender.GROUND_BAND && i < this.resolution; i++) {
 			this.pixels[i] = Color.GREEN;
 		}
 

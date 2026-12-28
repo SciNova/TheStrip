@@ -4,11 +4,11 @@ import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
 
-const BreakoutStage = Object.freeze({ PLAYING: 'PLAYING', LEVEL_COMPLETE: 'LEVEL_COMPLETE', GAMEOVER: 'GAMEOVER' });
+const BricksStage = Object.freeze({ PLAYING: 'PLAYING', LEVEL_COMPLETE: 'LEVEL_COMPLETE', GAMEOVER: 'GAMEOVER' });
 
 const HEALTH_COLORS = [null, Color.YELLOW, Color.ORANGE, Color.RED];
 
-export class Breakout extends Game {
+export class Bricks extends Game {
 	static MIN_BRICKS = 6;
 	static BRICK_PIXELS = 8;
 	static MAX_HEALTH = 3;
@@ -24,33 +24,33 @@ export class Breakout extends Game {
 	static FAR_SCALE = 0.4;
 
 	constructor(system) {
-		super('Breakout', system);
-		this.id = Library.AppID.BREAKOUT;
+		super('Bricks', system);
+		this.id = Library.AppID.BRICKS;
 		this.level = 0;
 		this.score = 0;
-		this.lives = Breakout.MAX_LIVES;
+		this.lives = Bricks.MAX_LIVES;
 		this.paddleCenter = this.resolution / 2.0;
 		this.paddleDir = 0;
 		this._buildLevel();
 	}
 
 	_buildLevel() {
-		const cols = Math.max(Breakout.MIN_BRICKS, Math.round(this.resolution / Breakout.BRICK_PIXELS));
+		const cols = Math.max(Bricks.MIN_BRICKS, Math.round(this.resolution / Bricks.BRICK_PIXELS));
 		this.brickCols = cols;
 		this.brickWidth = this.resolution / cols;
-		const extraHealth = Math.min(Breakout.MAX_HEALTH - 1, Math.floor(this.level / 3));
+		const extraHealth = Math.min(Bricks.MAX_HEALTH - 1, Math.floor(this.level / 3));
 		this.bricks = [];
 		for (let i = 0; i < cols; i++) {
 			this.bricks.push({ health: 1 + extraHealth, alive: true });
 		}
 		this._respawnBall();
-		this.stage = BreakoutStage.PLAYING;
+		this.stage = BricksStage.PLAYING;
 	}
 
 	_respawnBall() {
 		this.ball = {
 			x: this.paddleCenter,
-			vx: (this.system.random() < 0.5 ? -1 : 1) * Breakout.BALL_BASE_VX * this.resolution,
+			vx: (this.system.random() < 0.5 ? -1 : 1) * Bricks.BALL_BASE_VX * this.resolution,
 			z: 0.0,
 			direction: 1,
 		};
@@ -60,9 +60,9 @@ export class Breakout extends Game {
 		super.loop();
 		const dt = this.system.clock.delta;
 
-		if (this.stage === BreakoutStage.PLAYING) {
+		if (this.stage === BricksStage.PLAYING) {
 			this._loopPlaying(dt);
-		} else if (this.stage === BreakoutStage.LEVEL_COMPLETE) {
+		} else if (this.stage === BricksStage.LEVEL_COMPLETE) {
 			if (this.delayTime <= 0.0) {
 				this.level += 1;
 				this._buildLevel();
@@ -73,7 +73,7 @@ export class Breakout extends Game {
 			if (this.delayTime <= 0.0) {
 				this.level = 0;
 				this.score = 0;
-				this.lives = Breakout.MAX_LIVES;
+				this.lives = Bricks.MAX_LIVES;
 				this._buildLevel();
 			} else {
 				this._renderGameOver();
@@ -87,8 +87,8 @@ export class Breakout extends Game {
 			return;
 		}
 
-		this.paddleCenter += this.paddleDir * Breakout.PADDLE_SPEED * this.resolution * dt;
-		const half = Breakout.PADDLE_WIDTH / 2.0;
+		this.paddleCenter += this.paddleDir * Bricks.PADDLE_SPEED * this.resolution * dt;
+		const half = Bricks.PADDLE_WIDTH / 2.0;
 		if (this.paddleCenter < half) {
 			this.paddleCenter = half;
 		} else if (this.paddleCenter > this.resolution - 1 - half) {
@@ -105,7 +105,7 @@ export class Breakout extends Game {
 			ball.vx = -ball.vx;
 		}
 
-		ball.z += ball.direction * Breakout.BALL_Z_SPEED * this.resolution * dt;
+		ball.z += ball.direction * Bricks.BALL_Z_SPEED * this.resolution * dt;
 
 		if (ball.z >= this.resolution - 1) {
 			ball.z = this.resolution - 1;
@@ -122,25 +122,25 @@ export class Breakout extends Game {
 			} else {
 				this.audio.playSynth(SystemSound.TICK);
 			}
-			ball.vx += (this.system.random() * 2 - 1) * Breakout.BALL_PERTURB * this.resolution;
+			ball.vx += (this.system.random() * 2 - 1) * Bricks.BALL_PERTURB * this.resolution;
 
 			if (this.bricks.every((b) => !b.alive)) {
-				this.stage = BreakoutStage.LEVEL_COMPLETE;
+				this.stage = BricksStage.LEVEL_COMPLETE;
 				this.audio.play(SystemSound.CHEERING);
 				this.delay(2.0);
 			}
 		} else if (ball.z <= 0.0) {
 			ball.z = 0.0;
-			if (Math.abs(ball.x - this.paddleCenter) < Breakout.PADDLE_WIDTH / 2.0) {
+			if (Math.abs(ball.x - this.paddleCenter) < Bricks.PADDLE_WIDTH / 2.0) {
 				ball.direction = 1;
-				const offset = (ball.x - this.paddleCenter) / (Breakout.PADDLE_WIDTH / 2.0);
-				ball.vx = offset * Breakout.BALL_BOUNCE_VX * this.resolution;
+				const offset = (ball.x - this.paddleCenter) / (Bricks.PADDLE_WIDTH / 2.0);
+				ball.vx = offset * Bricks.BALL_BOUNCE_VX * this.resolution;
 				this.audio.playSynth(SystemSound.TICK);
 			} else {
 				this.lives -= 1;
 				this.audio.playSynth(SystemSound.WARNING);
 				if (this.lives <= 0) {
-					this.stage = BreakoutStage.GAMEOVER;
+					this.stage = BricksStage.GAMEOVER;
 					this.audio.play(SystemSound.BOOING);
 					this.delay(3.0);
 				} else {
@@ -155,14 +155,14 @@ export class Breakout extends Game {
 
 	_perspectiveScale(z) {
 		const t = z / (this.resolution - 1);
-		return 1.0 + (Breakout.FAR_SCALE - 1.0) * t;
+		return 1.0 + (Bricks.FAR_SCALE - 1.0) * t;
 	}
 
 	_render() {
 		this.clear();
 
 		const center = (this.resolution - 1) / 2;
-		const farScale = Breakout.FAR_SCALE;
+		const farScale = Bricks.FAR_SCALE;
 		for (let i = 0; i < this.resolution; i++) {
 			const worldX = center + (i - center) / farScale;
 			if (worldX < 0 || worldX > this.resolution - 1) {
@@ -183,7 +183,7 @@ export class Breakout extends Game {
 			}
 		}
 
-		const paddleHalf = Math.floor(Breakout.PADDLE_WIDTH / 2);
+		const paddleHalf = Math.floor(Bricks.PADDLE_WIDTH / 2);
 		const paddleCenterI = Math.round(this.paddleCenter);
 		for (let i = -paddleHalf; i <= paddleHalf; i++) {
 			const pos = paddleCenterI + i;
@@ -195,7 +195,7 @@ export class Breakout extends Game {
 		const ball = this.ball;
 		const scale = this._perspectiveScale(ball.z);
 		const brightness = 0.3 + 0.7 * scale;
-		const size = Math.max(Breakout.MIN_BALL_SIZE, Math.round(Breakout.MAX_BALL_SIZE * scale));
+		const size = Math.max(Bricks.MIN_BALL_SIZE, Math.round(Bricks.MAX_BALL_SIZE * scale));
 		const v = Math.floor(0xFF * brightness);
 		const color = (v << 16) | (v << 8) | v;
 		const half = Math.floor(size / 2);
@@ -234,7 +234,7 @@ export class Breakout extends Game {
 	}
 
 	handleInput(padId, event) {
-		if (this.stage !== BreakoutStage.PLAYING) {
+		if (this.stage !== BricksStage.PLAYING) {
 			return;
 		}
 		if (event.command === Command.LEFT_PRESS) {

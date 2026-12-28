@@ -6,7 +6,7 @@ import { SystemSound } from '../../core/audio/SystemSound.js';
 
 const MissileStage = Object.freeze({ PLAYING: 'PLAYING', GAMEOVER: 'GAMEOVER' });
 
-export class MissileCommand extends Game {
+export class RocketControl2D extends Game {
 	static CITY_COUNT = 5;
 	static SPAWN_Z = 9.0;
 	static CRASH_Z = 0.3;
@@ -26,24 +26,24 @@ export class MissileCommand extends Game {
 	static MAX_MISSILE_SIZE = 5;
 
 	constructor(system) {
-		super('MissileCommand', system);
-		this.id = Library.AppID.MISSILE_COMMAND;
+		super('RocketControl2D', system);
+		this.id = Library.AppID.ROCKET_CONTROL_2D;
 		this._resetGame();
 	}
 
 	_resetGame() {
 		this.cities = [];
-		for (let i = 0; i < MissileCommand.CITY_COUNT; i++) {
+		for (let i = 0; i < RocketControl2D.CITY_COUNT; i++) {
 			this.cities.push({
-				x: ((i + 0.5) / MissileCommand.CITY_COUNT) * this.resolution,
+				x: ((i + 0.5) / RocketControl2D.CITY_COUNT) * this.resolution,
 				alive: true,
 			});
 		}
 		this.aimPos = this.resolution / 2.0;
 		this.aimDir = 0;
 		this.score = 0;
-		this.missileSpeed = MissileCommand.BASE_MISSILE_SPEED * this.resolution;
-		this.spawnInterval = MissileCommand.BASE_SPAWN_INTERVAL;
+		this.missileSpeed = RocketControl2D.BASE_MISSILE_SPEED * this.resolution;
+		this.spawnInterval = RocketControl2D.BASE_SPAWN_INTERVAL;
 		this.spawnTimer = 0.5;
 		this.fireCooldown = 0.0;
 		this.missiles = [];
@@ -60,7 +60,7 @@ export class MissileCommand extends Game {
 		const target = aliveCities[Math.floor(this.system.random() * aliveCities.length)];
 		this.missiles.push({
 			x: target.x,
-			z: MissileCommand.SPAWN_Z * this.resolution,
+			z: RocketControl2D.SPAWN_Z * this.resolution,
 			speed: this.missileSpeed * (0.9 + this.system.random() * 0.3),
 		});
 	}
@@ -81,7 +81,7 @@ export class MissileCommand extends Game {
 	}
 
 	_loopPlaying(dt) {
-		this.aimPos += this.aimDir * MissileCommand.AIM_SPEED * this.resolution * dt;
+		this.aimPos += this.aimDir * RocketControl2D.AIM_SPEED * this.resolution * dt;
 		if (this.aimPos < 0) {
 			this.aimPos = 0;
 		} else if (this.aimPos > this.resolution - 1) {
@@ -97,7 +97,7 @@ export class MissileCommand extends Game {
 			this.spawnTimer = this.spawnInterval;
 		}
 
-		const crashZ = MissileCommand.CRASH_Z * this.resolution;
+		const crashZ = RocketControl2D.CRASH_Z * this.resolution;
 		const missileSurvivors = [];
 		for (const missile of this.missiles) {
 			missile.z -= missile.speed * dt;
@@ -114,19 +114,19 @@ export class MissileCommand extends Game {
 		this.missiles = missileSurvivors;
 
 		const interceptSurvivors = [];
-		const interceptZ = MissileCommand.INTERCEPT_Z * this.resolution;
+		const interceptZ = RocketControl2D.INTERCEPT_Z * this.resolution;
 		for (const interceptor of this.interceptors) {
-			interceptor.z += MissileCommand.INTERCEPTOR_SPEED * this.resolution * dt;
+			interceptor.z += RocketControl2D.INTERCEPTOR_SPEED * this.resolution * dt;
 			if (interceptor.z >= interceptZ) {
-				this.explosions.push({ x: interceptor.x, timer: MissileCommand.BLAST_DURATION });
+				this.explosions.push({ x: interceptor.x, timer: RocketControl2D.BLAST_DURATION });
 			} else {
 				interceptSurvivors.push(interceptor);
 			}
 		}
 		this.interceptors = interceptSurvivors;
 
-		const zWindow = MissileCommand.Z_BLAST_WINDOW * this.resolution;
-		const radius = MissileCommand.EXPLOSION_RADIUS;
+		const zWindow = RocketControl2D.Z_BLAST_WINDOW * this.resolution;
+		const radius = RocketControl2D.EXPLOSION_RADIUS;
 		const explosionSurvivors = [];
 		for (const explosion of this.explosions) {
 			explosion.timer -= dt;
@@ -137,10 +137,10 @@ export class MissileCommand extends Game {
 					if (Math.abs(missile.x - explosion.x) < radius && Math.abs(missile.z - interceptZ) < zWindow) {
 						this.score += 1;
 						this.audio.playSynth(SystemSound.EXPLOSION);
-						this.missileSpeed += MissileCommand.SPEED_STEP * this.resolution;
+						this.missileSpeed += RocketControl2D.SPEED_STEP * this.resolution;
 						this.spawnInterval = Math.max(
-							MissileCommand.MIN_SPAWN_INTERVAL,
-							this.spawnInterval - MissileCommand.SPAWN_INTERVAL_STEP
+							RocketControl2D.MIN_SPAWN_INTERVAL,
+							this.spawnInterval - RocketControl2D.SPAWN_INTERVAL_STEP
 						);
 					} else {
 						remaining.push(missile);
@@ -164,7 +164,7 @@ export class MissileCommand extends Game {
 		if (this.fireCooldown > 0.0) {
 			return;
 		}
-		this.fireCooldown = MissileCommand.FIRE_COOLDOWN;
+		this.fireCooldown = RocketControl2D.FIRE_COOLDOWN;
 		this.interceptors.push({ x: this.aimPos, z: 0.0 });
 		this.audio.playSynth(SystemSound.SHOOT);
 	}
@@ -203,11 +203,11 @@ export class MissileCommand extends Game {
 		}
 
 		for (const missile of this.missiles) {
-			const approach = 1.0 - Math.min(1.0, missile.z / (MissileCommand.SPAWN_Z * this.resolution));
+			const approach = 1.0 - Math.min(1.0, missile.z / (RocketControl2D.SPAWN_Z * this.resolution));
 			const brightness = 0.35 + 0.65 * approach;
 			const r = Math.floor(0xFF * brightness);
 			const color = r << 16;
-			const size = MissileCommand.MIN_MISSILE_SIZE + Math.round(approach * (MissileCommand.MAX_MISSILE_SIZE - MissileCommand.MIN_MISSILE_SIZE));
+			const size = RocketControl2D.MIN_MISSILE_SIZE + Math.round(approach * (RocketControl2D.MAX_MISSILE_SIZE - RocketControl2D.MIN_MISSILE_SIZE));
 			const half = Math.floor(size / 2);
 			const center = Math.round(missile.x);
 			for (let i = -half; i <= half; i++) {
@@ -226,11 +226,11 @@ export class MissileCommand extends Game {
 		}
 
 		for (const explosion of this.explosions) {
-			const fade = Math.max(0.0, explosion.timer / MissileCommand.BLAST_DURATION);
+			const fade = Math.max(0.0, explosion.timer / RocketControl2D.BLAST_DURATION);
 			const brightness = 0.4 + 0.6 * fade;
 			const v = Math.floor(0xFF * brightness);
 			const color = (v << 16) | (v << 8);
-			const radius = Math.round(MissileCommand.EXPLOSION_RADIUS * fade);
+			const radius = Math.round(RocketControl2D.EXPLOSION_RADIUS * fade);
 			const center = Math.round(explosion.x);
 			for (let i = -radius; i <= radius; i++) {
 				const pos = center + i;

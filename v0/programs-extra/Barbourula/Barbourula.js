@@ -4,9 +4,9 @@ import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
 
-const FroggerStage = Object.freeze({ PLAYING: 'PLAYING', LEVEL_COMPLETE: 'LEVEL_COMPLETE', GAMEOVER: 'GAMEOVER' });
+const BarbourulaStage = Object.freeze({ PLAYING: 'PLAYING', LEVEL_COMPLETE: 'LEVEL_COMPLETE', GAMEOVER: 'GAMEOVER' });
 
-export class Frogger extends Game {
+export class Barbourula extends Game {
 	static BASE_LANES = 8;
 	static MAX_LANES = 14;
 	static BASE_HAZARD_COUNT = 4;
@@ -20,18 +20,18 @@ export class Frogger extends Game {
 	static MAX_LIVES = 3;
 
 	constructor(system) {
-		super('Frogger', system);
-		this.id = Library.AppID.FROGGER;
+		super('Barbourula', system);
+		this.id = Library.AppID.BARBOURULA;
 		this.level = 0;
 		this.score = 0;
-		this.lives = Frogger.MAX_LIVES;
+		this.lives = Barbourula.MAX_LIVES;
 		this._buildLevel();
 	}
 
 	_buildLevel() {
-		this.lanes = Math.min(Frogger.MAX_LANES, Frogger.BASE_LANES + this.level);
+		this.lanes = Math.min(Barbourula.MAX_LANES, Barbourula.BASE_LANES + this.level);
 		this._resetCrossing();
-		this.stage = FroggerStage.PLAYING;
+		this.stage = BarbourulaStage.PLAYING;
 	}
 
 	_resetCrossing() {
@@ -43,13 +43,13 @@ export class Frogger extends Game {
 	_laneInfo(lane) {
 		const isRiver = lane % 2 === 1;
 		const hazardCount = Math.min(
-			Frogger.MAX_HAZARD_COUNT,
-			Frogger.BASE_HAZARD_COUNT + Math.floor(this.level / 2)
+			Barbourula.MAX_HAZARD_COUNT,
+			Barbourula.BASE_HAZARD_COUNT + Math.floor(this.level / 2)
 		);
 		const spacing = this.resolution / hazardCount;
 		const direction = lane % 4 < 2 ? 1 : -1;
-		const speed = (Frogger.BASE_SPEED + lane * Frogger.SPEED_PER_LANE + this.level * Frogger.SPEED_PER_LEVEL) * this.resolution;
-		const width = spacing * (isRiver ? Frogger.RIVER_LOG_FRACTION : Frogger.ROAD_OBSTACLE_FRACTION);
+		const speed = (Barbourula.BASE_SPEED + lane * Barbourula.SPEED_PER_LANE + this.level * Barbourula.SPEED_PER_LEVEL) * this.resolution;
+		const width = spacing * (isRiver ? Barbourula.RIVER_LOG_FRACTION : Barbourula.ROAD_OBSTACLE_FRACTION);
 		const phase = (this.time * speed * direction) % this.resolution;
 		return { isRiver, hazardCount, spacing, direction, speed, width, phase };
 	}
@@ -58,9 +58,9 @@ export class Frogger extends Game {
 		super.loop();
 		const dt = this.system.clock.delta;
 
-		if (this.stage === FroggerStage.PLAYING) {
+		if (this.stage === BarbourulaStage.PLAYING) {
 			this._loopPlaying(dt);
-		} else if (this.stage === FroggerStage.LEVEL_COMPLETE) {
+		} else if (this.stage === BarbourulaStage.LEVEL_COMPLETE) {
 			if (this.delayTime <= 0.0) {
 				this.level += 1;
 				this._buildLevel();
@@ -71,7 +71,7 @@ export class Frogger extends Game {
 			if (this.delayTime <= 0.0) {
 				this.level = 0;
 				this.score = 0;
-				this.lives = Frogger.MAX_LIVES;
+				this.lives = Barbourula.MAX_LIVES;
 				this._buildLevel();
 			} else {
 				this._renderGameOver();
@@ -85,7 +85,7 @@ export class Frogger extends Game {
 			return;
 		}
 
-		this.lateral += this.lateralDir * Frogger.LATERAL_SPEED * this.resolution * dt;
+		this.lateral += this.lateralDir * Barbourula.LATERAL_SPEED * this.resolution * dt;
 		if (this.lateral < 0) {
 			this.lateral = 0;
 		} else if (this.lateral > this.resolution - 1) {
@@ -127,7 +127,7 @@ export class Frogger extends Game {
 			this.lives -= 1;
 			this.audio.playSynth(SystemSound.WARNING);
 			if (this.lives <= 0) {
-				this.stage = FroggerStage.GAMEOVER;
+				this.stage = BarbourulaStage.GAMEOVER;
 				this.audio.play(SystemSound.BOOING);
 				this.delay(3.0);
 			} else {
@@ -140,7 +140,7 @@ export class Frogger extends Game {
 	}
 
 	handleInput(padId, event) {
-		if (this.stage !== FroggerStage.PLAYING) {
+		if (this.stage !== BarbourulaStage.PLAYING) {
 			return;
 		}
 		if (event.command === Command.UP_PRESS) {
@@ -149,7 +149,7 @@ export class Frogger extends Game {
 				this.score += 1;
 				this.audio.playSynth(SystemSound.TICK);
 				if (this.lane === this.lanes - 1) {
-					this.stage = FroggerStage.LEVEL_COMPLETE;
+					this.stage = BarbourulaStage.LEVEL_COMPLETE;
 					this.audio.play(SystemSound.CHEERING);
 					this.delay(2.0);
 				}

@@ -163,15 +163,15 @@ class Enemy {
 	}
 }
 
-export class Bomberman extends Game {
+export class Explosions extends Game {
 	static MAX_LIVES = 3;
 	static LEVELS = 11;
 	static BOMBS_PER_LEVEL = 4;
 	static RANK_STEP = 0.1;
 
 	constructor(system) {
-		super('Bomberman', system);
-		this.id = Library.AppID.BOMBERMAN;
+		super('Explosions', system);
+		this.id = Library.AppID.EXPLOSIONS;
 		this._resetGame();
 	}
 
@@ -180,7 +180,7 @@ export class Bomberman extends Game {
 		this.enemies = [new Enemy(this, 0.5)];
 		this.bombs = [];
 		this.score = 0;
-		this.lives = Bomberman.MAX_LIVES;
+		this.lives = Explosions.MAX_LIVES;
 		this.bombsPlantedThisLevel = 0;
 		this.stage = 'PLAYING';
 	}
@@ -191,7 +191,7 @@ export class Bomberman extends Game {
 
 	_playerPlanted() {
 		this.bombsPlantedThisLevel += 1;
-		if (this.bombsPlantedThisLevel >= Bomberman.BOMBS_PER_LEVEL && this.level < Bomberman.LEVELS - 1) {
+		if (this.bombsPlantedThisLevel >= Explosions.BOMBS_PER_LEVEL && this.level < Explosions.LEVELS - 1) {
 			this.bombsPlantedThisLevel = 0;
 			this.nextLevel();
 			this._addEnemy();
@@ -201,8 +201,8 @@ export class Bomberman extends Game {
 	_addEnemy() {
 		const step = Math.ceil(this.level / 2);
 		const rank = (this.level % 2 === 1)
-			? 0.5 - step * Bomberman.RANK_STEP
-			: 0.5 + step * Bomberman.RANK_STEP;
+			? 0.5 - step * Explosions.RANK_STEP
+			: 0.5 + step * Explosions.RANK_STEP;
 		this.enemies.push(new Enemy(this, rank));
 	}
 

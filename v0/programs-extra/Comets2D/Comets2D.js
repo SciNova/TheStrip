@@ -5,7 +5,7 @@ import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
 import { World2D } from '../../core/graphics/World2D.js';
 
-const AsteroidsStage = Object.freeze({ PLAYING: 'PLAYING', GAMEOVER: 'GAMEOVER' });
+const CometsStage = Object.freeze({ PLAYING: 'PLAYING', GAMEOVER: 'GAMEOVER' });
 
 const TIER = Object.freeze({
 	LARGE: { radius: 0.5, speedMin: 0.3, speedMax: 0.5, score: 1, next: 'MEDIUM' },
@@ -13,7 +13,7 @@ const TIER = Object.freeze({
 	SMALL: { radius: 0.15, speedMin: 0.8, speedMax: 1.2, score: 3, next: null },
 });
 
-export class AsteroidsZ extends Game {
+export class Comets2D extends Game {
 	static WORLD_SIZE = 8.0;
 	static THRUST_ACCEL = 1.2;
 	static FRICTION = 0.3;
@@ -31,16 +31,16 @@ export class AsteroidsZ extends Game {
 	static MAX_RENDER_DIST = 6.0;
 
 	constructor(system) {
-		super('AsteroidsZ', system);
-		this.id = Library.AppID.ASTEROIDS_Z;
+		super('Comets2D', system);
+		this.id = Library.AppID.COMETS_2D;
 		this.level = 0;
 		this.score = 0;
-		this.lives = AsteroidsZ.MAX_LIVES;
+		this.lives = Comets2D.MAX_LIVES;
 		this._buildLevel();
 	}
 
 	_buildLevel() {
-		this.world = new World2D(AsteroidsZ.WORLD_SIZE, AsteroidsZ.WORLD_SIZE, true, true);
+		this.world = new World2D(Comets2D.WORLD_SIZE, Comets2D.WORLD_SIZE, true, true);
 		this.shipX = 0.0;
 		this.shipZ = 0.0;
 		this.shipRotation = 0.0;
@@ -50,11 +50,11 @@ export class AsteroidsZ extends Game {
 		this.turnRightPressed = false;
 		this.thrustPressed = false;
 		this.fireCooldown = 0.0;
-		this.invuln = AsteroidsZ.INVULN_TIME;
+		this.invuln = Comets2D.INVULN_TIME;
 		this.bullets = [];
 
-		const count = AsteroidsZ.BASE_ASTEROID_COUNT + this.level;
-		const half = (AsteroidsZ.WORLD_SIZE * this.resolution) / 2.0;
+		const count = Comets2D.BASE_ASTEROID_COUNT + this.level;
+		const half = (Comets2D.WORLD_SIZE * this.resolution) / 2.0;
 		this.asteroids = [];
 		for (let i = 0; i < count; i++) {
 			let x, z;
@@ -65,7 +65,7 @@ export class AsteroidsZ extends Game {
 			this._addAsteroid(x, z, 'LARGE');
 		}
 
-		this.stage = AsteroidsStage.PLAYING;
+		this.stage = CometsStage.PLAYING;
 	}
 
 	_addAsteroid(x, z, tierName) {
@@ -90,13 +90,13 @@ export class AsteroidsZ extends Game {
 		super.loop();
 		const dt = this.system.clock.delta;
 
-		if (this.stage === AsteroidsStage.PLAYING) {
+		if (this.stage === CometsStage.PLAYING) {
 			this._loopPlaying(dt);
 		} else {
 			if (this.delayTime <= 0.0) {
 				this.level = 0;
 				this.score = 0;
-				this.lives = AsteroidsZ.MAX_LIVES;
+				this.lives = Comets2D.MAX_LIVES;
 				this._buildLevel();
 			} else {
 				this._renderGameOver();
@@ -118,22 +118,22 @@ export class AsteroidsZ extends Game {
 		}
 
 		if (this.turnLeftPressed) {
-			this.shipRotation = (((this.shipRotation - AsteroidsZ.TURN_RATE * dt) % 1.0) + 1.0) % 1.0;
+			this.shipRotation = (((this.shipRotation - Comets2D.TURN_RATE * dt) % 1.0) + 1.0) % 1.0;
 		}
 		if (this.turnRightPressed) {
-			this.shipRotation = ((this.shipRotation + AsteroidsZ.TURN_RATE * dt) % 1.0 + 1.0) % 1.0;
+			this.shipRotation = ((this.shipRotation + Comets2D.TURN_RATE * dt) % 1.0 + 1.0) % 1.0;
 		}
 
 		if (this.thrustPressed) {
 			const angle = this.shipRotation * 2 * Math.PI;
-			this.shipVX += AsteroidsZ.THRUST_ACCEL * this.resolution * Math.cos(angle) * dt;
-			this.shipVZ += AsteroidsZ.THRUST_ACCEL * this.resolution * Math.sin(angle) * dt;
+			this.shipVX += Comets2D.THRUST_ACCEL * this.resolution * Math.cos(angle) * dt;
+			this.shipVZ += Comets2D.THRUST_ACCEL * this.resolution * Math.sin(angle) * dt;
 		}
-		const friction = Math.max(0.0, 1.0 - AsteroidsZ.FRICTION * dt);
+		const friction = Math.max(0.0, 1.0 - Comets2D.FRICTION * dt);
 		this.shipVX *= friction;
 		this.shipVZ *= friction;
 		const speed = Math.sqrt(this.shipVX * this.shipVX + this.shipVZ * this.shipVZ);
-		const maxSpeed = AsteroidsZ.MAX_SPEED * this.resolution;
+		const maxSpeed = Comets2D.MAX_SPEED * this.resolution;
 		if (speed > maxSpeed) {
 			this.shipVX = (this.shipVX / speed) * maxSpeed;
 			this.shipVZ = (this.shipVZ / speed) * maxSpeed;
@@ -177,7 +177,7 @@ export class AsteroidsZ extends Game {
 				this.score += tier.score;
 				this.audio.playSynth(SystemSound.EXPLOSION);
 				if (tier.next) {
-					for (let s = 0; s < AsteroidsZ.SPLIT_COUNT; s++) {
+					for (let s = 0; s < Comets2D.SPLIT_COUNT; s++) {
 						this._addAsteroidInto(newAsteroids, asteroid.x, asteroid.z, tier.next);
 					}
 				}
@@ -194,7 +194,7 @@ export class AsteroidsZ extends Game {
 		}
 
 		if (this.invuln <= 0.0) {
-			const shipRadius = AsteroidsZ.SHIP_RADIUS * this.resolution;
+			const shipRadius = Comets2D.SHIP_RADIUS * this.resolution;
 			for (const asteroid of this.asteroids) {
 				const tier = TIER[asteroid.tierName];
 				const dx = this._wrapDelta(asteroid.x - this.shipX, worldD);
@@ -203,7 +203,7 @@ export class AsteroidsZ extends Game {
 					this.lives -= 1;
 					this.audio.playSynth(SystemSound.WARNING);
 					if (this.lives <= 0) {
-						this.stage = AsteroidsStage.GAMEOVER;
+						this.stage = CometsStage.GAMEOVER;
 						this.audio.play(SystemSound.BOOING);
 						this.delay(3.0);
 					} else {
@@ -211,7 +211,7 @@ export class AsteroidsZ extends Game {
 						this.shipZ = 0.0;
 						this.shipVX = 0.0;
 						this.shipVZ = 0.0;
-						this.invuln = AsteroidsZ.INVULN_TIME;
+						this.invuln = Comets2D.INVULN_TIME;
 					}
 					break;
 				}
@@ -238,21 +238,21 @@ export class AsteroidsZ extends Game {
 		if (this.fireCooldown > 0.0) {
 			return;
 		}
-		this.fireCooldown = AsteroidsZ.FIRE_COOLDOWN;
+		this.fireCooldown = Comets2D.FIRE_COOLDOWN;
 		const angle = this.shipRotation * 2 * Math.PI;
-		const speed = AsteroidsZ.BULLET_SPEED * this.resolution;
+		const speed = Comets2D.BULLET_SPEED * this.resolution;
 		this.bullets.push({
 			x: this.shipX,
 			z: this.shipZ,
 			vx: speed * Math.cos(angle),
 			vz: speed * Math.sin(angle),
-			life: AsteroidsZ.BULLET_LIFETIME,
+			life: Comets2D.BULLET_LIFETIME,
 		});
 		this.audio.playSynth(SystemSound.SHOOT);
 	}
 
 	handleInput(padId, event) {
-		if (this.stage !== AsteroidsStage.PLAYING) {
+		if (this.stage !== CometsStage.PLAYING) {
 			return;
 		}
 		if (event.command === Command.LEFT_PRESS) {
@@ -279,8 +279,8 @@ export class AsteroidsZ extends Game {
 		const worldD = this.world.depth * this.resolution;
 		const cosT = Math.cos(this.shipRotation * 2 * Math.PI);
 		const sinT = Math.sin(this.shipRotation * 2 * Math.PI);
-		const focalLength = this.resolution * AsteroidsZ.FOCAL_LENGTH_FACTOR;
-		const maxDist = AsteroidsZ.MAX_RENDER_DIST * this.resolution;
+		const focalLength = this.resolution * Comets2D.FOCAL_LENGTH_FACTOR;
+		const maxDist = Comets2D.MAX_RENDER_DIST * this.resolution;
 
 		const items = [];
 		for (const asteroid of this.asteroids) {

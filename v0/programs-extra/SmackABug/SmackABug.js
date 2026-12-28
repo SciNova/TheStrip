@@ -4,9 +4,9 @@ import { Color } from '../../core/Color.js';
 import { Command } from '../../core/Command.js';
 import { SystemSound } from '../../core/audio/SystemSound.js';
 
-const WhackStage = Object.freeze({ PLAYING: 'PLAYING', ROUND_END: 'ROUND_END' });
+const SmackStage = Object.freeze({ PLAYING: 'PLAYING', ROUND_END: 'ROUND_END' });
 
-export class WhackAMole extends Game {
+export class SmackABug extends Game {
 	static ROUND_DURATION = 30.0;
 	static BASE_LIT_DURATION = 1.1;
 	static MIN_LIT_DURATION = 0.45;
@@ -20,8 +20,8 @@ export class WhackAMole extends Game {
 	static MOLE_MARGIN = 4;
 
 	constructor(system) {
-		super('WhackAMole', system);
-		this.id = Library.AppID.WHACK_A_MOLE;
+		super('SmackABug', system);
+		this.id = Library.AppID.SMACK_A_BUG;
 		this._resetGame();
 	}
 
@@ -29,16 +29,16 @@ export class WhackAMole extends Game {
 		this.cursorPos = this.resolution / 2.0;
 		this.cursorDir = 0;
 		this.score = 0;
-		this.roundTime = WhackAMole.ROUND_DURATION;
-		this.litDuration = WhackAMole.BASE_LIT_DURATION;
-		this.spawnInterval = WhackAMole.BASE_SPAWN_INTERVAL;
+		this.roundTime = SmackABug.ROUND_DURATION;
+		this.litDuration = SmackABug.BASE_LIT_DURATION;
+		this.spawnInterval = SmackABug.BASE_SPAWN_INTERVAL;
 		this.spawnTimer = 0.3;
 		this.moles = [];
-		this.stage = WhackStage.PLAYING;
+		this.stage = SmackStage.PLAYING;
 	}
 
 	_spawnMole() {
-		const margin = WhackAMole.MOLE_MARGIN;
+		const margin = SmackABug.MOLE_MARGIN;
 		const pos = margin + this.system.random() * (this.resolution - 1 - 2 * margin);
 		this.moles.push({ pos, timer: this.litDuration, fuse: this.litDuration });
 	}
@@ -47,7 +47,7 @@ export class WhackAMole extends Game {
 		super.loop();
 		const dt = this.system.clock.delta;
 
-		if (this.stage === WhackStage.PLAYING) {
+		if (this.stage === SmackStage.PLAYING) {
 			this._loopPlaying(dt);
 		} else {
 			if (this.delayTime <= 0.0) {
@@ -59,7 +59,7 @@ export class WhackAMole extends Game {
 	}
 
 	_loopPlaying(dt) {
-		this.cursorPos += this.cursorDir * WhackAMole.CURSOR_SPEED * this.resolution * dt;
+		this.cursorPos += this.cursorDir * SmackABug.CURSOR_SPEED * this.resolution * dt;
 		if (this.cursorPos < 0) {
 			this.cursorPos = 0;
 		} else if (this.cursorPos > this.resolution - 1) {
@@ -68,7 +68,7 @@ export class WhackAMole extends Game {
 
 		this.spawnTimer -= dt;
 		if (this.spawnTimer <= 0.0) {
-			if (this.moles.length < WhackAMole.MAX_CONCURRENT) {
+			if (this.moles.length < SmackABug.MAX_CONCURRENT) {
 				this._spawnMole();
 			}
 			this.spawnTimer = this.spawnInterval;
@@ -86,7 +86,7 @@ export class WhackAMole extends Game {
 		this.roundTime -= dt;
 		if (this.roundTime <= 0.0) {
 			this.roundTime = 0.0;
-			this.stage = WhackStage.ROUND_END;
+			this.stage = SmackStage.ROUND_END;
 			this.audio.play(SystemSound.CHEERING);
 			this.delay(4.0);
 		}
@@ -96,7 +96,7 @@ export class WhackAMole extends Game {
 
 	_whack() {
 		let bestIndex = -1;
-		let bestDist = WhackAMole.HIT_TOLERANCE;
+		let bestDist = SmackABug.HIT_TOLERANCE;
 		for (let i = 0; i < this.moles.length; i++) {
 			const dist = Math.abs(this.moles[i].pos - this.cursorPos);
 			if (dist < bestDist) {
@@ -109,15 +109,15 @@ export class WhackAMole extends Game {
 			this.moles.splice(bestIndex, 1);
 			this.score += 1;
 			this.audio.playSynth(SystemSound.EXPLOSION);
-			this.litDuration = Math.max(WhackAMole.MIN_LIT_DURATION, this.litDuration - WhackAMole.LIT_DURATION_STEP);
-			this.spawnInterval = Math.max(WhackAMole.MIN_SPAWN_INTERVAL, this.spawnInterval - WhackAMole.SPAWN_INTERVAL_STEP);
+			this.litDuration = Math.max(SmackABug.MIN_LIT_DURATION, this.litDuration - SmackABug.LIT_DURATION_STEP);
+			this.spawnInterval = Math.max(SmackABug.MIN_SPAWN_INTERVAL, this.spawnInterval - SmackABug.SPAWN_INTERVAL_STEP);
 		} else {
 			this.audio.playSynth(SystemSound.SHOOT);
 		}
 	}
 
 	handleInput(padId, event) {
-		if (this.stage !== WhackStage.PLAYING) {
+		if (this.stage !== SmackStage.PLAYING) {
 			return;
 		}
 		if (event.command === Command.LEFT_PRESS) {
@@ -140,7 +140,7 @@ export class WhackAMole extends Game {
 	_render() {
 		this.clear();
 
-		const barLen = Math.round((this.roundTime / WhackAMole.ROUND_DURATION) * this.resolution);
+		const barLen = Math.round((this.roundTime / SmackABug.ROUND_DURATION) * this.resolution);
 		for (let i = 0; i < barLen; i++) {
 			this.pixels[i] = Color.DARK_GRAY;
 		}

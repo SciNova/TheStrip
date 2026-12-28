@@ -140,7 +140,7 @@
 		},
 		{
 			"id": 301,
-			"name": "AsteroidsZ",
+			"name": "Comets2D",
 			"description": ""
 		},
 		{
@@ -150,12 +150,12 @@
 		},
 		{
 			"id": 303,
-			"name": "Bomberman",
+			"name": "Explosions",
 			"description": ""
 		},
 		{
 			"id": 304,
-			"name": "Breakout",
+			"name": "Bricks",
 			"description": ""
 		},
 		{
@@ -165,7 +165,7 @@
 		},
 		{
 			"id": 306,
-			"name": "CentipedeZ",
+			"name": "CreepyCrawly2D",
 			"description": ""
 		},
 		{
@@ -180,17 +180,17 @@
 		},
 		{
 			"id": 309,
-			"name": "Frogger",
+			"name": "Barbourula",
 			"description": ""
 		},
 		{
 			"id": 310,
-			"name": "LunarLander",
+			"name": "MarsDescender",
 			"description": ""
 		},
 		{
 			"id": 311,
-			"name": "MissileCommand",
+			"name": "RocketControl2D",
 			"description": ""
 		},
 		{
@@ -255,7 +255,7 @@
 		},
 		{
 			"id": 324,
-			"name": "WhackAMole",
+			"name": "SmackABug",
 			"description": ""
 		},
 		{
@@ -280,7 +280,7 @@
 		},
 		{
 			"id": 329,
-			"name": "SpaceInvaders2D",
+			"name": "CyberIntruders2D",
 			"description": ""
 		}
 	]
